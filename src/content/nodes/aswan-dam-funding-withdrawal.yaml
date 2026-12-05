@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 美英撤回阿斯旺大坝资助, en: Withdrawal of Aswan High Dam funding }
+start: "1956-07-19"
+location: { name: 华盛顿, lat: 38.9, lng: -77.04 }
+summary: >-
+  美国国务卿杜勒斯宣布撤回资助埃及修建阿斯旺高坝的承诺，英国随即跟进。一周后，纳赛尔宣布将苏伊士运河收归国有。
+significance: >-
+  冷战阵营博弈直接触发了运河国有化，是"大国援助被当作政治筹码"的典型案例。
+keyFacts:
+  - 1955 年底，美、英与世界银行曾表示愿意资助大坝
+  - 撤资的背景包括埃及 1955 年向捷克斯洛伐克购买武器、1956 年承认中华人民共和国
+  - 纳赛尔随后提出用运河收入为大坝筹资
+tags: [冷战, 埃及, 美国]
+sources:
+  - { title: "Wikipedia: Aswan Dam", url: "https://en.wikipedia.org/wiki/Aswan_Dam" }
+  - { title: "Wikipedia: Suez Crisis", url: "https://en.wikipedia.org/wiki/Suez_Crisis" }

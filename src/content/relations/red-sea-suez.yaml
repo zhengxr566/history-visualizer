@@ -1,66 +1,252 @@
 # 专题：红海航运危机与苏伊士运河
 # type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
 # 方向：from → to。例如 "A caused B" 表示 A 导致 B；"A involved B" 表示 A（人物/组织）参与了 B。
+# mechanisms: political 政治 | economic 经济 | military 军事 | ideological 意识形态 | legal 法律 | geographic 地理 | technological 技术 | social 社会
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
 relations:
-  # 运河的诞生
-  - { from: ferdinand-de-lesseps, to: suez-canal-construction, type: involved }
-  - { from: suez-canal-company, to: suez-canal-construction, type: involved }
-  - { from: vasco-da-gama-cape-route, to: cape-of-good-hope, type: involved, note: 绕过好望角开辟欧亚航线 }
+  # ── 运河的诞生 ──
+  - { from: ferdinand-de-lesseps, to: suez-canal-construction, type: involved, mechanisms: [political, economic] }
+  - { from: suez-canal-company, to: suez-canal-construction, type: involved, mechanisms: [economic] }
+  - { from: vasco-da-gama-cape-route, to: cape-of-good-hope, type: involved, note: 绕过好望角开辟欧亚航线, mechanisms: [geographic] }
   - from: vasco-da-gama-cape-route
     to: suez-canal-construction
     type: context
+    strength: background
+    mechanisms: [geographic, economic]
     note: 好望角航线漫长，促使人们寻找穿越苏伊士地峡的捷径
+    analysis: >-
+      达·伽马的航线确立了欧洲经海路直达亚洲的模式，但绕行非洲耗时数月。随着工业革命后贸易量激增、蒸汽船普及，
+      缩短航程的经济价值越来越大，这为开凿地峡提供了持久的动力。两者相隔三个半世纪，是典型的"背景因素"而非直接原因。
 
-  # 殖民争夺
-  - { from: suez-canal-construction, to: british-purchase-canal-shares, type: led_to }
-  - { from: benjamin-disraeli, to: british-purchase-canal-shares, type: involved }
+  # ── 控制权之争 ──
+  - from: suez-canal-construction
+    to: british-purchase-canal-shares
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, political]
+    note: 运河的战略价值让英国改变态度
+    analysis: >-
+      英国起初反对这项法国主导的工程，但运河通航后，经过运河的船只中英国船占了大多数，通往印度的航线也离不开它。
+      当埃及统治者伊斯梅尔因债务危机出售股份时，迪斯雷利抓住机会迅速买下，把经济上的困境转化为英国的战略收益。
+  - { from: benjamin-disraeli, to: british-purchase-canal-shares, type: involved, mechanisms: [political] }
   - from: british-purchase-canal-shares
     to: anglo-egyptian-war-1882
     type: context
+    strength: contributing
+    mechanisms: [economic, political, military]
     note: 保护运河和通往印度的航线是英国出兵的重要考量
+    analysis: >-
+      购股之后，英国在埃及的利益从商业延伸到财政：英法共同监管埃及债务，引发埃及民族主义者不满，最终演变为乌拉比运动。
+      英国出兵的公开理由是恢复秩序、保护侨民，但确保运河和印度航线安全是更深层的动机。从"持股"到"驻军"，体现了经济利益如何逐步转化为军事干预。
   - from: anglo-egyptian-war-1882
     to: convention-of-constantinople
     type: context
+    strength: contributing
+    mechanisms: [legal, political]
     note: 英国控制埃及后，列强要求以条约保障运河中立
-  - { from: convention-of-constantinople, to: freedom-of-navigation, type: part_of }
+    analysis: >-
+      英国独占埃及打破了列强之间的平衡，法国等国担心运河被一国控制。君士坦丁堡公约正是这种担忧的产物：
+      用国际法把运河的使用权"多边化"，即便实际控制权仍在英国手中。
+  - from: convention-of-constantinople
+    to: freedom-of-navigation
+    type: part_of
+    strength: direct
+    mechanisms: [legal]
+    note: 运河"对所有国家开放"的原则写入条约
+    analysis: >-
+      公约规定运河"战时与平时"都对所有国家的船只开放，是航行自由原则在具体水道上的早期法律化。
+      此后无论 1956 年还是 2023 年，相关各方都援引这一原则为自己的行动辩护。
 
-  # 去殖民化与冷战
-  - { from: gamal-abdel-nasser, to: suez-canal-nationalization, type: involved }
-  - { from: suez-canal-nationalization, to: suez-canal-company, type: involved, note: 公司被收归国有 }
-  - { from: suez-canal-nationalization, to: suez-crisis, type: caused }
-  - { from: six-day-war, to: suez-canal-closure-1967, type: caused }
+  # ── 去殖民化与冷战 ──
+  - from: aswan-dam-funding-withdrawal
+    to: suez-canal-nationalization
+    type: caused
+    strength: direct
+    mechanisms: [economic, political]
+    note: 撤资一周后，纳赛尔宣布运河国有化
+    analysis: >-
+      撤资本身是冷战博弈的结果：美国不满埃及向东方阵营购买武器、承认中华人民共和国，用撤回援助施压。
+      纳赛尔的回应是把运河收入作为替代资金来源，同时以此宣示主权。这是一条清晰的直接因果关系，时间间隔只有一周。
+  - { from: gamal-abdel-nasser, to: suez-canal-nationalization, type: involved, mechanisms: [political, ideological] }
+  - { from: suez-canal-nationalization, to: suez-canal-company, type: involved, note: 公司被收归国有, mechanisms: [economic, legal] }
+  - from: suez-canal-nationalization
+    to: suez-crisis
+    type: caused
+    strength: direct
+    mechanisms: [political, military]
+    note: 英法以国有化为由出兵
+    analysis: >-
+      对英法而言，国有化不仅是经济损失，更被视为对其地区地位的挑战；法国还认为纳赛尔在支持阿尔及利亚独立运动。
+      三国秘密策划军事行动，但低估了美苏两国的反对。国有化是导火索，殖民秩序的衰落才是深层背景。
+  - from: suez-crisis
+    to: suez-canal-closure-1967
+    type: precedent
+    strength: background
+    mechanisms: [military, economic]
+    note: 1956 年运河已因战争关闭约半年
+    analysis: >-
+      1956 年埃及凿沉船只封锁运河，首次让世界看到运河会因战争中断。十一年后，同样的事情以更长的时间重演。
+      两次关闭都说明：运河的通畅取决于埃及及周边的安全局势，而非单靠国际条约保障。
+  - from: six-day-war
+    to: suez-canal-closure-1967
+    type: caused
+    strength: direct
+    mechanisms: [military, geographic]
+    note: 运河成为埃以对峙前线
+    analysis: >-
+      以色列占领西奈半岛后，运河东岸由以军控制、西岸由埃军控制，运河本身变成了停火线。在这种局势下，
+      运河既无法安全通航，也是埃及手中的谈判筹码，因此一直关闭到 1973 年战争后的脱离接触协议。
   - from: suez-canal-closure-1967
     to: red-sea-crisis
     type: precedent
+    strength: background
+    mechanisms: [economic, geographic]
     note: 航运再次被迫绕行好望角
+    analysis: >-
+      两次事件都迫使航运绕行好望角，可以互相对照：1967 年是运河本身关闭，持续八年；2023 年运河仍然开放，
+      但通往运河的南大门曼德海峡变得不安全。前者推动了超大型油轮的发展，后者则让航运业重新评估对单一航道的依赖。
+  - { from: suez-canal-closure-1967, to: cape-of-good-hope, type: involved, note: 关闭期间航运绕行好望角, mechanisms: [geographic, economic] }
 
-  # 也门的长期冲突
+  # ── 也门的长期冲突 ──
   - from: yemeni-unification
     to: houthi-insurgency
     type: context
+    strength: background
     confidence: debated
+    mechanisms: [political, social]
     note: 统一后的权力分配和地区矛盾是冲突背景之一，学界对其权重看法不一
-  - { from: houthis, to: houthi-insurgency, type: involved }
-  - { from: houthi-insurgency, to: houthi-takeover-sanaa, type: led_to }
-  - { from: saudi-intervention-yemen, to: houthi-takeover-sanaa, type: reaction_to }
+    analysis: >-
+      统一后，萨利赫政府的权力集中于少数精英，北部萨达等地区长期被边缘化。有研究者认为这是胡塞运动兴起的重要土壤；
+      也有观点强调宗教认同（宰德派复兴）和政府对运动的镇压才是关键。因此这里标为"有争议的背景因素"。
+  - { from: houthis, to: houthi-insurgency, type: involved, mechanisms: [military, ideological] }
+  - from: houthi-insurgency
+    to: houthi-takeover-sanaa
+    type: led_to
+    strength: contributing
+    mechanisms: [military, political]
+    note: 十年战争让胡塞武装从地方武装壮大为全国性力量
+    analysis: >-
+      2004–2010 年的六轮战争没能消灭胡塞武装，反而锤炼了其组织和作战能力。2011 年后中央政府陷入危机，
+      胡塞武装借机南下，并利用与前总统萨利赫的临时同盟，最终在 2014 年攻占首都。
+  - from: saudi-intervention-yemen
+    to: houthi-takeover-sanaa
+    type: reaction_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 沙特视胡塞掌权为伊朗势力向其南部边境扩张
+    analysis: >-
+      沙特将胡塞武装视为伊朗在阿拉伯半岛的代理力量，担心南部边境出现敌对政权。联军介入的初衷是恢复哈迪政府，
+      但战争演变为长期消耗战，并造成严重的人道危机。2022 年联合国斡旋的停火后，大规模战斗基本平息。
   - from: saudi-intervention-yemen
     to: red-sea-crisis
     type: context
+    strength: contributing
     confidence: debated
+    mechanisms: [military, technological]
     note: 长期战争中胡塞武装积累了导弹和无人机能力
-  - { from: houthis, to: red-sea-crisis, type: involved }
+    analysis: >-
+      在与沙特联军的长期作战中，胡塞武装发展出远程导弹和无人机打击能力，并积累了实战经验，这正是 2023 年后袭击商船所依赖的手段。
+      这些能力在多大程度上来自伊朗的支持、多大程度上是自主发展，各方说法不一，因此标为有争议。
+  - { from: houthis, to: red-sea-crisis, type: involved, mechanisms: [military] }
+  - from: houthis
+    to: axis-of-resistance
+    type: part_of
+    strength: contributing
+    confidence: debated
+    mechanisms: [ideological, political]
+    note: 通常被归入伊朗主导的"抵抗轴心"，但自主性很强
+    analysis: >-
+      胡塞武装与伊朗在反美、反以色列立场上一致，并被指接受伊朗的武器和技术支持。但与真主党相比，
+      胡塞武装的决策更多出于自身利益和国内政治考量，把它简单看作伊朗的代理人可能会误判其行为逻辑。
 
-  # 当下
+  # ── 当下：触发与回应 ──
   - from: red-sea-crisis
     to: gaza-war-2023
     type: reaction_to
+    strength: direct
+    mechanisms: [political, ideological]
     note: 胡塞武装宣称袭击商船是为声援加沙
-  - { from: bab-el-mandeb, to: red-sea-crisis, type: context, note: 袭击集中在曼德海峡附近 }
-  - { from: bab-el-mandeb, to: chokepoint, type: part_of }
-  - { from: suez-canal-construction, to: chokepoint, type: led_to, note: 运河成为全球最重要的咽喉要道之一 }
+    analysis: >-
+      加沙战争是胡塞武装公开宣布的理由，也是时间上的直接触发因素。但从更长的时段看，袭击也服务于胡塞武装在国内外
+      提升地位、展示实力的需要。区分"触发因素"和"结构性条件"，是理解这场危机的关键。
+  - from: axis-of-resistance
+    to: red-sea-crisis
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [political, military]
+    note: 2023 年 10 月后多方向同时对以色列及其盟友施压
+    analysis: >-
+      加沙战争爆发后，黎巴嫩、伊拉克、也门等方向同时出现针对以色列及美国的军事行动，常被解读为"抵抗轴心"的多线施压。
+      不过各方行动的协调程度并不清楚，这一解读本身存在争议。
+  - from: bab-el-mandeb
+    to: red-sea-crisis
+    type: context
+    strength: direct
+    mechanisms: [geographic]
+    note: 袭击集中在曼德海峡附近
+    analysis: >-
+      胡塞武装控制的也门西部沿海紧邻曼德海峡，从岸上就能用导弹和无人机覆盖整条航道。地理位置是这场危机最基础、
+      最难改变的条件：只要这片海岸的控制者有意愿和能力，航道就处在威胁之下。
+  - { from: bab-el-mandeb, to: chokepoint, type: part_of, mechanisms: [geographic] }
+  - from: suez-canal-construction
+    to: chokepoint
+    type: led_to
+    strength: direct
+    mechanisms: [geographic, economic]
+    note: 运河成为全球最重要的咽喉要道之一
+    analysis: >-
+      运河创造了一条比绕行非洲短得多的航线，也让贸易流量集中到"地中海—运河—红海—曼德海峡"这一条通道上。
+      效率与脆弱是同一件事的两面：通道越重要，中断的代价越大。
   - from: ever-given-obstruction
     to: red-sea-crisis
     type: precedent
+    strength: background
+    mechanisms: [economic]
     note: 两年前的堵塞已暴露全球供应链对运河的依赖
-  - { from: red-sea-crisis, to: cape-of-good-hope, type: involved, note: 大批船只改道好望角 }
-  - { from: freedom-of-navigation, to: red-sea-crisis, type: context, note: 多国以维护航行自由为由派出护航舰队 }
+    analysis: >-
+      长赐号事件是一次意外，只持续六天，却已造成数百艘船只滞留和全球供应链波动。它像一次"压力测试"，
+      让人们看到运河中断的代价。红海危机则是人为的、持续的中断，影响时间远远更长。
+  - { from: red-sea-crisis, to: cape-of-good-hope, type: involved, note: 大批船只改道好望角, mechanisms: [geographic, economic] }
+  - from: freedom-of-navigation
+    to: red-sea-crisis
+    type: context
+    strength: background
+    mechanisms: [legal]
+    note: 多国以维护航行自由为由派出护航舰队
+  - from: operation-prosperity-guardian
+    to: red-sea-crisis
+    type: reaction_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 美国牵头组建多国护航
+    analysis: >-
+      行动以保障航行自由为目标，但一些盟国选择不公开参与或只派少量人员，反映出各国对卷入中东冲突的顾虑。
+      护航降低了部分风险，却没能让主要航运公司大规模回到红海航线。
+  - from: freedom-of-navigation
+    to: operation-prosperity-guardian
+    type: context
+    strength: contributing
+    mechanisms: [legal, political]
+    note: 护航行动的法理依据
+    analysis: >-
+      从 1888 年的君士坦丁堡公约到今天的国际海洋法，"航行自由"一直是大国海上力量介入的核心理由。
+      繁荣卫士行动延续了这一传统，说明百年前的法律原则至今仍在塑造军事行动的正当性。
+  - from: us-uk-strikes-houthis
+    to: red-sea-crisis
+    type: reaction_to
+    strength: direct
+    mechanisms: [military]
+    note: 从防御护航转向打击陆上目标
+    analysis: >-
+      空袭旨在削弱胡塞武装的导弹和无人机能力，但胡塞武装的武器分散、机动，且长期承受沙特联军空袭，
+      对此类打击有较强的适应能力。袭击商船的行动在空袭后并未停止。
+  - from: operation-aspides
+    to: red-sea-crisis
+    type: reaction_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 欧盟只负责防御护航
+    analysis: >-
+      欧盟有意把自己的行动与美英空袭区分开，只拦截来袭的导弹和无人机、不打击陆上目标。
+      这反映出欧洲既依赖这条航线，又希望避免被卷入更大规模冲突的两难处境。

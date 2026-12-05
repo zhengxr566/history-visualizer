@@ -42,6 +42,9 @@ src/
 | `start` / `end` | | `"1869"`、`"1869-11"`、`"1869-11-17"`，公元前写 `"-0221"`。**必须加引号** |
 | `location` | | `{ name, lat, lng }`，有坐标才会出现在地图上 |
 | `summary` | ✅ | 2–3 句中文摘要 |
+| `significance` | | 一句话历史意义（写判断，不复述经过） |
+| `background` | | 2–3 段背景叙述，段落之间空一行 |
+| `keyFacts` | | 3–4 条可核查的关键事实 |
 | `tags` | | 标签数组 |
 | `wikidata` | | Wikidata QID（如 `Q362`），用于去重；不确定就留空 |
 | `sources` | ✅ | 至少一个 `{ title, url }` |
@@ -57,9 +60,15 @@ relations:
     to: houthi-insurgency
     type: context
     confidence: debated        # 学界有争议时标注，网络图显示为虚线
+    strength: background       # direct 直接作用 / contributing 促成因素 / background 背景因素
+    mechanisms: [political, social]  # political economic military ideological legal geographic technological social
     note: 一句话说明这条关系
+    analysis: >-               # 2–3 句说明作用机制：A 怎样影响 B、在什么条件下
+      ……
     source: https://...        # 可选
 ```
+
+两端都是有日期的事件时，页面会自动显示时间间隔。
 
 关系类型（方向都是 from → to）：
 
@@ -73,7 +82,7 @@ relations:
 | `involved` | from（人物/组织/地点）参与了 to | 纳赛尔 → 国有化 |
 | `context` | from 是 to 的背景 | 英国购股 → 1882 年战争 |
 
-构建时会自动检查：关系两端的节点必须存在，日期格式必须正确，每个节点必须有来源。
+构建时会自动检查：关系两端的节点必须存在，日期格式必须正确，每个节点必须有来源，因果链的相邻节点之间必须有关系。
 
 ### 每周专题 `src/content/weekly/<年>-w<周>-<主题>.md`
 
@@ -85,6 +94,14 @@ publishDate: 2026-12-12
 summary: 1–2 句导语
 focus: red-sea-crisis       # 页面打开时默认选中的节点
 nodes: [ ... ]              # 本期展示的节点 id（可以包含往期已有的节点）
+keyQuestion: 本期的核心问题
+takeaways: [ ... ]          # 3–5 条要点
+chains:                     # 3–4 条因果链；相邻节点之间必须已有关系，否则构建失败
+  - title: 链的标题
+    nodes: [a, b, c, d]
+    analysis: 这条线索整体揭示了什么
+perspectives:               # 各相关方立场，客观转述
+  - { label: 相关方, view: 立场 }
 draft: true                 # 草稿只在 npm run dev 中可见
 ---
 正文（Markdown）……

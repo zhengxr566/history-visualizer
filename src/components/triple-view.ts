@@ -10,10 +10,20 @@ import cytoscape from 'cytoscape';
 import {
   KIND_COLORS,
   KIND_LABELS,
+  MECHANISM_LABELS,
+  STRENGTH_LABELS,
+  formatLag,
   formatRange,
   type Graph,
+  type GraphEdge,
   type GraphNode,
 } from '../lib/constants';
+
+/** 页面其他部分（如因果链卡片）请求在三视图中高亮一条路径 */
+export interface PathRequest {
+  ids: string[];
+  title?: string;
+}
 
 type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init';
 
@@ -48,12 +58,43 @@ function init(root: HTMLElement) {
 
   let selected: string | undefined;
   const listeners: Array<(id: string, origin: Origin) => void> = [];
+  const pathListeners: Array<(ids: string[]) => void> = [];
+  const clearPathFns: Array<() => void> = [];
+  let pathActive = false;
 
   function select(id: string, origin: Origin) {
     if (!byId.has(id) || id === selected) return;
+    if (pathActive) {
+      pathActive = false;
+      for (const fn of clearPathFns) fn();
+    }
     selected = id;
     for (const fn of listeners) fn(id, origin);
   }
+
+  function showPath(ids: string[], title?: string) {
+    const valid = ids.filter((id) => byId.has(id));
+    if (valid.length < 2) return;
+    pathActive = true;
+    selected = undefined;
+    for (const fn of pathListeners) fn(valid);
+    renderPathDetail(valid, title);
+  }
+
+  const edgeBetween = (a: string, b: string): { e: GraphEdge; reversed: boolean } | undefined => {
+    const f = graph.edges.find((e) => e.from === a && e.to === b);
+    if (f) return { e: f, reversed: false };
+    const r = graph.edges.find((e) => e.from === b && e.to === a);
+    return r ? { e: r, reversed: true } : undefined;
+  };
+
+  const relMeta = (e: GraphEdge) =>
+    [
+      e.strength ? `<span class="strength s-${e.strength}">${STRENGTH_LABELS[e.strength]}</span>` : '',
+      ...e.mechanisms.map((m) => `<span class="mech">${MECHANISM_LABELS[m]}</span>`),
+      e.lag !== undefined ? `<span class="lag">${formatLag(e.lag)}</span>` : '',
+      e.debated ? '<span class="debated" title="学界对这条关系有不同看法">有争议</span>' : '',
+    ].join('');
 
   // ---------- 详情面板 ----------
   listeners.push((id) => {
@@ -62,9 +103,11 @@ function init(root: HTMLElement) {
       const other = byId.get(otherId)!;
       const btn = `<button type="button" data-goto="${otherId}">${escapeHtml(other.title)}</button>`;
       const type = `<span class="rel-type">${e.label}</span>`;
+      const meta = relMeta(e);
       const extra =
-        (e.debated ? '<span class="debated" title="学界对这条关系有不同看法">有争议</span>' : '') +
-        (e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : '');
+        (meta ? `<div class="rel-meta">${meta}</div>` : '') +
+        (e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : '') +
+        (e.analysis ? `<details class="analysis"><summary>关联分析</summary><p>${escapeHtml(e.analysis)}</p></details>` : '');
       return `<li>${incoming ? `${btn} ${type}<span class="dir">→ 本条</span>` : `<span class="dir">本条 →</span> ${type}${btn}`}${extra}</li>`;
     };
     const upstream = graph.edges.filter((e) => e.to === id).map((e) => item(e, e.from, true)).join('');
@@ -78,11 +121,37 @@ function init(root: HTMLElement) {
         ${n.start ? `<p class="meta"><b>时间</b>${formatRange(n.start, n.end)}</p>` : ''}
         ${n.location ? `<p class="meta"><b>地点</b>${escapeHtml(n.location.name)}</p>` : ''}
         <p class="d-summary">${escapeHtml(n.summary)}</p>
+        ${n.significance ? `<div class="d-sig"><b>历史意义</b>${escapeHtml(n.significance)}</div>` : ''}
         <a class="more" href="/node/${n.id}/">节点详情 →</a>
         ${upstream ? `<h4>由何而来</h4><ul class="rel">${upstream}</ul>` : ''}
         ${downstream ? `<h4>影响了什么</h4><ul class="rel">${downstream}</ul>` : ''}
       </div>`;
   });
+  function renderPathDetail(ids: string[], title?: string) {
+    const steps = ids
+      .map((id, i) => {
+        const n = byId.get(id)!;
+        const link = i < ids.length - 1 ? edgeBetween(id, ids[i + 1]) : undefined;
+        const linkHtml = link
+          ? `<div class="p-link"><span class="p-arrow">${link.reversed ? '↑' : '↓'}</span><span class="rel-type">${link.e.label}</span>${
+              link.e.lag !== undefined ? `<span class="lag">${formatLag(link.e.lag)}</span>` : ''
+            }${link.e.note ? `<span class="p-note">${escapeHtml(link.e.note)}</span>` : ''}</div>`
+          : '';
+        return `<li><button type="button" data-goto="${id}"><i style="background:${KIND_COLORS[n.kind]}"></i>${escapeHtml(n.title)}</button>${
+          n.start ? `<span class="p-date">${formatRange(n.start, n.end)}</span>` : ''
+        }${linkHtml}</li>`;
+      })
+      .join('');
+    detailEl.innerHTML = `
+      <div class="d-band" style="--kind:var(--accent)"></div>
+      <div class="d-body">
+        <span class="kind-pill">因果链</span>
+        <h3>${escapeHtml(title ?? '因果链')}</h3>
+        <p class="en">↑ 表示关系方向与阅读方向相反。点击节点查看详情。</p>
+        <ol class="path">${steps}</ol>
+      </div>`;
+  }
+
   detailEl.addEventListener('click', (ev) => {
     const btn = (ev.target as HTMLElement).closest<HTMLElement>('[data-goto]');
     if (btn?.dataset.goto) select(btn.dataset.goto, 'detail');
@@ -125,6 +194,7 @@ function init(root: HTMLElement) {
     };
 
     map.on('load', () => {
+      map.addSource('path', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addSource('nodes', {
         type: 'geojson',
         promoteId: 'id',
@@ -162,12 +232,19 @@ function init(root: HTMLElement) {
         paint: { 'line-color': '#e0492f', 'line-opacity': 0.4, 'line-width': 1.2, 'line-dasharray': [2, 2] },
       });
       map.addLayer({
+        id: 'path',
+        type: 'line',
+        source: 'path',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#e0492f', 'line-width': 3, 'line-opacity': 0.85 },
+      });
+      map.addLayer({
         id: 'nodes',
         type: 'circle',
         source: 'nodes',
         paint: {
           'circle-color': ['get', 'color'],
-          'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 10, 6],
+          'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 10, ['boolean', ['feature-state', 'path'], false], 8, 6],
           'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#0c0c0d', '#ffffff'],
           'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3, 1.5],
         },
@@ -197,7 +274,50 @@ function init(root: HTMLElement) {
       map.on('mouseleave', 'nodes', () => (map.getCanvas().style.cursor = ''));
 
       ready = true;
-      if (pending) highlight(pending, true);
+      if (pendingPath) drawPath(pendingPath);
+      else if (pending) highlight(pending, true);
+    });
+
+    let pendingPath: string[] | undefined;
+    let pathIds: string[] = [];
+    const setPathState = (ids: string[], on: boolean) => {
+      for (const id of ids) if (byId.get(id)?.location) map.setFeatureState({ source: 'nodes', id }, { path: on });
+    };
+    const drawPath = (ids: string[]) => {
+      if (prevSelected) map.setFeatureState({ source: 'nodes', id: prevSelected }, { selected: false });
+      prevSelected = undefined;
+      setPathState(pathIds, false);
+      pathIds = ids;
+      setPathState(ids, true);
+      const pts = ids
+        .map((id) => byId.get(id)?.location)
+        .filter((l): l is NonNullable<GraphNode['location']> => Boolean(l));
+      (map.getSource('path') as maplibregl.GeoJSONSource).setData({
+        type: 'FeatureCollection',
+        features:
+          pts.length > 1
+            ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts.map((l) => [l.lng, l.lat]) } }]
+            : [],
+      });
+      if (pts.length) {
+        const b = new maplibregl.LngLatBounds();
+        for (const l of pts) b.extend([l.lng, l.lat]);
+        map.fitBounds(b, { padding: 60, maxZoom: 5, duration: 800 });
+      }
+    };
+    pathListeners.push((ids) => {
+      if (!ready) {
+        pendingPath = ids;
+        return;
+      }
+      drawPath(ids);
+    });
+    clearPathFns.push(() => {
+      pendingPath = undefined;
+      if (!ready) return;
+      setPathState(pathIds, false);
+      pathIds = [];
+      (map.getSource('path') as maplibregl.GeoJSONSource).setData({ type: 'FeatureCollection', features: [] });
     });
 
     listeners.push((id, origin) => {
@@ -255,6 +375,22 @@ function init(root: HTMLElement) {
         const e = item.end ? (item.end as Date).getTime() : s;
         timeline.moveTo(new Date((s + e) / 2), { animation: { duration: 600, easingFunction: 'easeInOutQuad' } });
       }
+    });
+    pathListeners.push((ids) => {
+      const present = ids.filter((id) => items.get(id));
+      timeline.setSelection(present);
+      if (!present.length) return;
+      const times = present.flatMap((id) => {
+        const it = items.get(id)!;
+        const st = (it.start as Date).getTime();
+        return [st, it.end ? (it.end as Date).getTime() : st];
+      });
+      const min = Math.min(...times);
+      const max = Math.max(...times);
+      const pad = Math.max((max - min) * 0.08, 365 * 24 * 3600 * 1000);
+      timeline.setWindow(new Date(min - pad), new Date(max + pad), {
+        animation: { duration: 600, easingFunction: 'easeInOutQuad' },
+      });
     });
   }
 
@@ -327,6 +463,14 @@ function init(root: HTMLElement) {
         },
       },
       { selector: 'edge.debated', style: { 'line-style': 'dashed' } },
+      {
+        selector: 'node.path',
+        style: { 'border-color': '#e0492f', 'border-width': 3, color: '#0c0c0d', 'font-weight': 'bold', 'z-index': 10 },
+      },
+      {
+        selector: 'edge.path',
+        style: { 'line-color': '#e0492f', 'target-arrow-color': '#e0492f', width: 3, label: 'data(label)', 'z-index': 9 },
+      },
       { selector: '.faded', style: { opacity: 0.16 } },
       {
         selector: 'node.focus',
@@ -365,6 +509,20 @@ function init(root: HTMLElement) {
     if (origin !== 'network' && cy.nodes().length > 12) cy.animate({ center: { eles: node } }, { duration: 500 });
   });
 
+  pathListeners.push((ids) => {
+    cy.elements().removeClass('focus path').addClass('faded');
+    let eles = cy.collection();
+    ids.forEach((id, i) => {
+      const n = cy.getElementById(id);
+      eles = eles.union(n);
+      if (i < ids.length - 1) eles = eles.union(n.edgesWith(cy.getElementById(ids[i + 1])));
+    });
+    eles.removeClass('faded').addClass('path');
+    cy.stop(true);
+    cy.animate({ fit: { eles, padding: 40 } }, { duration: 600 });
+  });
+  clearPathFns.push(() => cy.elements().removeClass('path'));
+
   root.querySelector('[data-fit]')?.addEventListener('click', () => cy.animate({ fit: { eles: cy.elements(), padding: 24 } }, { duration: 400 }));
 
   // 适应容器尺寸变化（例如窄屏布局切换）
@@ -377,6 +535,11 @@ function init(root: HTMLElement) {
       cy.layout(LAYOUT).run();
     }
   }).observe(networkEl);
+
+  document.addEventListener('hv:path', (ev) => {
+    const { ids, title } = (ev as CustomEvent<PathRequest>).detail;
+    showPath(ids, title);
+  });
 
   if (focus && byId.has(focus)) select(focus, 'init');
   else detailEl.innerHTML = '<p class="hint">点击地图、时间轴或网络中的任意节点，查看详情和关联。</p>';

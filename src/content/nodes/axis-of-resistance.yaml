@@ -1,0 +1,12 @@
+kind: concept
+title: { zh: 抵抗轴心, en: Axis of Resistance }
+summary: >-
+  以伊朗为中心、松散联结的地区阵营，通常包括黎巴嫩真主党、伊拉克什叶派民兵、也门胡塞武装和巴勒斯坦的哈马斯等组织。
+significance: >-
+  理解 2023 年后中东"多线施压"格局的常用框架；但各成员自主程度差异很大，把它们视为统一指挥体系存在争议。
+keyFacts:
+  - 伊朗长期被指向胡塞武装提供武器和技术，伊朗否认直接供应武器
+  - 叙利亚阿萨德政府曾是重要一环，2024 年 12 月该政府倒台
+tags: [中东, 伊朗, 地缘政治]
+sources:
+  - { title: "Wikipedia: Axis of Resistance", url: "https://en.wikipedia.org/wiki/Axis_of_Resistance" }

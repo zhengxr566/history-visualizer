@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { NODE_KINDS, RELATION_TYPES } from './lib/constants';
+import { MECHANISMS, NODE_KINDS, RELATION_TYPES, STRENGTHS } from './lib/constants';
 
 /**
  * 日期写成字符串："1869"、"1869-11"、"1869-11-17"，公元前用负号："-0221"。
@@ -32,6 +32,12 @@ const nodes = defineCollection({
       })
       .optional(),
     summary: z.string(),
+    /** 历史意义：为什么值得关注、对后世的影响（1–3 句） */
+    significance: z.string().optional(),
+    /** 深度背景：可多段，段落之间空一行 */
+    background: z.string().optional(),
+    /** 关键事实：短句列表，便于快速浏览 */
+    keyFacts: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     /** Wikidata QID，用于去重和以后自动补全数据。不确定时宁可留空。 */
     wikidata: z
@@ -51,7 +57,14 @@ const relations = defineCollection({
         from: z.string(),
         to: z.string(),
         type: z.enum(RELATION_TYPES),
+        /** 一句话说明 */
         note: z.string().optional(),
+        /** 深度分析：这条关系的作用机制、证据和局限 */
+        analysis: z.string().optional(),
+        /** 作用维度：政治、经济、军事…… */
+        mechanisms: z.array(z.enum(MECHANISMS)).default([]),
+        /** 作用强度：直接 / 促成 / 背景性 */
+        strength: z.enum(STRENGTHS).optional(),
         confidence: z.enum(['confirmed', 'debated']).default('confirmed'),
         source: z.url().optional(),
       }),
@@ -69,6 +82,16 @@ const weekly = defineCollection({
     summary: z.string(),
     focus: z.string(),
     nodes: z.array(z.string()).min(1),
+    /** 本期要回答的核心问题 */
+    keyQuestion: z.string().optional(),
+    /** 本期要点：3–5 条结论 */
+    takeaways: z.array(z.string()).default([]),
+    /** 关键因果链：相邻节点之间必须有关系（构建时校验） */
+    chains: z
+      .array(z.object({ title: z.string(), nodes: z.array(z.string()).min(2), analysis: z.string() }))
+      .default([]),
+    /** 多方视角：不同立场如何看待这件事 */
+    perspectives: z.array(z.object({ label: z.string(), view: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

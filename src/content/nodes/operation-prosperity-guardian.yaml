@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 繁荣卫士行动, en: Operation Prosperity Guardian }
+start: "2023-12-18"
+location: { name: 红海, lat: 18.5, lng: 39.5 }
+summary: >-
+  美国宣布组建多国海上安全行动，在红海和亚丁湾为商船提供防护，应对胡塞武装的袭击。
+significance: >-
+  显示"航行自由"仍是大国海上力量介入的核心理由，但多国参与程度不一，也反映出护航联盟的政治分歧。
+tags: [航运, 美国, 国际安全]
+sources:
+  - { title: "Wikipedia: Operation Prosperity Guardian", url: "https://en.wikipedia.org/wiki/Operation_Prosperity_Guardian" }

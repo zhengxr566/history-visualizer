@@ -3,7 +3,8 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TripleView from '../../components/TripleView.astro';
 import YearStrip from '../../components/YearStrip.astro';
-import { getGraph, subgraph, KIND_LABELS, KIND_COLORS, NODE_KINDS } from '../../lib/graph';
+import CausalChains from '../../components/CausalChains.astro';
+import { getGraph, subgraph, hubs, KIND_LABELS, KIND_COLORS, NODE_KINDS } from '../../lib/graph';
 import { getWeeklies, formatPublishDate, formatIssue, yearSpan } from '../../lib/weekly';
 
 export async function getStaticPaths() {
@@ -20,6 +21,13 @@ const graph = subgraph(await getGraph(), entry.data.nodes);
 const events = graph.nodes.filter((n) => n.kind === 'event');
 const groups = NODE_KINDS.map((k) => ({ k, nodes: graph.nodes.filter((n) => n.kind === k) })).filter((g) => g.nodes.length);
 const toc = headings.filter((h) => h.depth === 2);
+const hubNodes = hubs(graph, 4);
+const { keyQuestion, takeaways, chains, perspectives } = entry.data;
+// 本期中跨越其他专题的节点：说明这期和往期如何连接
+const all = await getWeeklies();
+const crossLinks = graph.nodes
+  .map((n) => ({ n, others: all.filter((w) => w.id !== entry.id && w.data.nodes.includes(n.id)) }))
+  .filter((x) => x.others.length);
 ---
 
 <Base title={entry.data.title} description={entry.data.summary}>
@@ -46,9 +54,58 @@ const toc = headings.filter((h) => h.depth === 2);
     <YearStrip nodes={graph.nodes} height={90} />
   </header>
 
+  {
+    (keyQuestion || takeaways.length > 0) && (
+      <section class="brief">
+        {keyQuestion && (
+          <div class="question">
+            <p class="label">核心问题</p>
+            <p class="q">{keyQuestion}</p>
+          </div>
+        )}
+        {takeaways.length > 0 && (
+          <div class="takeaways">
+            <p class="label">本期要点</p>
+            <ol>
+              {takeaways.map((t) => <li>{t}</li>)}
+            </ol>
+          </div>
+        )}
+      </section>
+    )
+  }
+
   <div class="rule"><h2>交互探索</h2></div>
   <p class="hint">在地图、时间轴或关系网络中点击任意节点，三个视图会同步定位；右侧面板显示详情和关联。</p>
   <TripleView graph={graph} focus={entry.data.focus} />
+
+  {
+    chains.length > 0 && (
+      <section>
+        <div class="rule"><h2>关键因果链</h2></div>
+        <p class="hint">把散落的事件串成几条主线。每一步的关系都来自知识图谱；点击"在图中高亮"可在上方三视图里查看整条链。</p>
+        <CausalChains graph={graph} chains={chains} where={`weekly/${entry.id}`} />
+      </section>
+    )
+  }
+
+  {
+    perspectives.length > 0 && (
+      <section>
+        <div class="rule"><h2>多方视角</h2></div>
+        <div class="persp">
+          {perspectives.map((pv) => (
+            <div class="persp-card">
+              <p class="persp-label">{pv.label}</p>
+              <p>{pv.view}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <div class="rule"><h2>深度阅读</h2></div>
 
   <div class="reading">
     <article class="prose">
@@ -63,6 +120,37 @@ const toc = headings.filter((h) => h.depth === 2);
               {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
             </ol>
           </nav>
+        )
+      }
+      {
+        hubNodes.length > 0 && (
+          <div class="side-block">
+            <p class="side-title">枢纽节点</p>
+            <p class="side-note">本期关联最多的节点，往往是理解全局的关键。</p>
+            <ol class="hubs">
+              {hubNodes.map(({ node, degree }) => (
+                <li>
+                  <a href={`/node/${node.id}/`}>{node.title}</a>
+                  <span>{degree} 条关联</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )
+      }
+      {
+        crossLinks.length > 0 && (
+          <div class="side-block">
+            <p class="side-title">与往期的连接</p>
+            <ul class="cross">
+              {crossLinks.map(({ n, others }) => (
+                <li>
+                  <a href={`/node/${n.id}/`}>{n.title}</a>
+                  <span>也出现在：{others.map((w) => w.data.title).join('、')}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )
       }
       <div class="side-block">
@@ -88,6 +176,25 @@ const toc = headings.filter((h) => h.depth === 2);
 </Base>
 
 <style>
+  .brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; margin-top: 32px; }
+  .brief > div { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 18px 22px; box-shadow: var(--shadow); }
+  .brief .label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 6px; }
+  .question { background: linear-gradient(135deg, #fff, #fff6f3) !important; }
+  .q { font-size: 1.25rem; font-weight: 700; line-height: 1.5; margin: 0; letter-spacing: -0.01em; }
+  .takeaways ol { margin: 0; padding-left: 1.3em; color: var(--ink-2); }
+  .takeaways li { margin: 4px 0; }
+  .takeaways li::marker { color: var(--accent); font-weight: 700; }
+  .persp { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .persp-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 16px 18px; }
+  .persp-card p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
+  .persp-card .persp-label { font-weight: 700; color: var(--ink); margin-bottom: 6px; font-size: 0.98rem; }
+  .side-note { font-size: 0.8rem; color: var(--muted); margin: -4px 0 8px; }
+  .hubs { margin: 0; padding-left: 1.3em; font-size: 0.9rem; }
+  .hubs li { margin: 3px 0; }
+  .hubs span, .cross span { color: var(--muted); font-size: 0.78rem; margin-left: 6px; }
+  .cross { list-style: none; margin: 0; padding: 0; font-size: 0.88rem; }
+  .cross span { display: block; margin-left: 0; }
+  @media (max-width: 860px) { .brief { grid-template-columns: 1fr; } }
   .masthead { max-width: 980px; }
   .masthead .issue { color: var(--accent); font-weight: 700; }
   .masthead h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); margin: 14px 0 18px; }

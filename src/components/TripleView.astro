@@ -140,6 +140,30 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
   .tv .rel .note { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
   .tv .debated { font-size: 0.68rem; color: var(--gold); background: rgba(232, 183, 90, 0.12); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
 
+  .tv .d-sig { font-size: 0.88rem; color: var(--ink-2); background: var(--paper-2); border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; }
+  .tv .d-sig b { display: block; font-size: 0.7rem; letter-spacing: 0.08em; color: var(--muted); font-family: var(--mono); font-weight: 600; }
+  .tv .rel-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .tv .rel-meta span, .tv .p-link .lag { font-size: 0.68rem; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+  .tv .mech { background: var(--paper-2); color: var(--ink-2); }
+  .tv .lag { background: #eef3fe; color: #2f5fc4; }
+  .tv .strength { border: 1px solid var(--line-strong); color: var(--ink-2); }
+  .tv .strength.s-direct { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .tv .analysis { margin-top: 6px; font-size: 0.82rem; }
+  .tv .analysis summary { cursor: pointer; color: var(--accent); font-size: 0.75rem; font-weight: 600; list-style: none; }
+  .tv .analysis summary::-webkit-details-marker { display: none; }
+  .tv .analysis summary::before { content: '+ '; }
+  .tv .analysis[open] summary::before { content: '− '; }
+  .tv .analysis p { margin: 6px 0 0; color: var(--ink-2); line-height: 1.7; border-left: 2px solid var(--accent-soft); padding-left: 10px; }
+  .tv .path { list-style: none; padding: 0; margin: 12px 0 0; }
+  .tv .path li { position: relative; }
+  .tv .path li > button { all: unset; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+  .tv .path li > button:hover { color: var(--accent); }
+  .tv .path li > button i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .tv .path .p-date { display: block; font-size: 0.74rem; color: var(--muted); margin-left: 18px; }
+  .tv .p-link { margin: 6px 0 8px 4px; padding: 4px 0 4px 14px; border-left: 2px dashed var(--line-strong); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.78rem; }
+  .tv .p-arrow { color: var(--accent); font-weight: 700; }
+  .tv .p-note { flex-basis: 100%; color: var(--muted); }
+
   /* 地图 */
   .tv .maplibregl-ctrl-group { border-radius: 8px; box-shadow: var(--shadow); border: 1px solid var(--line); }
   .tv .maplibregl-ctrl-attrib { color: var(--muted); }

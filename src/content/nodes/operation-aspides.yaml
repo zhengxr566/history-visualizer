@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 欧盟"盾牌"护航行动, en: Operation Aspides }
+start: "2024-02-19"
+location: { name: 红海南部, lat: 16.5, lng: 41.0 }
+summary: >-
+  欧盟启动海上护航行动，任务限定为保护商船、拦截来袭导弹和无人机，不参与对也门陆上目标的打击。
+significance: >-
+  与美英的打击行动区分开来，体现了欧洲在"保障航运"与"避免卷入冲突"之间的平衡。
+tags: [欧盟, 航运, 国际安全]
+sources:
+  - { title: "Wikipedia: Operation Aspides", url: "https://en.wikipedia.org/wiki/Operation_Aspides" }

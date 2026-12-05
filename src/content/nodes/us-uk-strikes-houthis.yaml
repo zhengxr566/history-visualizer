@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 美英空袭胡塞目标, en: US and UK strikes on Houthi targets }
+start: "2024-01-12"
+location: { name: 也门西部, lat: 15.0, lng: 43.2 }
+summary: >-
+  美国和英国对也门境内胡塞武装的军事目标发动空袭，此后多次打击。胡塞武装并未因此停止对商船的袭击。
+significance: >-
+  从被动护航转向主动打击，是危机升级的标志；打击未能迅速恢复航运，也说明海上威胁难以单靠空袭消除。
+tags: [美国, 英国, 也门]
+sources:
+  - { title: "Wikipedia: Red Sea crisis", url: "https://en.wikipedia.org/wiki/Red_Sea_crisis" }

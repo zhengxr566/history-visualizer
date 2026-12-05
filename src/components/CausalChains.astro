@@ -1,0 +1,109 @@
+---
+// 关键因果链：把一串节点及其之间的关系画成步骤卡片，并可在三视图中高亮。
+import { KIND_COLORS, MECHANISM_LABELS, formatLag, formatRange, type Graph } from '../lib/constants';
+import { resolveChain } from '../lib/graph';
+
+interface Props {
+  graph: Graph;
+  chains: { title: string; nodes: string[]; analysis: string }[];
+  where: string;
+}
+const { graph, chains, where } = Astro.props;
+const resolved = chains.map((c, i) => ({ ...c, steps: resolveChain(graph, c.nodes, `${where} 第 ${i + 1} 条因果链`) }));
+---
+
+<div class="chains">
+  {
+    resolved.map((c, ci) => (
+      <article class="chain">
+        <header class="chain-head">
+          <span class="chain-n">链 {String(ci + 1).padStart(2, '0')}</span>
+          <h3>{c.title}</h3>
+          <button type="button" class="chain-btn" data-path={JSON.stringify(c.nodes)} data-title={c.title}>
+            在图中高亮 ↗
+          </button>
+        </header>
+        <ol class="steps">
+          {c.steps.map((s) => (
+            <li class="step">
+              <a class="node" href={`/node/${s.node.id}/`}>
+                <i style={`background:${KIND_COLORS[s.node.kind]}`} />
+                <span class="node-title">{s.node.title}</span>
+                {s.node.start && <span class="node-date">{formatRange(s.node.start, s.node.end)}</span>}
+              </a>
+              {s.link && (
+                <div class="link">
+                  <span class="arrow" aria-hidden="true">{s.link.reversed ? '←' : '→'}</span>
+                  <span class="link-type">{s.link.edge.label}</span>
+                  {s.link.edge.lag !== undefined && <span class="link-lag">{formatLag(s.link.edge.lag)}</span>}
+                  {s.link.edge.mechanisms.map((m) => <span class="link-mech">{MECHANISM_LABELS[m]}</span>)}
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p class="chain-analysis">{c.analysis}</p>
+      </article>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.chain-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ids = JSON.parse(btn.dataset.path || '[]') as string[];
+      document.dispatchEvent(new CustomEvent('hv:path', { detail: { ids, title: btn.dataset.title } }));
+      document.querySelector('[data-triple-view]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+<style>
+  .chains { display: grid; gap: 16px; }
+  .chain { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px 20px; box-shadow: var(--shadow); }
+  .chain-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .chain-n { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.06em; }
+  .chain-head h3 { margin: 0; font-size: 1.15rem; flex: 1; min-width: 200px; }
+  .chain-btn {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 4px 14px;
+    cursor: pointer;
+  }
+  .chain-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .steps { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; }
+  .step { display: flex; align-items: center; }
+  .node {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    min-width: 120px;
+    position: relative;
+  }
+  .node:hover { text-decoration: none; border-color: var(--line-strong); color: var(--ink); }
+  .node i { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 50%; }
+  .node-title { font-weight: 600; font-size: 0.9rem; padding-right: 14px; }
+  .node-date { font-size: 0.72rem; color: var(--muted); font-family: var(--mono); }
+  .link { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0 8px; min-width: 64px; }
+  .arrow { color: var(--accent); font-weight: 700; line-height: 1; }
+  .link-type { font-size: 0.72rem; font-weight: 600; color: var(--accent); }
+  .link-lag { font-size: 0.66rem; color: #2f5fc4; }
+  .link-mech { font-size: 0.64rem; color: var(--muted); }
+  .chain-analysis { margin: 16px 0 0; color: var(--ink-2); font-size: 0.96rem; line-height: 1.8; max-width: 900px; }
+  @media (max-width: 760px) {
+    .steps { flex-direction: column; align-items: stretch; }
+    .step { flex-direction: column; align-items: stretch; }
+    .link { flex-direction: row; justify-content: flex-start; padding: 6px 0 6px 18px; gap: 6px; }
+    .arrow { transform: rotate(90deg); }
+  }
+</style>
