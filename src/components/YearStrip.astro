@@ -2,14 +2,16 @@
 // 静态"时间长河"条：把一组节点按年份画在一条横轴上。
 // 采用"距今对数"刻度：越近的年代越展开，越久远越压缩，适合"从今天往回追溯"的叙事。
 import { KIND_COLORS, type GraphNode } from '../lib/constants';
+import { shortYear, type Lang } from '../lib/i18n';
 
 interface Props {
   nodes: GraphNode[];
   height?: number;
   /** 深色背景上使用 */
   dark?: boolean;
+  lang: Lang;
 }
-const { nodes, height = 96, dark = false } = Astro.props;
+const { nodes, height = 96, dark = false, lang } = Astro.props;
 
 const year = (s: string) => (s.startsWith('-') ? -Number(s.slice(1).split('-')[0]) : Number(s.split('-')[0]));
 const items = nodes
@@ -36,13 +38,13 @@ if (items.length) {
 }
 // 交错排列点的高度，减少重叠
 const lanes = [axisY - 14, axisY - 30, axisY - 46];
-const fmt = (y: number) => (y < 0 ? `前${-y}` : String(y));
+const fmt = (y: number) => shortYear(y, lang);
 ---
 
 {
   items.length > 0 && (
     <figure class:list={['strip', { dark }]}>
-      <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" style={`height:${height}px`} role="img" aria-label={`时间跨度 ${fmt(svg.min)}–${fmt(svg.max)} 年，共 ${items.length} 个事件`}>
+      <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" style={`height:${height}px`} role="img" aria-label={lang === 'ja' ? `${fmt(svg.min)}–${fmt(svg.max)}年、出来事 ${items.length} 件` : `时间跨度 ${fmt(svg.min)}–${fmt(svg.max)} 年，共 ${items.length} 个事件`}>
         <line x1={padX} x2={W - padX} y1={axisY} y2={axisY} class="axis" />
         {svg.ticks.map((t) => (
           <line x1={x(t)} x2={x(t)} y1={axisY - 4} y2={axisY + 4} class="tick" />

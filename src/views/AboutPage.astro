@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { UI, labels, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const L = labels(lang);
+---
+
+<Base title={t.aboutTitle}>
+  <article class="prose">
+    <p class="eyebrow">About</p>
+    <h1>{t.aboutHeading}</h1>
+    <p>{t.aboutIntro}</p>
+    <h2>{t.aboutHowTo}</h2>
+    <p>{t.aboutKinds(Object.values(L.kind).join(t.listSep))}</p>
+    <p>{t.aboutRelations(Object.values(L.relation).join(t.listSep))}</p>
+    <h2>{t.aboutSources}</h2>
+    <p>{t.aboutSourcesText}</p>
+    {t.aboutTranslation && <p>{t.aboutTranslation}</p>}
+  </article>
+</Base>

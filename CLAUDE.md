@@ -8,4 +8,5 @@ Astro 静态站。每周一个头条专题，追溯历史背景，地图（MapLi
 - 每个节点必须有来源；不确定的 Wikidata QID 留空，不要猜。
 - 改完数据运行 `npm run build`：会校验结构和断链。
 - 浏览器端共享常量放在 `src/lib/constants.ts`（不能导入 astro:content）。
+- 双语：中文在根路径，日语在 `/ja/`。页面实现在 `src/views/`，`src/pages/` 和 `src/pages/ja/` 只是薄包装；界面文案全部在 `src/lib/i18n.ts`，不要在页面里写死中文。日语内容翻译放在 `src/content/ja/`，缺失时回退中文。
 - MapLibre 的 worker 通过 `?worker&url` 显式指定（见 triple-view.ts），不要删。

@@ -1,0 +1,356 @@
+// 多语言：界面文案、标签和日期格式。不依赖 astro:content，服务端和浏览器端都能导入。
+// 中文是默认语言（路径无前缀），日语在 /ja/ 下。内容翻译放在 src/content/ja/。
+import type { Mechanism, NodeKind, RelationType, Strength } from './constants';
+
+export const LANGS = ['zh', 'ja'] as const;
+export type Lang = (typeof LANGS)[number];
+export const DEFAULT_LANG: Lang = 'zh';
+
+export const HTML_LANG: Record<Lang, string> = { zh: 'zh-CN', ja: 'ja' };
+export const LANG_NAMES: Record<Lang, string> = { zh: '中文', ja: '日本語' };
+
+/** 站内路径加语言前缀："/node/x/" → "/ja/node/x/" */
+export function localePath(lang: Lang, path: string): string {
+  return lang === DEFAULT_LANG ? path : `/${lang}${path}`;
+}
+
+/** 从带前缀的路径中取出语言和不带前缀的路径 */
+export function splitLocale(pathname: string): { lang: Lang; path: string } {
+  const m = pathname.match(/^\/(ja)(\/.*|$)/);
+  return m ? { lang: m[1] as Lang, path: m[2] || '/' } : { lang: DEFAULT_LANG, path: pathname };
+}
+
+const KIND: Record<Lang, Record<NodeKind, string>> = {
+  zh: { event: '事件', person: '人物', organization: '组织', place: '地点', concept: '概念' },
+  ja: { event: '出来事', person: '人物', organization: '組織', place: '場所', concept: '概念' },
+};
+
+const RELATION: Record<Lang, Record<RelationType, string>> = {
+  zh: { caused: '导致', led_to: '演变为', precedent: '历史先例', reaction_to: '回应', part_of: '属于', involved: '参与', context: '背景' },
+  ja: { caused: '引き起こした', led_to: '発展', precedent: '歴史的先例', reaction_to: '対応', part_of: '一部', involved: '関与', context: '背景' },
+};
+
+const MECHANISM: Record<Lang, Record<Mechanism, string>> = {
+  zh: { political: '政治', economic: '经济', military: '军事', ideological: '意识形态', legal: '法律', geographic: '地理', technological: '技术', social: '社会' },
+  ja: { political: '政治', economic: '経済', military: '軍事', ideological: 'イデオロギー', legal: '法', geographic: '地理', technological: '技術', social: '社会' },
+};
+
+const STRENGTH: Record<Lang, Record<Strength, string>> = {
+  zh: { direct: '直接作用', contributing: '促成因素', background: '背景因素' },
+  ja: { direct: '直接的要因', contributing: '促進要因', background: '背景要因' },
+};
+
+const zh = {
+  siteName: '历史可视化',
+  siteDescription: '从每周头条出发，追溯历史背景，用地图、时间轴和关系网络把历史事件连成一张知识网络。',
+  homeAria: '历史可视化 首页',
+  navAria: '主导航',
+  nav: { home: '首页', weekly: '每周专题', graph: '知识网络', about: '关于' },
+  footTagline: ['今天的新闻，都有很长的来历。', '每周一个头条，追溯它的来龙去脉。'],
+  footBrowse: '浏览',
+  footNote: '说明',
+  footNoteText: '内容以公开资料为基础，每个节点列出参考来源。历史因果常有多种解读，有争议的关系以虚线标注。欢迎指正。',
+  langSwitch: '切换语言',
+
+  // 首页
+  heroEyebrow: '每周一个头条 · 追溯它的历史',
+  heroTitle: ['今天的新闻，', '都有很长的', '来历', '。'],
+  heroLead:
+    '每周选一条重大新闻，沿着因果链往回追溯，用地图、时间轴和关系网络呈现。所有专题共享同一张历史知识网络，读得越多，越能看清事件之间的联系。',
+  readLatest: '阅读本周专题',
+  exploreGraph: '探索知识网络 →',
+  stats: { issues: '期专题', events: '个历史事件', nodes: '个知识节点', edges: '条关联' },
+  latestIssue: '本周专题',
+  timeSpan: '时间跨度',
+  nNodes: (n: number) => `${n} 个节点`,
+  nEdges: (n: number) => `${n} 条关联`,
+  readAndExplore: '阅读并探索 →',
+  threeViews: '三种视角看同一段历史',
+  views: [
+    { t: '地图', d: '事件发生在哪里？从苏伊士到好望角，一眼看清地理格局。' },
+    { t: '时间轴', d: '事情按什么顺序发生？百年跨度和几天之内的变化放在同一条轴上。' },
+    { t: '关系网络', d: '谁导致了什么？因果、先例、回应……把孤立的事件连成网络。' },
+  ],
+  pastIssues: '往期专题',
+  allIssues: '全部专题 →',
+
+  // 专题列表
+  weeklyTitle: '每周专题',
+  weeklyDescription: '历史可视化的每周专题合集：从头条新闻出发追溯历史背景。',
+  weeklyCount: (n: number) => `共 ${n} 期`,
+  weeklyIntro: '每期从一条头条新闻出发，沿因果链往回追溯。最新的在最前面。',
+  issuePrefix: '第',
+  issueSuffix: '期',
+  draft: '草稿',
+  noTranslation: '',
+
+  // 专题页
+  weeklyLabel: '每周专题',
+  headlineLabel: '本周头条',
+  historicalEvents: '历史事件',
+  knowledgeNodes: '知识节点',
+  relations: '关联',
+  keyQuestion: '核心问题',
+  takeaways: '本期要点',
+  explore: '交互探索',
+  exploreHint: '在地图、时间轴或关系网络中点击任意节点，三个视图会同步定位；右侧面板显示详情和关联。',
+  chains: '关键因果链',
+  chainsHint: '把散落的事件串成几条主线。每一步的关系都来自知识图谱；点击"在图中高亮"可在上方三视图里查看整条链。',
+  perspectives: '多方视角',
+  deepReading: '深度阅读',
+  toc: '目录',
+  tocAria: '本文目录',
+  hubs: '枢纽节点',
+  hubsNote: '本期关联最多的节点，往往是理解全局的关键。',
+  nRelations: (n: number) => `${n} 条关联`,
+  crossLinks: '与往期的连接',
+  alsoIn: '也出现在：',
+  listSep: '、',
+  issueNodes: '本期节点',
+  pagerAria: '上一期和下一期',
+  prevIssue: '← 上一期',
+  nextIssue: '下一期 →',
+
+  // 因果链
+  chainN: (n: number) => `链 ${String(n).padStart(2, '0')}`,
+  highlight: '在图中高亮 ↗',
+
+  // 节点页
+  time: '时间',
+  place: '地点',
+  directRelations: '直接关联',
+  nItems: (n: number) => `${n} 条`,
+  appearsIn: '出现专题',
+  nIssues: (n: number) => `${n} 期`,
+  significance: '历史意义',
+  keyFacts: '关键事实',
+  background: '背景',
+  graphSection: '关联图谱',
+  analysisSection: '关联分析',
+  upstream: '由何而来',
+  upstreamHint: '原因、背景、先例，以及本事件所回应的对象',
+  downstream: '影响了什么',
+  downstreamHint: '后果、回响，以及针对本事件的回应',
+  relToThis: (label: string) => `${label}本节点`,
+  debated: '有争议',
+  debatedTitle: '学界对这条关系有不同看法',
+  appearsInIssues: '出现在这些专题中',
+  notInIssues: '暂未出现在专题中。',
+  sources: '参考来源',
+
+  // 知识网络
+  graphTitle: '知识网络',
+  graphDescription: '历史可视化收录的全部历史事件、人物、组织和它们之间的关系。',
+  graphIntro: '网站收录的全部节点和关系。每周的新专题都会接入这张网络，不同时代、不同地区的事件由此连在一起。',
+
+  // 关于
+  aboutTitle: '关于',
+  aboutHeading: '关于历史可视化',
+  aboutIntro:
+    '新闻告诉我们发生了什么，历史告诉我们为什么会发生。每周我们选一条重大头条，往回追溯它的背景，并把涉及的事件、人物、组织和地点放进同一张知识网络。专题越多，网络越密，不同事件之间的联系也越清楚。',
+  aboutHowTo: '怎么读这张网络',
+  aboutKinds: (s: string) => `节点分为：${s}。`,
+  aboutRelations: (s: string) => `关系分为：${s}。虚线表示学界对这条关系存在争议。`,
+  aboutSources: '来源与更正',
+  aboutSourcesText: '每个节点都列出了参考来源。历史因果往往有多种解释，我们尽量呈现主流观点并标注争议。如发现错误，欢迎来信指正。',
+  aboutTranslation: '',
+
+  // 三视图（浏览器端）
+  tv: {
+    map: '地图',
+    mapSub: '在哪里',
+    network: '关系网络',
+    networkSub: '为什么',
+    timeline: '时间轴',
+    timelineSub: '何时 · 拖动平移，Ctrl + 滚轮缩放',
+    fitAll: '⤢ 全部',
+    fitAllTitle: '显示全部节点',
+    noLocation: '这些节点没有地理位置',
+    noTime: '这些节点没有时间信息',
+    hint: '点击地图、时间轴或网络中的任意节点，查看详情和关联。',
+    nodeDetail: '节点详情 →',
+    toThis: '→ 本条',
+    fromThis: '本条 →',
+    analysis: '关联分析',
+    chain: '因果链',
+    chainHint: '↑ 表示关系方向与阅读方向相反。点击节点查看详情。',
+  },
+};
+
+type Dict = typeof zh;
+
+const ja: Dict = {
+  siteName: '歴史可視化',
+  siteDescription: '毎週のヘッドラインから歴史的背景をたどり、地図・年表・関係ネットワークで出来事をつなぐ歴史の知識ネットワーク。',
+  homeAria: '歴史可視化 ホーム',
+  navAria: 'メインナビゲーション',
+  nav: { home: 'ホーム', weekly: '特集', graph: 'ネットワーク', about: '概要' },
+  footTagline: ['今日のニュースには、長い来歴がある。', '毎週ひとつのヘッドラインから、その背景をたどります。'],
+  footBrowse: 'メニュー',
+  footNote: 'ご注意',
+  footNoteText:
+    '公開資料に基づいて作成し、各ノードに参考文献を記載しています。歴史の因果関係には複数の解釈があり、議論のある関係は破線で示しています。ご指摘を歓迎します。',
+  langSwitch: '言語を切り替える',
+
+  heroEyebrow: '毎週ひとつのヘッドライン · その歴史をたどる',
+  heroTitle: ['今日のニュースには、', '長い', '来歴', 'がある。'],
+  heroLead:
+    '毎週ひとつの重大ニュースを選び、因果の連鎖をさかのぼって、地図・年表・関係ネットワークで示します。すべての特集はひとつの知識ネットワークを共有しており、読み進めるほど出来事どうしのつながりが見えてきます。',
+  readLatest: '今週の特集を読む',
+  exploreGraph: '知識ネットワークを探索 →',
+  stats: { issues: '本の特集', events: '件の出来事', nodes: '個のノード', edges: '本の関係' },
+  latestIssue: '今週の特集',
+  timeSpan: '時間の幅',
+  nNodes: (n: number) => `${n} ノード`,
+  nEdges: (n: number) => `${n} 関係`,
+  readAndExplore: '読んで探索する →',
+  threeViews: '三つの視点で同じ歴史を見る',
+  views: [
+    { t: '地図', d: 'どこで起きたのか。スエズから喜望峰まで、地理的な構図がひと目でわかります。' },
+    { t: '年表', d: 'どんな順序で起きたのか。百年単位の流れと数日間の変化を同じ軸に並べます。' },
+    { t: '関係ネットワーク', d: '何が何を引き起こしたのか。因果・先例・対応……孤立した出来事をネットワークでつなぎます。' },
+  ],
+  pastIssues: 'バックナンバー',
+  allIssues: 'すべての特集 →',
+
+  weeklyTitle: '週刊特集',
+  weeklyDescription: '歴史可視化の週刊特集一覧。ヘッドラインから歴史的背景をたどります。',
+  weeklyCount: (n: number) => `全 ${n} 号`,
+  weeklyIntro: '毎号ひとつのヘッドラインから、因果の連鎖をさかのぼります。新しい号から順に並べています。',
+  issuePrefix: '第',
+  issueSuffix: '号',
+  draft: '下書き',
+  noTranslation: '日本語版は準備中です。',
+
+  weeklyLabel: '週刊特集',
+  headlineLabel: '今週のヘッドライン',
+  historicalEvents: '出来事',
+  knowledgeNodes: 'ノード',
+  relations: '関係',
+  keyQuestion: '核心となる問い',
+  takeaways: '今号のポイント',
+  explore: 'インタラクティブ探索',
+  exploreHint: '地図・年表・関係ネットワークのどのノードをクリックしても、三つのビューが連動します。右側のパネルに詳細と関係が表示されます。',
+  chains: '主要な因果の連鎖',
+  chainsHint: '散らばった出来事を、いくつかの筋道にまとめました。各ステップの関係は知識グラフに基づいています。「図でハイライト」を押すと、上の三つのビューで連鎖全体を確認できます。',
+  perspectives: '多様な視点',
+  deepReading: '解説',
+  toc: '目次',
+  tocAria: '本文の目次',
+  hubs: 'ハブとなるノード',
+  hubsNote: '今号で関係が最も多いノード。全体を理解する鍵になることが多い。',
+  nRelations: (n: number) => `関係 ${n} 本`,
+  crossLinks: '過去の号とのつながり',
+  alsoIn: '登場する号：',
+  listSep: '、',
+  issueNodes: '今号のノード',
+  pagerAria: '前の号と次の号',
+  prevIssue: '← 前の号',
+  nextIssue: '次の号 →',
+
+  chainN: (n: number) => `連鎖 ${String(n).padStart(2, '0')}`,
+  highlight: '図でハイライト ↗',
+
+  time: '時期',
+  place: '場所',
+  directRelations: '直接の関係',
+  nItems: (n: number) => `${n} 本`,
+  appearsIn: '登場する特集',
+  nIssues: (n: number) => `${n} 号`,
+  significance: '歴史的意義',
+  keyFacts: '主な事実',
+  background: '背景',
+  graphSection: '関係図',
+  analysisSection: '関係の分析',
+  upstream: 'どこから来たのか',
+  upstreamHint: '原因・背景・先例、およびこの出来事が対応した相手',
+  downstream: '何に影響したのか',
+  downstreamHint: '結果・余波、およびこの出来事への対応',
+  relToThis: (label: string) => `${label} → このノード`,
+  debated: '議論あり',
+  debatedTitle: 'この関係については研究者の間で見解が分かれています',
+  appearsInIssues: '登場する特集',
+  notInIssues: 'まだ特集には登場していません。',
+  sources: '参考文献',
+
+  graphTitle: '知識ネットワーク',
+  graphDescription: '歴史可視化が収録するすべての出来事・人物・組織と、その関係。',
+  graphIntro:
+    'サイトに収録されたすべてのノードと関係です。毎週の特集はこのネットワークに組み込まれ、異なる時代・地域の出来事がつながっていきます。',
+
+  aboutTitle: '概要',
+  aboutHeading: '歴史可視化について',
+  aboutIntro:
+    'ニュースは何が起きたかを伝え、歴史はなぜそれが起きたかを教えてくれます。毎週ひとつの重大なヘッドラインを選んでその背景をさかのぼり、関わる出来事・人物・組織・場所をひとつの知識ネットワークに収めます。特集が増えるほどネットワークは密になり、出来事どうしのつながりがよりはっきり見えてきます。',
+  aboutHowTo: 'ネットワークの読み方',
+  aboutKinds: (s: string) => `ノードの種類：${s}。`,
+  aboutRelations: (s: string) => `関係の種類：${s}。破線は、その関係について研究者の間で見解が分かれていることを示します。`,
+  aboutSources: '出典と訂正',
+  aboutSourcesText:
+    '各ノードには参考文献を記載しています。歴史の因果関係には多くの解釈があり、主流の見解を示しつつ議論のある点を明記するよう努めています。誤りにお気づきの際はご連絡ください。',
+  aboutTranslation: '日本語版は中国語版をもとに翻訳しています。翻訳が未完了の項目は中国語で表示されます。',
+
+  tv: {
+    map: '地図',
+    mapSub: 'どこで',
+    network: '関係ネットワーク',
+    networkSub: 'なぜ',
+    timeline: '年表',
+    timelineSub: 'いつ · ドラッグで移動、Ctrl + ホイールで拡大縮小',
+    fitAll: '⤢ 全体',
+    fitAllTitle: 'すべてのノードを表示',
+    noLocation: 'これらのノードには位置情報がありません',
+    noTime: 'これらのノードには時間情報がありません',
+    hint: '地図・年表・ネットワークのノードをクリックすると、詳細と関係が表示されます。',
+    nodeDetail: 'ノードの詳細 →',
+    toThis: '→ このノード',
+    fromThis: 'このノード →',
+    analysis: '関係の分析',
+    chain: '因果の連鎖',
+    chainHint: '↑ は関係の向きが読む方向と逆であることを示します。ノードをクリックすると詳細を表示します。',
+  },
+};
+
+export const UI: Record<Lang, Dict> = { zh, ja };
+
+export function labels(lang: Lang) {
+  return { kind: KIND[lang], relation: RELATION[lang], mechanism: MECHANISM[lang], strength: STRENGTH[lang] };
+}
+
+/** "1869-11-17" → "1869年11月17日"；"-0221" → "公元前221年"（日语："紀元前221年"） */
+export function formatDate(d: string | undefined, lang: Lang): string {
+  if (!d) return '';
+  const bc = d.startsWith('-');
+  const [y, m, day] = (bc ? d.slice(1) : d).split('-');
+  let s = `${bc ? (lang === 'ja' ? '紀元前' : '公元前') : ''}${Number(y)}年`;
+  if (m) s += `${Number(m)}月`;
+  if (day) s += `${Number(day)}日`;
+  return s;
+}
+
+export function formatRange(start: string | undefined, end: string | undefined, lang: Lang): string {
+  if (!start) return '';
+  return end && end !== start ? `${formatDate(start, lang)} – ${formatDate(end, lang)}` : formatDate(start, lang);
+}
+
+/** 时间间隔："同年"、"相隔 87 年"（日语："87年の隔たり"） */
+export function formatLag(lag: number | undefined, lang: Lang): string {
+  if (lag === undefined) return '';
+  if (lag === 0) return '同年';
+  return lang === 'ja' ? `${lag}年の隔たり` : `相隔 ${lag} 年`;
+}
+
+/** 年份简写，公元前加"前"：-221 → "前221" */
+export function shortYear(y: number, lang: Lang): string {
+  return y < 0 ? `${lang === 'ja' ? '前' : '前'}${-y}` : String(y);
+}
+
+export function formatPublishDate(d: Date): string {
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
+/** 期号："第 001 期" / "第 001 号" */
+export function formatIssue(n: number, lang: Lang): string {
+  const t = UI[lang];
+  return `${t.issuePrefix} ${String(n).padStart(3, '0')} ${t.issueSuffix}`;
+}

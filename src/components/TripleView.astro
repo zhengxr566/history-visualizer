@@ -1,43 +1,47 @@
 ---
-import { KIND_COLORS, KIND_LABELS, NODE_KINDS, type Graph } from '../lib/constants';
+import { KIND_COLORS, NODE_KINDS, type Graph } from '../lib/constants';
+import { UI, labels, type Lang } from '../lib/i18n';
 
 interface Props {
   graph: Graph;
   focus?: string;
+  lang: Lang;
 }
-const { graph, focus } = Astro.props;
+const { graph, focus, lang } = Astro.props;
+const t = UI[lang].tv;
+const L = labels(lang);
 // 防止数据里的 "</script>" 提前结束标签
 const json = JSON.stringify(graph).replace(/</g, '\\u003c');
 const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind === k));
 ---
 
-<section class="tv" data-triple-view data-focus={focus}>
+<section class="tv" data-triple-view data-focus={focus} data-lang={lang}>
   <script type="application/json" data-graph set:html={json} />
   <div class="panel map-panel">
-    <h3 class="panel-title"><span class="n">01</span>地图<small>在哪里</small></h3>
+    <h3 class="panel-title"><span class="n">01</span>{t.map}<small>{t.mapSub}</small></h3>
     <div class="view" data-map></div>
   </div>
   <div class="panel network-panel">
     <h3 class="panel-title">
-      <span class="n">02</span>关系网络<small>为什么</small>
+      <span class="n">02</span>{t.network}<small>{t.networkSub}</small>
       <span class="legend">
         {
           kindsPresent.map((k) => (
             <span class="legend-item">
               <i class={`shape shape-${k}`} style={`background:${KIND_COLORS[k]}`} />
-              {KIND_LABELS[k]}
+              {L.kind[k]}
             </span>
           ))
         }
-        <span class="legend-item"><i class="dash" />有争议</span>
+        <span class="legend-item"><i class="dash" />{UI[lang].debated}</span>
       </span>
     </h3>
     <div class="view" data-network></div>
-    <button type="button" class="fit-btn" data-fit title="显示全部节点">⤢ 全部</button>
+    <button type="button" class="fit-btn" data-fit title={t.fitAllTitle}>{t.fitAll}</button>
   </div>
   <aside class="panel detail-panel" data-detail aria-live="polite"></aside>
   <div class="panel timeline-panel">
-    <h3 class="panel-title"><span class="n">03</span>时间轴<small>何时 · 拖动平移，Ctrl + 滚轮缩放</small></h3>
+    <h3 class="panel-title"><span class="n">03</span>{t.timeline}<small>{t.timelineSub}</small></h3>
     <div data-timeline></div>
   </div>
 </section>

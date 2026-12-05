@@ -1,0 +1,9 @@
+---
+import WeeklyPage from '../../../views/WeeklyPage.astro';
+import { weeklyPaths } from '../../../lib/paths';
+
+export const getStaticPaths = () => weeklyPaths('ja');
+const { entry, newer, older } = Astro.props;
+---
+
+<WeeklyPage entry={entry} newer={newer} older={older} lang="ja" />

@@ -1,14 +1,18 @@
 ---
 // 关键因果链：把一串节点及其之间的关系画成步骤卡片，并可在三视图中高亮。
-import { KIND_COLORS, MECHANISM_LABELS, formatLag, formatRange, type Graph } from '../lib/constants';
+import { KIND_COLORS, type Graph } from '../lib/constants';
 import { resolveChain } from '../lib/graph';
+import { UI, labels, localePath, formatLag, formatRange, type Lang } from '../lib/i18n';
 
 interface Props {
   graph: Graph;
   chains: { title: string; nodes: string[]; analysis: string }[];
   where: string;
+  lang: Lang;
 }
-const { graph, chains, where } = Astro.props;
+const { graph, chains, where, lang } = Astro.props;
+const t = UI[lang];
+const L = labels(lang);
 const resolved = chains.map((c, i) => ({ ...c, steps: resolveChain(graph, c.nodes, `${where} 第 ${i + 1} 条因果链`) }));
 ---
 
@@ -17,26 +21,26 @@ const resolved = chains.map((c, i) => ({ ...c, steps: resolveChain(graph, c.node
     resolved.map((c, ci) => (
       <article class="chain">
         <header class="chain-head">
-          <span class="chain-n">链 {String(ci + 1).padStart(2, '0')}</span>
+          <span class="chain-n">{t.chainN(ci + 1)}</span>
           <h3>{c.title}</h3>
           <button type="button" class="chain-btn" data-path={JSON.stringify(c.nodes)} data-title={c.title}>
-            在图中高亮 ↗
+            {t.highlight}
           </button>
         </header>
         <ol class="steps">
           {c.steps.map((s) => (
             <li class="step">
-              <a class="node" href={`/node/${s.node.id}/`}>
+              <a class="node" href={localePath(lang, `/node/${s.node.id}/`)}>
                 <i style={`background:${KIND_COLORS[s.node.kind]}`} />
                 <span class="node-title">{s.node.title}</span>
-                {s.node.start && <span class="node-date">{formatRange(s.node.start, s.node.end)}</span>}
+                {s.node.start && <span class="node-date">{formatRange(s.node.start, s.node.end, lang)}</span>}
               </a>
               {s.link && (
                 <div class="link">
                   <span class="arrow" aria-hidden="true">{s.link.reversed ? '←' : '→'}</span>
                   <span class="link-type">{s.link.edge.label}</span>
-                  {s.link.edge.lag !== undefined && <span class="link-lag">{formatLag(s.link.edge.lag)}</span>}
-                  {s.link.edge.mechanisms.map((m) => <span class="link-mech">{MECHANISM_LABELS[m]}</span>)}
+                  {s.link.edge.lag !== undefined && <span class="link-lag">{formatLag(s.link.edge.lag, lang)}</span>}
+                  {s.link.edge.mechanisms.map((m) => <span class="link-mech">{L.mechanism[m]}</span>)}
                 </div>
               )}
             </li>

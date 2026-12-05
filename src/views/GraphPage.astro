@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import TripleView from '../components/TripleView.astro';
+import { getGraph } from '../lib/graph';
+import { UI, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const graph = await getGraph(lang);
+---
+
+<Base title={t.graphTitle} description={t.graphDescription}>
+  <header class="page-head">
+    <p class="eyebrow">Knowledge Graph<span class="sep">/</span>{t.nNodes(graph.nodes.length)} · {t.nEdges(graph.edges.length)}</p>
+    <h1>{t.graphTitle}</h1>
+    <p class="intro">{t.graphIntro}</p>
+  </header>
+  <TripleView graph={graph} lang={lang} />
+</Base>
+
+<style>
+  .page-head { max-width: 820px; }
+  .intro { color: var(--ink-2); margin: 0; font-size: 1.05rem; }
+</style>

@@ -1,23 +1,39 @@
 ---
+// 字体：拉丁字母用 Inter；中日文优先用系统自带的高质量字体（苹果设备的苹方 / 冬青黑体），
+// 其他设备回退到自托管的思源黑体（Noto Sans SC / JP）。字体按 unicode-range 切片，浏览器只下载页面用到的部分。
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/noto-sans-jp';
+import { HTML_LANG, LANGS, LANG_NAMES, UI, localePath, splitLocale, type Lang } from '../lib/i18n';
+
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
+  /** 其他语言版本的地址；null 表示该语言没有对应页面（切换时去该语言首页） */
+  alternates?: Partial<Record<Lang, string | null>>;
 }
-const { title, description = '从每周头条出发，追溯历史背景，用地图、时间轴和关系网络把历史事件连成一张知识网络。' } =
-  Astro.props;
-const fullTitle = title === '历史可视化' ? '历史可视化 · History Visualizer' : `${title} · 历史可视化`;
+const { path: basePath, lang } = splitLocale(Astro.url.pathname);
+const t = UI[lang];
+const { title, description = t.siteDescription, alternates = {} } = Astro.props;
+const fullTitle = title ? `${title} · ${t.siteName}` : `${t.siteName} · History Visualizer`;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/', label: '首页' },
-  { href: '/weekly/', label: '每周专题' },
-  { href: '/graph/', label: '知识网络' },
-  { href: '/about/', label: '关于' },
+  { href: localePath(lang, '/'), label: t.nav.home },
+  { href: localePath(lang, '/weekly/'), label: t.nav.weekly },
+  { href: localePath(lang, '/graph/'), label: t.nav.graph },
+  { href: localePath(lang, '/about/'), label: t.nav.about },
 ];
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const home = localePath(lang, '/');
+const isActive = (href: string) => (href === home ? path === home : path.startsWith(href));
+// 各语言版本的地址：默认是同一路径换前缀
+const alt = Object.fromEntries(
+  LANGS.map((l) => [l, alternates[l] === undefined ? localePath(l, basePath) : alternates[l]]),
+) as Record<Lang, string | null>;
+const others = LANGS.filter((l) => l !== lang);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={HTML_LANG[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,12 +46,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    {
+      LANGS.filter((l) => alt[l]).map((l) => (
+        <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(alt[l]!, Astro.site)} />
+      ))
+    }
+    {alt.zh && <link rel="alternate" hreflang="x-default" href={new URL(alt.zh, Astro.site)} />}
   </head>
   <body>
     <div class="bg-glow" aria-hidden="true"></div>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="历史可视化 首页">
+        <a class="brand" href={home} aria-label={t.homeAria}>
           <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
             <defs>
               <linearGradient id="mark-g" x1="0" y1="1" x2="1" y2="0">
@@ -49,19 +71,28 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             <circle cx="25" cy="9" r="2" fill="#e0492f" />
           </svg>
           <span class="wordmark">
-            <span class="zh">历史可视化</span>
+            <span class="zh">{t.siteName}</span>
             <span class="en">History Visualizer</span>
           </span>
         </a>
-        <nav aria-label="主导航">
+        <div class="bar-right">
+          <nav aria-label={t.navAria}>
+            {
+              nav.map((n) => (
+                <a href={n.href} class={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}>
+                  {n.label}
+                </a>
+              ))
+            }
+          </nav>
           {
-            nav.map((n) => (
-              <a href={n.href} class={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}>
-                {n.label}
+            others.map((l) => (
+              <a class="lang-switch" href={alt[l] ?? localePath(l, '/')} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-label={`${t.langSwitch}：${LANG_NAMES[l]}`}>
+                {LANG_NAMES[l]}
               </a>
             ))
           }
-        </nav>
+        </div>
       </div>
     </header>
 
@@ -72,18 +103,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <footer class="site-footer">
       <div class="wrap foot">
         <div>
-          <p class="foot-brand">历史可视化</p>
-          <p>今天的新闻，都有很长的来历。<br />每周一个头条，追溯它的来龙去脉。</p>
+          <p class="foot-brand">{t.siteName}</p>
+          <p>{t.footTagline[0]}<br />{t.footTagline[1]}</p>
         </div>
         <div>
-          <p class="foot-title">浏览</p>
+          <p class="foot-title">{t.footBrowse}</p>
           <ul>
             {nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
           </ul>
         </div>
         <div>
-          <p class="foot-title">说明</p>
-          <p>内容以公开资料为基础，每个节点列出参考来源。历史因果常有多种解读，有争议的关系以虚线标注。欢迎指正。</p>
+          <p class="foot-title">{t.footNote}</p>
+          <p>{t.footNoteText}</p>
         </div>
       </div>
       <div class="wrap fine">© {new Date().getFullYear()} historyvisualizer.com</div>
@@ -110,12 +141,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     --gold: #b7791f;
     --link: #0c0c0d;
     --grad: linear-gradient(100deg, #e0492f, #f08a4b);
-    --serif: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-    --sans: var(--serif);
-    --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+    /* 字体：拉丁字母 → 中日文。中文和日文分别使用各自的字形（同一个汉字在两种语言中写法不同） */
+    --latin: 'Inter Variable', 'Inter', -apple-system, 'Segoe UI';
+    --cjk-zh: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Noto Sans SC Variable', 'Microsoft YaHei', sans-serif;
+    --cjk-ja: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Source Han Sans JP', 'Noto Sans JP Variable', 'Yu Gothic UI', Meiryo, sans-serif;
+    --cjk: var(--cjk-zh);
+    --sans: var(--latin), var(--cjk);
+    --serif: var(--sans);
+    --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, var(--cjk);
     --radius: 12px;
     --shadow: 0 1px 2px rgba(16, 18, 24, 0.04), 0 10px 30px -18px rgba(16, 18, 24, 0.18);
   }
+  :root:lang(ja) { --cjk: var(--cjk-ja); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; background: var(--paper); }
   body {
@@ -124,6 +161,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     font-family: var(--sans);
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
+    /* 中日文排版：严格断行（避免标点出现在行首）、中西文之间自动留空、行首标点挤压 */
+    line-break: strict;
+    text-autospace: normal;
+    text-spacing-trim: normal;
     position: relative;
     min-height: 100vh;
   }
@@ -144,8 +186,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   a { color: var(--link); text-decoration: none; }
   a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  h1, h2, h3, h4 { font-family: var(--sans); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-  h1 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0.15em 0 0.35em; letter-spacing: -0.02em; }
+  h1, h2, h3, h4 {
+    font-family: var(--sans);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  /* 日语标题：palt 让假名和标点按比例宽度排列，更紧凑。中文保持全角标点，避免逗号看起来像西文逗号 */
+  :lang(ja) :is(h1, h2, h3, h4, .q) { font-feature-settings: 'palt'; letter-spacing: 0.02em; }
+  h1 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0.15em 0 0.35em; font-weight: 700; letter-spacing: 0; }
+  /* 日语标题按词组断行，避免把一个词拆到两行 */
+  :lang(ja) :is(h1, h2, h3, .q) { word-break: auto-phrase; }
   h2 { font-size: 1.4rem; }
   .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
   .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -170,6 +222,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .site-header nav a { color: var(--ink-2); padding: 5px 14px; font-size: 0.9rem; border-radius: 999px; transition: background 0.15s, color 0.15s; }
   .site-header nav a:hover { color: var(--ink); background: rgba(12, 12, 13, 0.04); text-decoration: none; }
   .site-header nav a.active { color: #fff; background: var(--ink); font-weight: 600; }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .lang-switch { font-size: 0.82rem; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: rgba(255, 255, 255, 0.7); white-space: nowrap; }
+  .lang-switch:hover { text-decoration: none; border-color: var(--line-strong); color: var(--ink); }
 
   main { padding-top: 40px; padding-bottom: 72px; min-height: 70vh; }
 
@@ -230,7 +285,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .kind-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
   /* 正文排版 */
-  .prose { max-width: 720px; min-width: 0; font-size: 1.04rem; color: var(--ink-2); }
+  .prose { max-width: 720px; min-width: 0; font-size: 1.0625rem; line-height: 1.9; letter-spacing: 0.02em; color: var(--ink-2); }
+  .prose p, .prose li { text-wrap: pretty; }
+  .prose p { margin: 0 0 1.1em; }
   .prose h2 { font-size: 1.45rem; color: var(--ink); margin: 2.2em 0 0.6em; }
   .prose h2, .prose h3 { scroll-margin-top: 84px; }
   .prose strong { color: var(--ink); }
@@ -263,6 +320,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .bar { height: 56px; gap: 8px; }
     .site-header nav { padding: 2px; gap: 0; }
     .site-header nav a { padding: 4px 8px; font-size: 0.82rem; white-space: nowrap; }
+    .bar-right { gap: 6px; }
+    .lang-switch { padding: 4px 8px; font-size: 0.76rem; }
     .foot { grid-template-columns: 1fr; gap: 20px; }
   }
   @media (max-width: 420px) {

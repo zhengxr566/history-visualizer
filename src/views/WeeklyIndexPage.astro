@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import YearStrip from '../components/YearStrip.astro';
+import { getGraph, subgraph } from '../lib/graph';
+import { getWeeklies, yearSpan } from '../lib/weekly';
+import { UI, localePath, formatPublishDate, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const weeklies = await getWeeklies(lang);
+const graph = await getGraph(lang);
+const items = weeklies.map((w) => ({ w, g: subgraph(graph, w.data.nodes) }));
+---
+
+<Base title={t.weeklyTitle} description={t.weeklyDescription}>
+  <header class="page-head">
+    <p class="eyebrow">Weekly<span class="sep">/</span>{t.weeklyCount(weeklies.length)}</p>
+    <h1>{t.weeklyTitle}</h1>
+    <p class="intro">{t.weeklyIntro}</p>
+    {weeklies.length === 0 && t.noTranslation && <p class="intro">{t.noTranslation}</p>}
+  </header>
+
+  <div class="list">
+    {
+      items.map(({ w, g }) => (
+        <a class="card item" href={localePath(lang, `/weekly/${w.id}/`)}>
+          <div class="num">
+            <span class="issue-label">{t.issuePrefix}</span>
+            <span class="issue-n">{String(w.issue).padStart(3, '0')}</span>
+            <span class="issue-label">{t.issueSuffix}</span>
+          </div>
+          <div class="body">
+            <p class="eyebrow">
+              {formatPublishDate(w.data.publishDate)}
+              {w.data.draft && <span class="draft">{t.draft}</span>}
+            </p>
+            <h2>{w.data.title}</h2>
+            <p class="headline">{w.data.headline}</p>
+            <p class="summary">{w.data.summary}</p>
+            <p class="meta">
+              {yearSpan(g.nodes.filter((n) => n.kind === 'event').map((n) => n.start), lang)} · {t.nNodes(g.nodes.length)} · {t.nEdges(g.edges.length)}
+            </p>
+            <YearStrip nodes={g.nodes} height={80} lang={lang} />
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .page-head { max-width: 760px; margin-bottom: 28px; }
+  .intro { color: var(--ink-2); margin: 0; }
+  .list { display: grid; gap: 20px; max-width: 980px; }
+  .item { display: grid; grid-template-columns: 96px 1fr; gap: 24px; color: inherit; transition: border-color 0.15s, transform 0.15s; }
+  .item:hover { text-decoration: none; border-color: var(--line-strong); transform: translateY(-2px); }
+  .num { display: flex; flex-direction: column; align-items: center; border-right: 1px solid var(--line); padding-right: 20px; font-family: var(--serif); }
+  .issue-n { font-family: var(--mono); font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .issue-label { font-size: 0.8rem; color: var(--muted); }
+  .item h2 { margin: 4px 0; font-size: 1.5rem; }
+  .headline { color: var(--ink-2); margin: 0 0 6px; font-size: 0.95rem; }
+  .summary { color: var(--ink-2); margin: 0 0 10px; }
+  .meta { font-size: 0.8rem; color: var(--muted); margin: 0; }
+  .draft { margin-left: 8px; background: rgba(232, 183, 90, 0.12); color: var(--gold); padding: 0 8px; border-radius: 999px; letter-spacing: 0; }
+  @media (max-width: 640px) {
+    .item { grid-template-columns: 1fr; gap: 8px; }
+    .num { flex-direction: row; gap: 4px; border-right: none; padding-right: 0; align-items: baseline; }
+    .issue-n { font-size: 1.4rem; }
+  }
+</style>

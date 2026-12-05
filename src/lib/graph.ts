@@ -1,29 +1,99 @@
-import { getCollection } from 'astro:content';
-import { RELATION_LABELS, yearOf, type Graph, type GraphEdge, type GraphNode } from './constants';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { yearOf, type Graph, type GraphEdge, type GraphNode } from './constants';
+import { labels, type Lang } from './i18n';
 
 export * from './constants';
 
-let cache: Promise<Graph> | undefined;
+export type NodeText = {
+  title: string;
+  location?: string;
+  summary: string;
+  significance?: string;
+  background?: string;
+  keyFacts: string[];
+  tags: string[];
+};
+
+let jaNodeCache: Promise<Map<string, CollectionEntry<'jaNodes'>['data']>> | undefined;
+/** 日语节点翻译，并检查翻译文件是否对应已有节点 */
+function getJaNodes() {
+  jaNodeCache ??= (async () => {
+    const [nodes, ja] = await Promise.all([getCollection('nodes'), getCollection('jaNodes')]);
+    const ids = new Set(nodes.map((n) => n.id));
+    const orphans = ja.filter((t) => !ids.has(t.id)).map((t) => t.id);
+    if (orphans.length) throw new Error(`ja/nodes 中的翻译找不到对应节点：${orphans.join(', ')}`);
+    return new Map(ja.map((t) => [t.id, t.data]));
+  })();
+  return jaNodeCache;
+}
+
+/** 节点在某种语言下的文字内容；缺少翻译的字段回退到中文 */
+export async function nodeText(entry: CollectionEntry<'nodes'>, lang: Lang): Promise<NodeText> {
+  const d = entry.data;
+  const zh: NodeText = {
+    title: d.title.zh,
+    location: d.location?.name,
+    summary: d.summary,
+    significance: d.significance,
+    background: d.background,
+    keyFacts: d.keyFacts,
+    tags: d.tags,
+  };
+  if (lang === 'zh') return zh;
+  const t = (await getJaNodes()).get(entry.id);
+  if (!t) return zh;
+  return {
+    title: t.title,
+    location: t.location ?? zh.location,
+    summary: t.summary,
+    significance: t.significance ?? zh.significance,
+    background: t.background ?? zh.background,
+    keyFacts: t.keyFacts ?? zh.keyFacts,
+    // 标签不回退：避免日语页面夹杂中文标签
+    tags: t.tags ?? [],
+  };
+}
+
+const cache = new Map<Lang, Promise<Graph>>();
 
 /** 读取全部节点和关系，并检查关系两端的节点是否存在（构建时报错，避免断链） */
-export function getGraph(): Promise<Graph> {
-  cache ??= (async () => {
-    const [nodeEntries, relationEntries] = await Promise.all([
+export function getGraph(lang: Lang = 'zh'): Promise<Graph> {
+  if (!cache.has(lang)) cache.set(lang, buildGraph(lang));
+  return cache.get(lang)!;
+}
+
+async function buildGraph(lang: Lang): Promise<Graph> {
+    const [nodeEntries, relationEntries, jaRelationEntries] = await Promise.all([
       getCollection('nodes'),
       getCollection('relations'),
+      lang === 'ja' ? getCollection('jaRelations') : Promise.resolve([]),
     ]);
+    const L = labels(lang);
 
-    const nodes: GraphNode[] = nodeEntries.map(({ id, data }) => ({
-      id,
-      kind: data.kind,
-      title: data.title.zh,
-      titleEn: data.title.en,
-      start: data.start,
-      end: data.end,
-      location: data.location,
-      summary: data.summary,
-      significance: data.significance,
-    }));
+    const nodes: GraphNode[] = await Promise.all(
+      nodeEntries.map(async (entry) => {
+        const { id, data } = entry;
+        const t = await nodeText(entry, lang);
+        return {
+          id,
+          kind: data.kind,
+          title: t.title,
+          titleEn: data.title.en,
+          start: data.start,
+          end: data.end,
+          location: data.location && { ...data.location, name: t.location ?? data.location.name },
+          summary: t.summary,
+          significance: t.significance,
+        };
+      }),
+    );
+
+    // 关系翻译按 from>to 对应
+    const relText = new Map<string, { note?: string; analysis?: string }>();
+    for (const entry of jaRelationEntries) {
+      for (const r of entry.data.relations) relText.set(`${r.from}>${r.to}`, r);
+    }
+    const used = new Set<string>();
     const byId = new Map(nodes.map((n) => [n.id, n]));
 
     const edges: GraphEdge[] = [];
@@ -40,14 +110,17 @@ export function getGraph(): Promise<Graph> {
           a?.start && b?.start && a.kind === 'event' && b.kind === 'event'
             ? Math.abs(yearOf(b.start) - yearOf(a.start))
             : undefined;
+        const key = `${r.from}>${r.to}`;
+        const tr = relText.get(key);
+        if (tr) used.add(key);
         edges.push({
           id: `${entry.id}#${i}`,
           from: r.from,
           to: r.to,
           type: r.type,
-          label: RELATION_LABELS[r.type],
-          note: r.note,
-          analysis: r.analysis,
+          label: L.relation[r.type],
+          note: tr?.note ?? r.note,
+          analysis: tr?.analysis ?? r.analysis,
           mechanisms: r.mechanisms,
           strength: r.strength,
           lag,
@@ -55,11 +128,12 @@ export function getGraph(): Promise<Graph> {
         });
       });
     }
+    for (const key of relText.keys()) {
+      if (!used.has(key)) problems.push(`ja/relations 中的翻译 "${key}" 找不到对应关系`);
+    }
     if (problems.length) throw new Error(`知识图谱数据有误：\n${problems.join('\n')}`);
 
     return { nodes, edges };
-  })();
-  return cache;
 }
 
 /** 取若干节点及它们之间的关系 */

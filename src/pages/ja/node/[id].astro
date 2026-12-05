@@ -1,0 +1,9 @@
+---
+import NodePage from '../../../views/NodePage.astro';
+import { nodePaths } from '../../../lib/paths';
+
+export const getStaticPaths = nodePaths;
+const { entry } = Astro.props;
+---
+
+<NodePage entry={entry} lang="ja" />

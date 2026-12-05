@@ -18,18 +18,19 @@ src/
     nodes/        知识图谱节点，一个 YAML 文件 = 一个节点，文件名即 id
     relations/    关系，每个文件一组（通常按专题分文件）
     weekly/       每周专题（Markdown）
+    ja/           日语翻译：nodes/、relations/、weekly/，结构与上面对应，只含译文
   content.config.ts   数据结构定义与校验规则
   lib/
-    constants.ts  节点类型、关系类型、颜色、标签
-    graph.ts      读取图谱、取子图、校验断链
+    constants.ts  节点类型、关系类型、颜色
+    i18n.ts       界面文案、标签、日期格式（中文 / 日语）
+    graph.ts      读取图谱（按语言合并译文）、取子图、校验断链
   components/
     TripleView.astro + triple-view.ts   地图 / 时间轴 / 网络 三视图联动
-  pages/
-    index.astro           首页
-    weekly/[slug].astro   每周专题页
-    node/[id].astro       节点永久页（SEO 长尾入口）
-    graph.astro           全站知识网络
+  views/          页面实现（首页、专题、节点、知识网络、关于），接收 lang 参数
+  pages/          路由：中文在根路径，日语在 ja/ 下，都只是调用 views/ 的薄包装
 ```
+
+日语页面在 `/ja/` 下。缺少翻译的节点或关系回退显示中文；没有翻译的专题不会出现在日语专题列表中。
 
 ## 数据规范
 

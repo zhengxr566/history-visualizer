@@ -1,29 +1,79 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { shortYear, type Lang } from './i18n';
 
-/** 已发布的每周专题，最新的在前。开发模式下也显示草稿。每期附带期号（从 1 开始）。 */
-export async function getWeeklies() {
-  const all = await getCollection('weekly', ({ data }) => import.meta.env.DEV || !data.draft);
-  all.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
-  return all.map((entry, i) => Object.assign(entry, { issue: all.length - i }));
+type WeeklyData = CollectionEntry<'weekly'>['data'];
+
+export interface Issue {
+  id: string;
+  /** 期号，从 1 开始，按中文原文的发布顺序编号 */
+  issue: number;
+  lang: Lang;
+  /** 当前语言的专题数据；结构字段（节点、日期、因果链节点）来自中文原文 */
+  data: WeeklyData;
+  /** 用于 render() 的正文条目 */
+  body: CollectionEntry<'weekly'> | CollectionEntry<'jaWeekly'>;
+  /** 有哪些语言版本 */
+  langs: Lang[];
 }
 
-export function formatPublishDate(d: Date): string {
-  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
-}
+let cache: Promise<{ zh: Issue[]; ja: Issue[] }> | undefined;
 
-/** 期号显示："第 001 期" */
-export function formatIssue(n: number): string {
-  return `第 ${String(n).padStart(3, '0')} 期`;
+/** 已发布的每周专题，最新的在前。开发模式下也显示草稿。日语只列出已翻译的专题。 */
+export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
+  cache ??= (async () => {
+    const all = await getCollection('weekly', ({ data }) => import.meta.env.DEV || !data.draft);
+    all.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+    const jaEntries = await getCollection('jaWeekly');
+    const ja = new Map(jaEntries.map((e) => [e.id, e]));
+    const ids = new Set((await getCollection('weekly')).map((e) => e.id));
+    const orphans = jaEntries.filter((e) => !ids.has(e.id)).map((e) => e.id);
+    if (orphans.length) throw new Error(`ja/weekly 中的翻译找不到对应专题：${orphans.join(', ')}`);
+
+    const zhIssues: Issue[] = all.map((entry, i) => ({
+      id: entry.id,
+      issue: all.length - i,
+      lang: 'zh',
+      data: entry.data,
+      body: entry,
+      langs: ja.has(entry.id) ? ['zh', 'ja'] : ['zh'],
+    }));
+    const jaIssues: Issue[] = zhIssues.flatMap((z) => {
+      const t = ja.get(z.id);
+      if (!t) return [];
+      const src = z.data;
+      if (t.data.chains.length !== src.chains.length) {
+        throw new Error(`ja/weekly/${z.id}：因果链数量（${t.data.chains.length}）与原文（${src.chains.length}）不一致`);
+      }
+      return [
+        {
+          ...z,
+          lang: 'ja' as const,
+          body: t,
+          data: {
+            ...src,
+            title: t.data.title,
+            headline: t.data.headline,
+            summary: t.data.summary,
+            keyQuestion: t.data.keyQuestion ?? src.keyQuestion,
+            takeaways: t.data.takeaways.length ? t.data.takeaways : src.takeaways,
+            chains: src.chains.map((c, i) => ({ ...c, title: t.data.chains[i].title, analysis: t.data.chains[i].analysis })),
+            perspectives: t.data.perspectives.length ? t.data.perspectives : src.perspectives,
+          },
+        },
+      ];
+    });
+    return { zh: zhIssues, ja: jaIssues };
+  })();
+  return (await cache)[lang];
 }
 
 /** 一组年份字符串的跨度，例如 "1497–2023" */
-export function yearSpan(dates: (string | undefined)[]): string {
+export function yearSpan(dates: (string | undefined)[], lang: Lang): string {
   const ys = dates
     .filter((d): d is string => Boolean(d))
     .map((d) => (d.startsWith('-') ? -Number(d.slice(1).split('-')[0]) : Number(d.split('-')[0])));
   if (!ys.length) return '';
-  const f = (y: number) => (y < 0 ? `前${-y}` : String(y));
   const min = Math.min(...ys);
   const max = Math.max(...ys);
-  return min === max ? f(min) : `${f(min)}–${f(max)}`;
+  return min === max ? shortYear(min, lang) : `${shortYear(min, lang)}–${shortYear(max, lang)}`;
 }

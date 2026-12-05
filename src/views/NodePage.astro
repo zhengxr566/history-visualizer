@@ -1,0 +1,205 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TripleView from '../components/TripleView.astro';
+import { getGraph, neighborhood, nodeText, KIND_COLORS, type GraphEdge } from '../lib/graph';
+import { getWeeklies } from '../lib/weekly';
+import { UI, labels, localePath, formatIssue, formatLag, formatPublishDate, formatRange, type Lang } from '../lib/i18n';
+
+interface Props {
+  entry: CollectionEntry<'nodes'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const t = UI[lang];
+const L = labels(lang);
+const href = (p: string) => localePath(lang, p);
+const d = entry.data;
+const text = await nodeText(entry, lang);
+const full = await getGraph(lang);
+const graph = neighborhood(full, entry.id);
+const byId = new Map(full.nodes.map((n) => [n.id, n]));
+const appearsIn = (await getWeeklies(lang)).filter((w) => w.data.nodes.includes(entry.id));
+const color = KIND_COLORS[d.kind];
+const paragraphs = (text.background ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// 按语义分组："A reaction_to B" 中 B 是 A 的起因，所以方向要反过来看
+const isUpstream = (e: GraphEdge) => (e.type === 'reaction_to' ? e.from === entry.id : e.to === entry.id);
+const mine = graph.edges.filter((e) => e.from === entry.id || e.to === entry.id);
+const upstream = mine.filter(isUpstream);
+const downstream = mine.filter((e) => !isUpstream(e));
+const otherEnd = (e: GraphEdge) => (e.from === entry.id ? e.to : e.from);
+const relGroups = [
+  { title: t.upstream, hint: t.upstreamHint, edges: upstream, other: otherEnd },
+  { title: t.downstream, hint: t.downstreamHint, edges: downstream, other: otherEnd },
+].filter((g) => g.edges.length);
+---
+
+<Base title={text.title} description={text.summary}>
+  <header class="node-head" style={`--kind:${color}`}>
+    <p class="eyebrow">
+      <span class="kind-pill">{L.kind[d.kind]}</span>
+      <span class="en">{d.title.en}</span>
+    </p>
+    <h1>{text.title}</h1>
+    <dl class="facts">
+      {d.start && <div><dt>{t.time}</dt><dd>{formatRange(d.start, d.end, lang)}</dd></div>}
+      {text.location && <div><dt>{t.place}</dt><dd>{text.location}</dd></div>}
+      <div><dt>{t.directRelations}</dt><dd>{t.nItems(upstream.length + downstream.length)}</dd></div>
+      <div><dt>{t.appearsIn}</dt><dd>{t.nIssues(appearsIn.length)}</dd></div>
+    </dl>
+    <p class="summary">{text.summary}</p>
+    {text.tags.length > 0 && <p class="tags">{text.tags.map((tag) => <span class="tag">{tag}</span>)}</p>}
+  </header>
+
+  {
+    (text.significance || text.keyFacts.length > 0) && (
+      <section class="brief">
+        {text.significance && (
+          <div class="sig">
+            <p class="label">{t.significance}</p>
+            <p>{text.significance}</p>
+          </div>
+        )}
+        {text.keyFacts.length > 0 && (
+          <div>
+            <p class="label">{t.keyFacts}</p>
+            <ul class="keyfacts">
+              {text.keyFacts.map((f) => <li>{f}</li>)}
+            </ul>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  {
+    paragraphs.length > 0 && (
+      <section>
+        <div class="rule"><h2>{t.background}</h2></div>
+        <div class="prose">
+          {paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+    )
+  }
+
+  <div class="rule"><h2>{t.graphSection}</h2></div>
+  <TripleView graph={graph} focus={entry.id} lang={lang} />
+
+  {
+    relGroups.length > 0 && (
+      <section>
+        <div class="rule"><h2>{t.analysisSection}</h2></div>
+        <div class="rel-cols">
+          {relGroups.map((g) => (
+            <div>
+              <h3 class="rel-title">{g.title}</h3>
+              <p class="rel-hint">{g.hint}</p>
+              <ul class="rels">
+                {g.edges.map((e) => {
+                  const o = byId.get(g.other(e))!;
+                  return (
+                    <li class="rel">
+                      <p class="rel-line">
+                        {e.from === entry.id && <span class="rel-type">{e.label}</span>}
+                        <a href={href(`/node/${o.id}/`)}>{o.title}</a>
+                        {e.to === entry.id && <span class="rel-type">{t.relToThis(e.label)}</span>}
+                        {o.start && <span class="rel-date">{formatRange(o.start, o.end, lang)}</span>}
+                      </p>
+                      <p class="rel-meta">
+                        {e.strength && <span class="strength">{L.strength[e.strength]}</span>}
+                        {e.mechanisms.map((m) => <span class="mech">{L.mechanism[m]}</span>)}
+                        {e.lag !== undefined && <span class="lag">{formatLag(e.lag, lang)}</span>}
+                        {e.debated && <span class="debated">{t.debated}</span>}
+                      </p>
+                      {e.note && <p class="rel-note">{e.note}</p>}
+                      {e.analysis && <p class="rel-analysis">{e.analysis}</p>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <div class="cols">
+    <section class="block">
+      <h2>{t.appearsInIssues}</h2>
+      {
+        appearsIn.length ? (
+          <ul class="issues">
+            {appearsIn.map((w) => (
+              <li>
+                <span class="issue">{formatIssue(w.issue, lang)}</span>
+                <a href={href(`/weekly/${w.id}/`)}>{w.data.title}</a>
+                <span class="date">{formatPublishDate(w.data.publishDate)}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted">{t.notInIssues}</p>
+        )
+      }
+    </section>
+    <section class="block">
+      <h2>{t.sources}</h2>
+      <ol class="sources">
+        {d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}
+      </ol>
+      {d.wikidata && <p><a href={`https://www.wikidata.org/wiki/${d.wikidata}`} target="_blank" rel="noopener">Wikidata {d.wikidata}</a></p>}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .node-head { max-width: 860px; position: relative; padding-left: 22px; }
+  .node-head::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 3px; background: var(--kind); }
+  .en { margin-left: 10px; text-transform: none; letter-spacing: 0.04em; }
+  .facts { display: flex; gap: 36px; flex-wrap: wrap; margin: 0 0 14px; }
+  .facts dt { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .facts dd { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .summary { font-size: 1.1rem; color: var(--ink-2); margin: 0 0 10px; }
+  .tags { margin: 0; }
+
+  .brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 28px; }
+  .brief > div { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 16px 20px; box-shadow: var(--shadow); }
+  .brief p { margin: 0; color: var(--ink-2); }
+  .brief .label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+  .sig p:not(.label) { font-size: 1.05rem; color: var(--ink); font-weight: 500; }
+  .keyfacts { margin: 0; padding-left: 1.2em; color: var(--ink-2); }
+  .keyfacts li::marker { color: var(--accent); }
+
+  .rel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .rel-title { margin: 0; font-size: 1.05rem; }
+  .rel-hint { margin: 2px 0 10px; color: var(--muted); font-size: 0.82rem; }
+  .rels { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .rel { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 12px 16px; }
+  .rel p { margin: 0; }
+  .rel-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .rel-line a { font-weight: 700; color: var(--ink); }
+  .rel-type { font-size: 0.72rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0 8px; }
+  .rel-date { font-size: 0.75rem; color: var(--muted); font-family: var(--mono); }
+  .rel-meta { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px !important; }
+  .rel-meta span { font-size: 0.68rem; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+  .mech { background: var(--paper-2); color: var(--ink-2); }
+  .lag { background: #eef3fe; color: #2f5fc4; }
+  .strength { border: 1px solid var(--line-strong); color: var(--ink-2); }
+  .debated { background: #fff4dc; color: var(--gold); }
+  .rel-note { color: var(--ink); font-size: 0.9rem; margin-top: 6px !important; }
+  .rel-analysis { color: var(--ink-2); font-size: 0.88rem; line-height: 1.75; margin-top: 6px !important; border-left: 2px solid var(--accent-soft); padding-left: 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+  .block { border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 20px 16px; background: var(--card); }
+  .block h2 { font-size: 1.1rem; margin: 10px 0 12px; }
+  .issues { list-style: none; padding: 0; margin: 0; }
+  .issues li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .issue { font-family: var(--mono); color: var(--accent); font-size: 0.8rem; }
+  .issues a { color: var(--ink); font-weight: 600; }
+  .date { color: var(--muted); font-size: 0.82rem; margin-left: auto; }
+  .sources { padding-left: 1.3em; margin: 0; }
+  .muted { color: var(--muted); }
+  @media (max-width: 860px) { .rel-cols, .cols { grid-template-columns: 1fr; } }
+</style>

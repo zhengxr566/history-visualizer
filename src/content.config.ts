@@ -96,4 +96,47 @@ const weekly = defineCollection({
   }),
 });
 
-export const collections = { nodes, relations, weekly };
+// ───────────── 日语翻译 ─────────────
+// 翻译与原文分开存放，结构字段（日期、坐标、节点列表、关系类型等）只在中文原文中维护。
+// 缺少翻译的条目在日语页面上回退显示中文。
+
+/** 节点翻译：文件名与 src/content/nodes/ 中的节点 id 相同 */
+const jaNodes = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/ja/nodes' }),
+  schema: z.object({
+    title: z.string(),
+    /** 地点名称的翻译 */
+    location: z.string().optional(),
+    summary: z.string(),
+    significance: z.string().optional(),
+    background: z.string().optional(),
+    keyFacts: z.array(z.string()).optional(),
+    tags: z.array(z.string()).optional(),
+  }),
+});
+
+/** 关系翻译：按 from + to 与原关系对应 */
+const jaRelations = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/ja/relations' }),
+  schema: z.object({
+    relations: z.array(
+      z.object({ from: z.string(), to: z.string(), note: z.string().optional(), analysis: z.string().optional() }),
+    ),
+  }),
+});
+
+/** 专题翻译：文件名与 src/content/weekly/ 中的专题相同；chains 按顺序对应原文 */
+const jaWeekly = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/ja/weekly' }),
+  schema: z.object({
+    title: z.string(),
+    headline: z.string(),
+    summary: z.string(),
+    keyQuestion: z.string().optional(),
+    takeaways: z.array(z.string()).default([]),
+    chains: z.array(z.object({ title: z.string(), analysis: z.string() })).default([]),
+    perspectives: z.array(z.object({ label: z.string(), view: z.string() })).default([]),
+  }),
+});
+
+export const collections = { nodes, relations, weekly, jaNodes, jaRelations, jaWeekly };

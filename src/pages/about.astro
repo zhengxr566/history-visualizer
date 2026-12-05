@@ -1,23 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import { KIND_LABELS, RELATION_LABELS } from '../lib/constants';
+import AboutPage from '../views/AboutPage.astro';
 ---
 
-<Base title="关于">
-  <article class="prose">
-    <p class="eyebrow">About</p>
-    <h1>关于历史可视化</h1>
-    <p>
-      新闻告诉我们发生了什么，历史告诉我们为什么会发生。每周我们选一条重大头条，往回追溯它的背景，
-      并把涉及的事件、人物、组织和地点放进同一张知识网络。专题越多，网络越密，不同事件之间的联系也越清楚。
-    </p>
-    <h2>怎么读这张网络</h2>
-    <p>节点分为：{Object.values(KIND_LABELS).join('、')}。</p>
-    <p>关系分为：{Object.values(RELATION_LABELS).join('、')}。虚线表示学界对这条关系存在争议。</p>
-    <h2>来源与更正</h2>
-    <p>
-      每个节点都列出了参考来源。历史因果往往有多种解释，我们尽量呈现主流观点并标注争议。
-      如发现错误，欢迎来信指正。
-    </p>
-  </article>
-</Base>
+<AboutPage lang="zh" />

@@ -1,0 +1,225 @@
+---
+import Base from '../layouts/Base.astro';
+import YearStrip from '../components/YearStrip.astro';
+import { getGraph, subgraph } from '../lib/graph';
+import { getWeeklies, yearSpan } from '../lib/weekly';
+import { UI, localePath, formatIssue, formatPublishDate, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const href = (p: string) => localePath(lang, p);
+const weeklies = await getWeeklies(lang);
+const latest = weeklies[0];
+const graph = await getGraph(lang);
+const latestGraph = latest ? subgraph(graph, latest.data.nodes) : undefined;
+const stats = [
+  { n: weeklies.length, label: t.stats.issues },
+  { n: graph.nodes.filter((n) => n.kind === 'event').length, label: t.stats.events },
+  { n: graph.nodes.length, label: t.stats.nodes },
+  { n: graph.edges.length, label: t.stats.edges },
+];
+const [h1a, h1b, h1em, h1c] = t.heroTitle;
+---
+
+<Base>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">{t.heroEyebrow}</p>
+      <h1>{h1a}<br />{h1b}<em>{h1em}</em>{h1c}</h1>
+      <p class="lead">{t.heroLead}</p>
+      <div class="cta">
+        {latest && <a class="btn primary" href={href(`/weekly/${latest.id}/`)}>{t.readLatest}</a>}
+        <a class="btn" href={href('/graph/')}>{t.exploreGraph}</a>
+      </div>
+    </div>
+    <dl class="stats">
+      {
+        stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.n}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  {
+    latest && latestGraph && (
+      <section>
+        <div class="rule"><h2>{t.latestIssue}</h2></div>
+        <a class="feature" href={href(`/weekly/${latest.id}/`)}>
+          <div class="feature-head">
+            <p class="eyebrow light">
+              {formatIssue(latest.issue, lang)}
+              <span class="sep">/</span>
+              {formatPublishDate(latest.data.publishDate)}
+            </p>
+            <p class="headline">📰 {latest.data.headline}</p>
+            <h3>{latest.data.title}</h3>
+            <p class="summary">{latest.data.summary}</p>
+          </div>
+          <div class="feature-strip">
+            <p class="strip-caption">
+              {t.timeSpan} {yearSpan(latestGraph.nodes.filter((n) => n.kind === 'event').map((n) => n.start), lang)}
+              <span class="sep">·</span>
+              {t.nNodes(latestGraph.nodes.length)}
+              <span class="sep">·</span>
+              {t.nEdges(latestGraph.edges.length)}
+            </p>
+            <YearStrip nodes={latestGraph.nodes} lang={lang} />
+          </div>
+          <span class="go">{t.readAndExplore}</span>
+        </a>
+      </section>
+    )
+  }
+
+  <section>
+    <div class="rule"><h2>{t.threeViews}</h2></div>
+    <div class="views">
+      <div class="view-card">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z" /><path d="M18 7v29M30 12v29" /><circle cx="24" cy="22" r="3" class="dot" /></svg>
+        <h3>{t.views[0].t}</h3>
+        <p>{t.views[0].d}</p>
+      </div>
+      <div class="view-card">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40" /><path d="M10 30v-8M22 30v-14M34 30v-6" /><circle cx="10" cy="20" r="3" /><circle cx="22" cy="14" r="3" class="dot" /><circle cx="34" cy="22" r="3" /></svg>
+        <h3>{t.views[1].t}</h3>
+        <p>{t.views[1].d}</p>
+      </div>
+      <div class="view-card">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14l12 10 12-12M24 24l-8 14M24 24l12 12" /><circle cx="12" cy="14" r="3.5" /><circle cx="36" cy="12" r="3.5" /><circle cx="24" cy="24" r="4.5" class="dot" /><circle cx="16" cy="38" r="3.5" /><circle cx="36" cy="36" r="3.5" /></svg>
+        <h3>{t.views[2].t}</h3>
+        <p>{t.views[2].d}</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    weeklies.length > 1 && (
+      <section>
+        <div class="rule"><h2>{t.pastIssues}</h2></div>
+        <ol class="past">
+          {weeklies.slice(1, 9).map((w) => (
+            <li>
+              <span class="issue">{formatIssue(w.issue, lang)}</span>
+              <a href={href(`/weekly/${w.id}/`)}>{w.data.title}</a>
+              <span class="date">{formatPublishDate(w.data.publishDate)}</span>
+            </li>
+          ))}
+        </ol>
+        <p><a href={href('/weekly/')}>{t.allIssues}</a></p>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 48px;
+    align-items: end;
+    padding: 32px 0 8px;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.15; margin: 18px 0 22px; letter-spacing: -0.01em; }
+  .hero h1:lang(ja) { font-size: clamp(2.3rem, 5vw, 4.1rem); }
+  .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-transform: none;
+    letter-spacing: 0.04em;
+    font-family: var(--sans);
+    color: var(--ink-2);
+  }
+  .hero .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 640px; margin: 0; }
+  .cta { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-weight: 600;
+    background: var(--card);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { text-decoration: none; color: var(--ink); border-color: #b9b9b4; }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.primary:hover { color: #fff; background: #000; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45); }
+  .stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--card-2), var(--card));
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stats dt { color: var(--muted); font-size: 0.78rem; }
+  .stats dd { margin: 0; font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  .feature {
+    display: block;
+    position: relative;
+    color: var(--ink-2);
+    background:
+      radial-gradient(ellipse 60% 90% at 100% 0%, rgba(224, 73, 47, 0.07), transparent 60%),
+      var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 40px 28px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .feature:hover { text-decoration: none; border-color: var(--line-strong); box-shadow: 0 2px 4px rgba(16, 18, 24, 0.04), 0 24px 48px -24px rgba(16, 18, 24, 0.25); }
+  .feature:hover .go { transform: translateX(4px); }
+  .feature-head { max-width: 760px; }
+  .eyebrow.light { color: var(--accent); }
+  .headline { margin: 14px 0 6px; color: var(--ink-2); }
+  .feature h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--ink); margin: 0 0 12px; }
+  .summary { color: var(--ink-2); margin: 0; font-size: 1.05rem; }
+  .feature-strip { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .strip-caption { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin: 0 0 4px; }
+  .strip-caption .sep { margin: 0 0.5em; opacity: 0.5; }
+  .go { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 600; transition: transform 0.2s; }
+
+  .views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .view-card {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--card-2), var(--card));
+  }
+  .view-card svg { width: 44px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 1.5; padding: 8px; border-radius: 10px; background: var(--paper-2); box-sizing: content-box; }
+  .view-card svg circle { fill: var(--card); }
+  .view-card svg .dot { fill: var(--accent); stroke: var(--accent); }
+  .view-card h3 { margin: 14px 0 4px; font-size: 1.1rem; }
+  .view-card p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+
+  .past { list-style: none; padding: 0; margin: 0; }
+  .past li { display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .past .issue { font-family: var(--mono); color: var(--accent); font-size: 0.82rem; }
+  .past a { font-size: 1.05rem; color: var(--ink); font-weight: 600; }
+  .past .date { color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .feature { padding: 26px 22px 22px; }
+    .views { grid-template-columns: 1fr; }
+    .past li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>

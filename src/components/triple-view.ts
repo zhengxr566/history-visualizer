@@ -7,17 +7,8 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import { Timeline, DataSet } from 'vis-timeline/standalone';
 import 'vis-timeline/styles/vis-timeline-graph2d.min.css';
 import cytoscape from 'cytoscape';
-import {
-  KIND_COLORS,
-  KIND_LABELS,
-  MECHANISM_LABELS,
-  STRENGTH_LABELS,
-  formatLag,
-  formatRange,
-  type Graph,
-  type GraphEdge,
-  type GraphNode,
-} from '../lib/constants';
+import { KIND_COLORS, type Graph, type GraphEdge, type GraphNode } from '../lib/constants';
+import { UI, labels, localePath, formatLag as fmtLag, formatRange as fmtRange, type Lang } from '../lib/i18n';
 
 /** 页面其他部分（如因果链卡片）请求在三视图中高亮一条路径 */
 export interface PathRequest {
@@ -49,6 +40,13 @@ function init(root: HTMLElement) {
   if (!dataEl) return;
   const graph: Graph = JSON.parse(dataEl.textContent || '{"nodes":[],"edges":[]}');
   const focus = root.dataset.focus;
+  const lang = (root.dataset.lang as Lang) || 'zh';
+  const T = UI[lang].tv;
+  const L = labels(lang);
+  const formatLag = (lag?: number) => fmtLag(lag, lang);
+  const formatRange = (s?: string, e?: string) => fmtRange(s, e, lang);
+  // 地图上的中日文标签用浏览器本地字体渲染，按语言选择字形
+  const cjkFont = getComputedStyle(document.documentElement).getPropertyValue('--cjk').trim() || 'sans-serif';
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
 
   const mapEl = root.querySelector<HTMLElement>('[data-map]')!;
@@ -90,10 +88,10 @@ function init(root: HTMLElement) {
 
   const relMeta = (e: GraphEdge) =>
     [
-      e.strength ? `<span class="strength s-${e.strength}">${STRENGTH_LABELS[e.strength]}</span>` : '',
-      ...e.mechanisms.map((m) => `<span class="mech">${MECHANISM_LABELS[m]}</span>`),
+      e.strength ? `<span class="strength s-${e.strength}">${L.strength[e.strength]}</span>` : '',
+      ...e.mechanisms.map((m) => `<span class="mech">${L.mechanism[m]}</span>`),
       e.lag !== undefined ? `<span class="lag">${formatLag(e.lag)}</span>` : '',
-      e.debated ? '<span class="debated" title="学界对这条关系有不同看法">有争议</span>' : '',
+      e.debated ? `<span class="debated" title="${UI[lang].debatedTitle}">${UI[lang].debated}</span>` : '',
     ].join('');
 
   // ---------- 详情面板 ----------
@@ -107,24 +105,24 @@ function init(root: HTMLElement) {
       const extra =
         (meta ? `<div class="rel-meta">${meta}</div>` : '') +
         (e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : '') +
-        (e.analysis ? `<details class="analysis"><summary>关联分析</summary><p>${escapeHtml(e.analysis)}</p></details>` : '');
-      return `<li>${incoming ? `${btn} ${type}<span class="dir">→ 本条</span>` : `<span class="dir">本条 →</span> ${type}${btn}`}${extra}</li>`;
+        (e.analysis ? `<details class="analysis"><summary>${T.analysis}</summary><p>${escapeHtml(e.analysis)}</p></details>` : '');
+      return `<li>${incoming ? `${btn} ${type}<span class="dir">${T.toThis}</span>` : `<span class="dir">${T.fromThis}</span> ${type}${btn}`}${extra}</li>`;
     };
     const upstream = graph.edges.filter((e) => e.to === id).map((e) => item(e, e.from, true)).join('');
     const downstream = graph.edges.filter((e) => e.from === id).map((e) => item(e, e.to, false)).join('');
     detailEl.innerHTML = `
       <div class="d-band" style="--kind:${KIND_COLORS[n.kind]}"></div>
       <div class="d-body">
-        <span class="kind-pill" style="--kind:${KIND_COLORS[n.kind]}">${KIND_LABELS[n.kind]}</span>
+        <span class="kind-pill" style="--kind:${KIND_COLORS[n.kind]}">${L.kind[n.kind]}</span>
         <h3>${escapeHtml(n.title)}</h3>
         <p class="en">${escapeHtml(n.titleEn)}</p>
-        ${n.start ? `<p class="meta"><b>时间</b>${formatRange(n.start, n.end)}</p>` : ''}
-        ${n.location ? `<p class="meta"><b>地点</b>${escapeHtml(n.location.name)}</p>` : ''}
+        ${n.start ? `<p class="meta"><b>${UI[lang].time}</b>${formatRange(n.start, n.end)}</p>` : ''}
+        ${n.location ? `<p class="meta"><b>${UI[lang].place}</b>${escapeHtml(n.location.name)}</p>` : ''}
         <p class="d-summary">${escapeHtml(n.summary)}</p>
-        ${n.significance ? `<div class="d-sig"><b>历史意义</b>${escapeHtml(n.significance)}</div>` : ''}
-        <a class="more" href="/node/${n.id}/">节点详情 →</a>
-        ${upstream ? `<h4>由何而来</h4><ul class="rel">${upstream}</ul>` : ''}
-        ${downstream ? `<h4>影响了什么</h4><ul class="rel">${downstream}</ul>` : ''}
+        ${n.significance ? `<div class="d-sig"><b>${UI[lang].significance}</b>${escapeHtml(n.significance)}</div>` : ''}
+        <a class="more" href="${localePath(lang, `/node/${n.id}/`)}">${T.nodeDetail}</a>
+        ${upstream ? `<h4>${UI[lang].upstream}</h4><ul class="rel">${upstream}</ul>` : ''}
+        ${downstream ? `<h4>${UI[lang].downstream}</h4><ul class="rel">${downstream}</ul>` : ''}
       </div>`;
   });
   function renderPathDetail(ids: string[], title?: string) {
@@ -145,9 +143,9 @@ function init(root: HTMLElement) {
     detailEl.innerHTML = `
       <div class="d-band" style="--kind:var(--accent)"></div>
       <div class="d-body">
-        <span class="kind-pill">因果链</span>
-        <h3>${escapeHtml(title ?? '因果链')}</h3>
-        <p class="en">↑ 表示关系方向与阅读方向相反。点击节点查看详情。</p>
+        <span class="kind-pill">${T.chain}</span>
+        <h3>${escapeHtml(title ?? T.chain)}</h3>
+        <p class="en">${T.chainHint}</p>
         <ol class="path">${steps}</ol>
       </div>`;
   }
@@ -163,7 +161,7 @@ function init(root: HTMLElement) {
   );
   if (located.length === 0) {
     mapEl.classList.add('empty');
-    mapEl.textContent = '这些节点没有地理位置';
+    mapEl.textContent = T.noLocation;
   } else {
     const map = new maplibregl.Map({
       container: mapEl,
@@ -171,6 +169,7 @@ function init(root: HTMLElement) {
       center: [located[0].location.lng, located[0].location.lat],
       zoom: 2,
       attributionControl: { compact: true },
+      localIdeographFontFamily: cjkFont,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
@@ -333,7 +332,7 @@ function init(root: HTMLElement) {
   const dated = graph.nodes.filter((n) => n.start);
   if (dated.length === 0) {
     timelineEl.classList.add('empty');
-    timelineEl.textContent = '这些节点没有时间信息';
+    timelineEl.textContent = T.noTime;
   } else {
     const items = new DataSet(
       dated.map((n) => {
@@ -427,7 +426,7 @@ function init(root: HTMLElement) {
           shape: 'data(shape)' as never,
           label: 'data(label)',
           'font-size': 11,
-          'font-family': 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif',
+          'font-family': `"Inter Variable", ${cjkFont}`,
           color: '#3a3b40',
           'text-valign': 'bottom',
           'text-margin-y': 4,
@@ -542,7 +541,7 @@ function init(root: HTMLElement) {
   });
 
   if (focus && byId.has(focus)) select(focus, 'init');
-  else detailEl.innerHTML = '<p class="hint">点击地图、时间轴或网络中的任意节点，查看详情和关联。</p>';
+  else detailEl.innerHTML = `<p class="hint">${T.hint}</p>`;
 }
 
 document.querySelectorAll<HTMLElement>('[data-triple-view]').forEach(init);
