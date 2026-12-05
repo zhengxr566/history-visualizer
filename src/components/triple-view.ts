@@ -17,7 +17,7 @@ import {
 
 type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init';
 
-const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const MAP_STYLE = 'https://tiles.openfreemap.org/styles/dark';
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 /** "1869-11-17" / "1869" / "-0221" → Date（支持公元 100 年以前和公元前） */
@@ -159,7 +159,7 @@ function init(root: HTMLElement) {
         id: 'edges',
         type: 'line',
         source: 'edges',
-        paint: { 'line-color': '#8f3420', 'line-opacity': 0.3, 'line-width': 1.2, 'line-dasharray': [2, 2] },
+        paint: { 'line-color': '#ff7a59', 'line-opacity': 0.45, 'line-width': 1.2, 'line-dasharray': [2, 2] },
       });
       map.addLayer({
         id: 'nodes',
@@ -168,7 +168,7 @@ function init(root: HTMLElement) {
         paint: {
           'circle-color': ['get', 'color'],
           'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 10, 6],
-          'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#1c1a17', '#fffdf8'],
+          'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#ffffff', '#0a0d14'],
           'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3, 1.5],
         },
       });
@@ -185,7 +185,7 @@ function init(root: HTMLElement) {
           'text-anchor': 'top',
           'text-optional': true,
         },
-        paint: { 'text-color': '#2b2620', 'text-halo-color': '#fffdf8', 'text-halo-width': 1.6 },
+        paint: { 'text-color': '#e9edf4', 'text-halo-color': '#0a0d14', 'text-halo-width': 1.6 },
       });
       map.fitBounds(bounds, { padding: 50, maxZoom: 6, duration: 0 });
 
@@ -292,18 +292,18 @@ function init(root: HTMLElement) {
           label: 'data(label)',
           'font-size': 11,
           'font-family': 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif',
-          color: '#2b2620',
+          color: '#c9d1df',
           'text-valign': 'bottom',
           'text-margin-y': 4,
           'text-wrap': 'wrap',
           'text-max-width': '90px',
-          'text-background-color': '#fffdf8',
-          'text-background-opacity': 0.8,
+          'text-background-color': '#111725',
+          'text-background-opacity': 0.75,
           'text-background-padding': '1px',
           width: 'data(size)',
           height: 'data(size)',
           'border-width': 2,
-          'border-color': '#fffdf8',
+          'border-color': '#111725',
           'transition-property': 'opacity, width, height',
           'transition-duration': 200,
         },
@@ -312,29 +312,29 @@ function init(root: HTMLElement) {
         selector: 'edge',
         style: {
           width: 1.3,
-          'line-color': '#c4b79e',
-          'target-arrow-color': '#c4b79e',
+          'line-color': '#34405a',
+          'target-arrow-color': '#34405a',
           'target-arrow-shape': 'triangle',
           'arrow-scale': 0.8,
           'curve-style': 'bezier',
           label: '',
           'font-size': 10,
-          color: '#8f3420',
+          color: '#ffb3a0',
           'text-rotation': 'autorotate',
-          'text-background-color': '#fffdf8',
+          'text-background-color': '#111725',
           'text-background-opacity': 0.9,
           'text-background-padding': '2px',
         },
       },
       { selector: 'edge.debated', style: { 'line-style': 'dashed' } },
-      { selector: '.faded', style: { opacity: 0.14 } },
+      { selector: '.faded', style: { opacity: 0.22 } },
       {
         selector: 'node.focus',
-        style: { 'border-color': '#1c1a17', 'border-width': 3, 'font-weight': 'bold', 'font-size': 13, 'z-index': 10 },
+        style: { 'border-color': '#ffffff', 'border-width': 3, color: '#ffffff', 'font-weight': 'bold', 'font-size': 13, 'z-index': 10 },
       },
       {
         selector: 'edge.focus',
-        style: { 'line-color': '#8f3420', 'target-arrow-color': '#8f3420', width: 2, label: 'data(label)', 'z-index': 9 },
+        style: { 'line-color': '#ff7a59', 'target-arrow-color': '#ff7a59', width: 2, label: 'data(label)', 'z-index': 9 },
       },
     ],
     layout: LAYOUT,
@@ -344,11 +344,9 @@ function init(root: HTMLElement) {
 
   // 节点很少时 fit 会放得过大，限制一下
   cy.on('layoutstop', () => {
-    if (cy.zoom() > 1.3) {
-      cy.zoom(1.3);
-      const sel = selected ? cy.getElementById(selected) : cy.elements();
-      cy.center(sel);
-    }
+    if (cy.zoom() > 1.3) cy.zoom(1.3);
+    // 重新布局后：大图保持选中节点居中，小图整体居中
+    cy.center(selected && cy.nodes().length > 12 ? cy.getElementById(selected) : cy.elements());
   });
   cy.on('tap', 'node', (ev) => select(ev.target.id(), 'network'));
   cy.on('tap', (ev) => {
@@ -363,7 +361,7 @@ function init(root: HTMLElement) {
     hood.removeClass('faded');
     node.addClass('focus');
     node.connectedEdges().addClass('focus');
-    if (origin !== 'network') cy.animate({ center: { eles: node } }, { duration: 500 });
+    if (origin !== 'network' && cy.nodes().length > 12) cy.animate({ center: { eles: node } }, { duration: 500 });
   });
 
   root.querySelector('[data-fit]')?.addEventListener('click', () => cy.animate({ fit: { eles: cy.elements(), padding: 24 } }, { duration: 400 }));

@@ -66,21 +66,21 @@ const color = KIND_COLORS[d.kind];
 </Base>
 
 <style>
-  .node-head { max-width: 860px; border-left: 4px solid var(--kind); padding-left: 24px; }
-  .node-head .kind-pill { background: var(--kind); }
+  .node-head { max-width: 860px; position: relative; padding-left: 22px; }
+  .node-head::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 3px; background: var(--kind); box-shadow: 0 0 16px var(--kind); }
   .en { margin-left: 10px; text-transform: none; letter-spacing: 0.04em; }
   .facts { display: flex; gap: 36px; flex-wrap: wrap; margin: 0 0 14px; }
-  .facts dt { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.08em; }
-  .facts dd { margin: 0; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+  .facts dt { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .facts dd { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
   .summary { font-size: 1.1rem; color: var(--ink-2); margin: 0 0 10px; }
   .tags { margin: 0; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 16px; }
-  .block { border-top: 2px solid var(--ink); padding-top: 4px; }
+  .block { border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 20px 16px; background: linear-gradient(180deg, var(--card-2), var(--card)); }
   .block h2 { font-size: 1.15rem; margin: 8px 0 12px; }
   .issues { list-style: none; padding: 0; margin: 0; }
   .issues li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--line); }
-  .issue { font-family: var(--serif); color: var(--accent); font-size: 0.85rem; }
-  .issues a { font-family: var(--serif); color: var(--ink); }
+  .issue { font-family: var(--mono); color: var(--accent); font-size: 0.8rem; }
+  .issues a { color: var(--ink); font-weight: 600; }
   .date { color: var(--muted); font-size: 0.82rem; margin-left: auto; }
   .sources { padding-left: 1.3em; margin: 0; }
   .muted { color: var(--muted); }

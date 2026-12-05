@@ -23,11 +23,11 @@ export const KIND_LABELS: Record<NodeKind, string> = {
 };
 
 export const KIND_COLORS: Record<NodeKind, string> = {
-  event: '#b4432b',
-  person: '#2c5d8a',
-  organization: '#4f7a55',
-  place: '#8c6a3f',
-  concept: '#6d5a9c',
+  event: '#ff7a59',
+  person: '#5aa9ff',
+  organization: '#3ecf8e',
+  place: '#e8b75a',
+  concept: '#b18cff',
 };
 
 export const RELATION_LABELS: Record<RelationType, string> = {

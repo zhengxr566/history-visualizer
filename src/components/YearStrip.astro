@@ -84,7 +84,7 @@ const fmt = (y: number) => (y < 0 ? `前${-y}` : String(y));
   .stem, .axis, .tick { vector-effect: non-scaling-stroke; }
   .dots { position: absolute; inset: 0; pointer-events: none; }
   .dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--card); pointer-events: auto; }
-  .dark .dot { box-shadow: 0 0 0 1.5px #16223a; }
+  .dot { box-shadow: 0 0 0 2px var(--paper), 0 0 10px rgba(255, 255, 255, 0.18); }
   .axis { stroke: var(--ink-2); stroke-width: 1.2; }
   .tick { stroke: var(--ink-2); stroke-width: 1; }
   .stem { stroke: var(--line-strong); stroke-width: 1; }
