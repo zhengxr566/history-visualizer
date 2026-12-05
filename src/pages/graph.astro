@@ -7,14 +7,17 @@ const graph = await getGraph();
 ---
 
 <Base title="知识网络" description="历史可视化收录的全部历史事件、人物、组织和它们之间的关系。">
-  <h1>知识网络</h1>
-  <p class="intro">
-    网站收录的全部 {graph.nodes.length} 个节点和 {graph.edges.length} 条关系。每周的新专题都会接入这张网络，
-    让不同时代、不同地区的事件连在一起。
-  </p>
+  <header class="page-head">
+    <p class="eyebrow">Knowledge Graph<span class="sep">/</span>{graph.nodes.length} 个节点 · {graph.edges.length} 条关联</p>
+    <h1>知识网络</h1>
+    <p class="intro">
+      网站收录的全部节点和关系。每周的新专题都会接入这张网络，不同时代、不同地区的事件由此连在一起。
+    </p>
+  </header>
   <TripleView graph={graph} />
 </Base>
 
 <style>
-  .intro { max-width: 820px; color: #374151; }
+  .page-head { max-width: 820px; }
+  .intro { color: var(--ink-2); margin: 0; font-size: 1.05rem; }
 </style>

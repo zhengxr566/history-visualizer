@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TripleView from '../../components/TripleView.astro';
 import { getGraph, neighborhood, KIND_LABELS, KIND_COLORS, formatRange } from '../../lib/graph';
-import { getWeeklies, formatPublishDate } from '../../lib/weekly';
+import { getWeeklies, formatPublishDate, formatIssue } from '../../lib/weekly';
 
 export async function getStaticPaths() {
   const nodes = await getCollection('nodes');
@@ -14,32 +14,39 @@ const { entry } = Astro.props;
 const d = entry.data;
 const graph = neighborhood(await getGraph(), entry.id);
 const appearsIn = (await getWeeklies()).filter((w) => w.data.nodes.includes(entry.id));
+const color = KIND_COLORS[d.kind];
 ---
 
 <Base title={d.title.zh} description={d.summary}>
-  <p class="eyebrow">
-    <span class="kind" style={`background:${KIND_COLORS[d.kind]}`}>{KIND_LABELS[d.kind]}</span>
-    {d.title.en}
-  </p>
-  <h1>{d.title.zh}</h1>
-  <div class="facts">
-    {d.start && <span>🕰 {formatRange(d.start, d.end)}</span>}
-    {d.location && <span>📍 {d.location.name}</span>}
-    {d.tags.map((t) => <span class="tag">{t}</span>)}
-  </div>
-  <p class="prose">{d.summary}</p>
+  <header class="node-head" style={`--kind:${color}`}>
+    <p class="eyebrow">
+      <span class="kind-pill">{KIND_LABELS[d.kind]}</span>
+      <span class="en">{d.title.en}</span>
+    </p>
+    <h1>{d.title.zh}</h1>
+    <dl class="facts">
+      {d.start && <div><dt>时间</dt><dd>{formatRange(d.start, d.end)}</dd></div>}
+      {d.location && <div><dt>地点</dt><dd>{d.location.name}</dd></div>}
+      <div><dt>直接关联</dt><dd>{graph.edges.length} 条</dd></div>
+    </dl>
+    <p class="summary">{d.summary}</p>
+    {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</p>}
+  </header>
 
+  <div class="rule"><h2>关联图谱</h2></div>
   <TripleView graph={graph} focus={entry.id} />
 
   <div class="cols">
-    <section>
+    <section class="block">
       <h2>出现在这些专题中</h2>
       {
         appearsIn.length ? (
-          <ul>
+          <ul class="issues">
             {appearsIn.map((w) => (
               <li>
-                <a href={`/weekly/${w.id}/`}>{w.data.title}</a>（{formatPublishDate(w.data.publishDate)}）
+                <span class="issue">{formatIssue(w.issue)}</span>
+                <a href={`/weekly/${w.id}/`}>{w.data.title}</a>
+                <span class="date">{formatPublishDate(w.data.publishDate)}</span>
               </li>
             ))}
           </ul>
@@ -48,20 +55,34 @@ const appearsIn = (await getWeeklies()).filter((w) => w.data.nodes.includes(entr
         )
       }
     </section>
-    <section>
-      <h2>来源</h2>
-      <ul>
+    <section class="block">
+      <h2>参考来源</h2>
+      <ol class="sources">
         {d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}
-      </ul>
+      </ol>
       {d.wikidata && <p><a href={`https://www.wikidata.org/wiki/${d.wikidata}`} target="_blank" rel="noopener">Wikidata {d.wikidata}</a></p>}
     </section>
   </div>
 </Base>
 
 <style>
-  .kind { color: #fff; border-radius: 999px; padding: 1px 10px; margin-right: 8px; font-size: 0.75rem; }
-  .facts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; color: #374151; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .node-head { max-width: 860px; border-left: 4px solid var(--kind); padding-left: 24px; }
+  .node-head .kind-pill { background: var(--kind); }
+  .en { margin-left: 10px; text-transform: none; letter-spacing: 0.04em; }
+  .facts { display: flex; gap: 36px; flex-wrap: wrap; margin: 0 0 14px; }
+  .facts dt { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.08em; }
+  .facts dd { margin: 0; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+  .summary { font-size: 1.1rem; color: var(--ink-2); margin: 0 0 10px; }
+  .tags { margin: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 16px; }
+  .block { border-top: 2px solid var(--ink); padding-top: 4px; }
+  .block h2 { font-size: 1.15rem; margin: 8px 0 12px; }
+  .issues { list-style: none; padding: 0; margin: 0; }
+  .issues li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .issue { font-family: var(--serif); color: var(--accent); font-size: 0.85rem; }
+  .issues a { font-family: var(--serif); color: var(--ink); }
+  .date { color: var(--muted); font-size: 0.82rem; margin-left: auto; }
+  .sources { padding-left: 1.3em; margin: 0; }
   .muted { color: var(--muted); }
   @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
 </style>

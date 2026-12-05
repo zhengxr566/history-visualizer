@@ -58,27 +58,30 @@ function init(root: HTMLElement) {
   // ---------- 详情面板 ----------
   listeners.push((id) => {
     const n = byId.get(id)!;
-    const related = graph.edges
-      .filter((e) => e.from === id || e.to === id)
-      .map((e) => {
-        const otherId = e.from === id ? e.to : e.from;
-        const other = byId.get(otherId)!;
-        const phrase =
-          e.from === id ? `${e.label} → ${other.title}` : `${other.title} → ${e.label}`;
-        return `<li><button type="button" data-goto="${otherId}">${escapeHtml(phrase)}</button>${
-          e.debated ? ' <span class="debated" title="学界有争议">有争议</span>' : ''
-        }${e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : ''}</li>`;
-      })
-      .join('');
+    const item = (e: Graph['edges'][number], otherId: string, incoming: boolean) => {
+      const other = byId.get(otherId)!;
+      const btn = `<button type="button" data-goto="${otherId}">${escapeHtml(other.title)}</button>`;
+      const type = `<span class="rel-type">${e.label}</span>`;
+      const extra =
+        (e.debated ? '<span class="debated" title="学界对这条关系有不同看法">有争议</span>' : '') +
+        (e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : '');
+      return `<li>${incoming ? `${btn} ${type}<span class="dir">→ 本条</span>` : `<span class="dir">本条 →</span> ${type}${btn}`}${extra}</li>`;
+    };
+    const upstream = graph.edges.filter((e) => e.to === id).map((e) => item(e, e.from, true)).join('');
+    const downstream = graph.edges.filter((e) => e.from === id).map((e) => item(e, e.to, false)).join('');
     detailEl.innerHTML = `
-      <span class="kind" style="--kind:${KIND_COLORS[n.kind]}">${KIND_LABELS[n.kind]}</span>
-      <h3>${escapeHtml(n.title)}</h3>
-      <p class="en">${escapeHtml(n.titleEn)}</p>
-      ${n.start ? `<p class="meta">🕰 ${formatRange(n.start, n.end)}</p>` : ''}
-      ${n.location ? `<p class="meta">📍 ${escapeHtml(n.location.name)}</p>` : ''}
-      <p>${escapeHtml(n.summary)}</p>
-      <a class="more" href="/node/${n.id}/">查看节点页 →</a>
-      ${related ? `<h4>关联</h4><ul class="rel">${related}</ul>` : ''}`;
+      <div class="d-band" style="--kind:${KIND_COLORS[n.kind]}"></div>
+      <div class="d-body">
+        <span class="kind-pill" style="--kind:${KIND_COLORS[n.kind]}">${KIND_LABELS[n.kind]}</span>
+        <h3>${escapeHtml(n.title)}</h3>
+        <p class="en">${escapeHtml(n.titleEn)}</p>
+        ${n.start ? `<p class="meta"><b>时间</b>${formatRange(n.start, n.end)}</p>` : ''}
+        ${n.location ? `<p class="meta"><b>地点</b>${escapeHtml(n.location.name)}</p>` : ''}
+        <p class="d-summary">${escapeHtml(n.summary)}</p>
+        <a class="more" href="/node/${n.id}/">节点详情 →</a>
+        ${upstream ? `<h4>由何而来</h4><ul class="rel">${upstream}</ul>` : ''}
+        ${downstream ? `<h4>影响了什么</h4><ul class="rel">${downstream}</ul>` : ''}
+      </div>`;
   });
   detailEl.addEventListener('click', (ev) => {
     const btn = (ev.target as HTMLElement).closest<HTMLElement>('[data-goto]');
@@ -156,7 +159,7 @@ function init(root: HTMLElement) {
         id: 'edges',
         type: 'line',
         source: 'edges',
-        paint: { 'line-color': '#6b7280', 'line-opacity': 0.35, 'line-width': 1.2 },
+        paint: { 'line-color': '#8f3420', 'line-opacity': 0.3, 'line-width': 1.2, 'line-dasharray': [2, 2] },
       });
       map.addLayer({
         id: 'nodes',
@@ -165,7 +168,7 @@ function init(root: HTMLElement) {
         paint: {
           'circle-color': ['get', 'color'],
           'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 10, 6],
-          'circle-stroke-color': '#fff',
+          'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#1c1a17', '#fffdf8'],
           'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3, 1.5],
         },
       });
@@ -182,7 +185,7 @@ function init(root: HTMLElement) {
           'text-anchor': 'top',
           'text-optional': true,
         },
-        paint: { 'text-color': '#1f2937', 'text-halo-color': '#fff', 'text-halo-width': 1.5 },
+        paint: { 'text-color': '#2b2620', 'text-halo-color': '#fffdf8', 'text-halo-width': 1.6 },
       });
       map.fitBounds(bounds, { padding: 50, maxZoom: 6, duration: 0 });
 
@@ -256,11 +259,24 @@ function init(root: HTMLElement) {
   }
 
   // ---------- 关系网络 ----------
+  const SHAPES = { event: 'ellipse', person: 'round-rectangle', organization: 'hexagon', place: 'rectangle', concept: 'diamond' } as const;
+  const degree = new Map<string, number>();
+  for (const e of graph.edges) {
+    degree.set(e.from, (degree.get(e.from) ?? 0) + 1);
+    degree.set(e.to, (degree.get(e.to) ?? 0) + 1);
+  }
+  const LAYOUT = { name: 'cose', animate: false, nodeRepulsion: () => 12000, idealEdgeLength: () => 85, padding: 24 } as const;
   const cy = cytoscape({
     container: networkEl,
     elements: [
       ...graph.nodes.map((n) => ({
-        data: { id: n.id, label: n.title, color: KIND_COLORS[n.kind] },
+        data: {
+          id: n.id,
+          label: n.title,
+          color: KIND_COLORS[n.kind],
+          shape: SHAPES[n.kind],
+          size: 14 + Math.min(degree.get(n.id) ?? 0, 8) * 2.5,
+        },
       })),
       ...graph.edges.map((e) => ({
         data: { id: e.id, source: e.from, target: e.to, label: e.label },
@@ -272,48 +288,56 @@ function init(root: HTMLElement) {
         selector: 'node',
         style: {
           'background-color': 'data(color)',
+          shape: 'data(shape)' as never,
           label: 'data(label)',
           'font-size': 11,
-          color: '#1f2937',
+          'font-family': 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif',
+          color: '#2b2620',
           'text-valign': 'bottom',
           'text-margin-y': 4,
           'text-wrap': 'wrap',
           'text-max-width': '90px',
-          'text-background-color': '#fff',
-          'text-background-opacity': 0.75,
+          'text-background-color': '#fffdf8',
+          'text-background-opacity': 0.8,
           'text-background-padding': '1px',
-          width: 18,
-          height: 18,
+          width: 'data(size)',
+          height: 'data(size)',
           'border-width': 2,
-          'border-color': '#fff',
+          'border-color': '#fffdf8',
+          'transition-property': 'opacity, width, height',
+          'transition-duration': 200,
         },
       },
       {
         selector: 'edge',
         style: {
-          width: 1.4,
-          'line-color': '#9ca3af',
-          'target-arrow-color': '#9ca3af',
+          width: 1.3,
+          'line-color': '#c4b79e',
+          'target-arrow-color': '#c4b79e',
           'target-arrow-shape': 'triangle',
           'arrow-scale': 0.8,
           'curve-style': 'bezier',
-          label: 'data(label)',
-          'font-size': 9,
-          color: '#6b7280',
+          label: '',
+          'font-size': 10,
+          color: '#8f3420',
           'text-rotation': 'autorotate',
-          'text-background-color': '#fff',
-          'text-background-opacity': 0.85,
+          'text-background-color': '#fffdf8',
+          'text-background-opacity': 0.9,
+          'text-background-padding': '2px',
         },
       },
       { selector: 'edge.debated', style: { 'line-style': 'dashed' } },
-      { selector: '.faded', style: { opacity: 0.15 } },
+      { selector: '.faded', style: { opacity: 0.14 } },
       {
         selector: 'node.focus',
-        style: { width: 28, height: 28, 'border-color': '#111827', 'border-width': 3, 'font-weight': 'bold' },
+        style: { 'border-color': '#1c1a17', 'border-width': 3, 'font-weight': 'bold', 'font-size': 13, 'z-index': 10 },
       },
-      { selector: 'edge.focus', style: { 'line-color': '#374151', 'target-arrow-color': '#374151', width: 2.4 } },
+      {
+        selector: 'edge.focus',
+        style: { 'line-color': '#8f3420', 'target-arrow-color': '#8f3420', width: 2, label: 'data(label)', 'z-index': 9 },
+      },
     ],
-    layout: { name: 'cose', animate: false, nodeRepulsion: () => 9000, idealEdgeLength: () => 90, padding: 20 },
+    layout: LAYOUT,
     minZoom: 0.2,
     maxZoom: 3,
   });
@@ -342,6 +366,8 @@ function init(root: HTMLElement) {
     if (origin !== 'network') cy.animate({ center: { eles: node } }, { duration: 500 });
   });
 
+  root.querySelector('[data-fit]')?.addEventListener('click', () => cy.animate({ fit: { eles: cy.elements(), padding: 24 } }, { duration: 400 }));
+
   // 适应容器尺寸变化（例如窄屏布局切换）
   let fitted = false;
   new ResizeObserver(() => {
@@ -349,7 +375,7 @@ function init(root: HTMLElement) {
     // 首次拿到真实尺寸时重新布局并适配视野
     if (!fitted && networkEl.clientHeight > 0) {
       fitted = true;
-      cy.layout({ name: 'cose', animate: false, nodeRepulsion: () => 9000, idealEdgeLength: () => 90, padding: 20 }).run();
+      cy.layout(LAYOUT).run();
     }
   }).observe(networkEl);
 

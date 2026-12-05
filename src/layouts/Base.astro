@@ -1,11 +1,14 @@
 ---
+import '@fontsource/noto-serif-sc/500.css';
+import '@fontsource/noto-serif-sc/700.css';
+
 interface Props {
   title: string;
   description?: string;
 }
 const { title, description = '从每周头条出发，追溯历史背景，用地图、时间轴和关系网络把历史事件连成一张知识网络。' } =
   Astro.props;
-const fullTitle = title === '历史可视化' ? title : `${title} · 历史可视化`;
+const fullTitle = title === '历史可视化' ? '历史可视化 · History Visualizer' : `${title} · 历史可视化`;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: '首页' },
@@ -21,6 +24,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e7" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -31,66 +35,216 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   </head>
   <body>
     <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/">
-          <img src="/favicon.svg" alt="" width="28" height="28" />
-          <span>History Visualizer <small>历史可视化</small></span>
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="历史可视化 首页">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M6 21 13 11 19 18 26 9" fill="none" stroke="var(--accent)" stroke-width="2" />
+            <circle cx="6" cy="21" r="2.2" fill="currentColor" />
+            <circle cx="13" cy="11" r="2.2" fill="currentColor" />
+            <circle cx="19" cy="18" r="2.2" fill="var(--accent)" />
+            <circle cx="26" cy="9" r="2.2" fill="currentColor" />
+          </svg>
+          <span class="wordmark">
+            <span class="zh">历史可视化</span>
+            <span class="en">History Visualizer</span>
+          </span>
         </a>
-        <nav>
-          {nav.map((n) => <a href={n.href} class={isActive(n.href) ? 'active' : ''}>{n.label}</a>)}
+        <nav aria-label="主导航">
+          {
+            nav.map((n) => (
+              <a href={n.href} class={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
         </nav>
       </div>
     </header>
+
     <main class="wrap">
       <slot />
     </main>
+
     <footer class="site-footer">
-      <div class="wrap">
-        <p>historyvisualizer.com · 每周一个头条，追溯它的来龙去脉。内容以公开资料为基础，欢迎指正。</p>
+      <div class="wrap foot">
+        <div>
+          <p class="foot-brand">历史可视化</p>
+          <p>今天的新闻，都有很长的来历。<br />每周一个头条，追溯它的来龙去脉。</p>
+        </div>
+        <div>
+          <p class="foot-title">浏览</p>
+          <ul>
+            {nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="foot-title">说明</p>
+          <p>内容以公开资料为基础，每个节点列出参考来源。历史因果常有多种解读，有争议的关系以虚线标注。欢迎指正。</p>
+        </div>
       </div>
+      <div class="wrap fine">© {new Date().getFullYear()} historyvisualizer.com</div>
     </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #f7f5f0;
-    --ink: #1f2937;
-    --muted: #6b7280;
-    --line: #e5e1d8;
-    --accent: #1f5f8b;
-    --brand: #1f3a5f;
+    --paper: #f6f1e7;
+    --paper-2: #efe6d3;
+    --card: #fffdf8;
+    --ink: #1c1a17;
+    --ink-2: #463f35;
+    --muted: #857a69;
+    --line: #e2d7c2;
+    --line-strong: #cbbd9f;
+    --brand: #1b2a41;
+    --accent: #b4432b;
+    --accent-soft: #f4e1d8;
+    --gold: #b8912f;
+    --link: #8f3420;
+    --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+    --sans: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --radius: 6px;
+    --shadow: 0 1px 2px rgba(60, 45, 20, 0.06), 0 8px 24px -12px rgba(60, 45, 20, 0.18);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
-    font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-    line-height: 1.7;
+    font-family: var(--sans);
+    line-height: 1.75;
+    /* 极淡的纸张纹理 */
+    background-image: radial-gradient(rgba(120, 90, 40, 0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
-  .site-header { background: var(--brand); color: #fff; }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; }
+  ::selection { background: var(--accent-soft); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.3; letter-spacing: 0.01em; }
+  h1 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0.15em 0 0.35em; }
+  h2 { font-size: 1.45rem; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+  /* 页眉 */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 241, 231, 0.92);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--brand); }
   .brand:hover { text-decoration: none; }
-  .brand small { font-weight: 400; opacity: 0.75; margin-left: 4px; }
-  .site-header nav { display: flex; gap: 4px; }
-  .site-header nav a { color: #dbe4ee; padding: 6px 12px; border-radius: 6px; }
-  .site-header nav a:hover, .site-header nav a.active { background: rgba(255, 255, 255, 0.12); color: #fff; text-decoration: none; }
-  main { padding: 28px 20px 48px; min-height: 70vh; }
-  .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
-  .eyebrow { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.05em; margin: 0; }
-  h1 { line-height: 1.3; margin: 0.2em 0 0.4em; }
-  .prose { max-width: 760px; font-size: 1.02rem; }
-  .prose blockquote { margin: 1em 0; padding: 8px 16px; background: #fff8e6; border-left: 4px solid #f2c14e; color: #5b4a1d; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
-  .tag { display: inline-block; font-size: 0.75rem; background: #eef2f6; color: #374151; border-radius: 4px; padding: 0 6px; margin-right: 4px; }
-  @media (max-width: 640px) {
-    .brand small { display: none; }
-    .site-header nav a { padding: 6px 8px; }
+  .mark { width: 34px; height: 34px; }
+  .wordmark { display: flex; flex-direction: column; line-height: 1.15; }
+  .wordmark .zh { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.08em; }
+  .wordmark .en { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .site-header nav { display: flex; gap: 2px; }
+  .site-header nav a {
+    color: var(--ink-2);
+    padding: 6px 14px;
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .site-header nav a:hover { color: var(--ink); text-decoration: none; }
+  .site-header nav a.active { color: var(--accent); font-weight: 600; }
+  .site-header nav a.active::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  main { padding-top: 36px; padding-bottom: 72px; min-height: 70vh; }
+
+  /* 页脚 */
+  .site-footer { background: var(--brand); color: #c9cfd8; font-size: 0.88rem; margin-top: 40px; }
+  .site-footer a { color: #e8ddc8; }
+  .foot { display: grid; grid-template-columns: 1.2fr 0.6fr 1.4fr; gap: 40px; padding-top: 40px; padding-bottom: 24px; }
+  .foot p { margin: 0 0 8px; }
+  .foot ul { list-style: none; padding: 0; margin: 0; }
+  .foot-brand { font-family: var(--serif); font-size: 1.2rem; color: #fff; letter-spacing: 0.1em; }
+  .foot-title { color: #fff; font-weight: 600; letter-spacing: 0.1em; }
+  .fine { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px; padding-bottom: 20px; color: #8a94a3; font-size: 0.78rem; }
+
+  /* 通用组件 */
+  .eyebrow {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .eyebrow .sep { margin: 0 0.6em; color: var(--line-strong); }
+  .rule { display: flex; align-items: center; gap: 14px; margin: 48px 0 18px; }
+  .rule h2 { margin: 0; font-size: 1.3rem; white-space: nowrap; }
+  .rule::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background: var(--paper-2);
+    color: var(--ink-2);
+    border-radius: 3px;
+    padding: 0 8px;
+    margin-right: 4px;
+  }
+  .kind-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: var(--kind, var(--accent));
+    border-radius: 3px;
+    padding: 1px 8px;
+    vertical-align: middle;
+  }
+
+  /* 正文排版 */
+  .prose { max-width: 720px; font-size: 1.05rem; color: var(--ink-2); }
+  .prose h2 {
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin: 2.2em 0 0.6em;
+    padding-top: 0.4em;
+    border-top: 1px solid var(--line);
+  }
+  .prose h2, .prose h3 { scroll-margin-top: 84px; }
+  .prose strong { color: var(--ink); }
+  .prose blockquote {
+    margin: 1.4em 0;
+    padding: 10px 18px;
+    background: #fbf3dc;
+    border-left: 3px solid var(--gold);
+    color: #6b5622;
+    font-size: 0.95rem;
+  }
+  .prose ul { padding-left: 1.2em; }
+  .prose li::marker { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .wordmark .en { display: none; }
+    .wordmark .zh { font-size: 1rem; letter-spacing: 0.04em; white-space: nowrap; }
+    .mark { width: 28px; height: 28px; }
+    .bar { height: 56px; gap: 8px; }
+    .site-header nav a { padding: 6px 6px; font-size: 0.85rem; white-space: nowrap; }
+    .site-header nav a.active::after { left: 6px; right: 6px; }
+    .foot { grid-template-columns: 1fr; gap: 20px; }
   }
 </style>

@@ -1,0 +1,97 @@
+---
+// 静态"时间长河"条：把一组节点按年份画在一条横轴上。
+// 采用"距今对数"刻度：越近的年代越展开，越久远越压缩，适合"从今天往回追溯"的叙事。
+import { KIND_COLORS, type GraphNode } from '../lib/constants';
+
+interface Props {
+  nodes: GraphNode[];
+  height?: number;
+  /** 深色背景上使用 */
+  dark?: boolean;
+}
+const { nodes, height = 96, dark = false } = Astro.props;
+
+const year = (s: string) => (s.startsWith('-') ? -Number(s.slice(1).split('-')[0]) : Number(s.split('-')[0]));
+const items = nodes
+  .filter((n) => n.start && (n.kind === 'event'))
+  .map((n) => ({ n, a: year(n.start!), b: n.end ? year(n.end) : year(n.start!) }));
+
+const W = 1000;
+const padX = 24;
+const axisY = height - 26;
+let svg = { min: 0, max: 0, ticks: [] as number[] };
+let x = (_y: number) => 0;
+if (items.length) {
+  const min = Math.min(...items.map((i) => i.a));
+  const max = Math.max(...items.map((i) => i.b));
+  const ref = max + Math.max(3, Math.round((max - min) * 0.01));
+  const tMax = Math.log1p(ref - min);
+  x = (y: number) => padX + (1 - Math.log1p(ref - y) / tMax) * (W - padX * 2);
+  const candidates = [-3000, -1000, -500, 0, 500, 1000, 1500, 1600, 1700, 1800, 1850, 1900, 1925, 1950, 1975, 2000, 2010, 2020];
+  const ticks = candidates.filter((t) => t > min && t < max);
+  // 去掉挤在一起的刻度
+  const spaced: number[] = [];
+  for (const t of ticks) if (!spaced.length || x(t) - x(spaced[spaced.length - 1]) > 60) spaced.push(t);
+  svg = { min, max, ticks: spaced.filter((t) => x(t) - x(min) > 50 && x(max) - x(t) > 50) };
+}
+// 交错排列点的高度，减少重叠
+const lanes = [axisY - 14, axisY - 30, axisY - 46];
+const fmt = (y: number) => (y < 0 ? `前${-y}` : String(y));
+---
+
+{
+  items.length > 0 && (
+    <figure class:list={['strip', { dark }]}>
+      <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" style={`height:${height}px`} role="img" aria-label={`时间跨度 ${fmt(svg.min)}–${fmt(svg.max)} 年，共 ${items.length} 个事件`}>
+        <line x1={padX} x2={W - padX} y1={axisY} y2={axisY} class="axis" />
+        {svg.ticks.map((t) => (
+          <line x1={x(t)} x2={x(t)} y1={axisY - 4} y2={axisY + 4} class="tick" />
+        ))}
+        {items.map(({ n, a, b }, i) => {
+          const y = lanes[i % lanes.length];
+          const c = KIND_COLORS[n.kind];
+          return (
+            <g>
+              <line x1={x(a)} x2={x(a)} y1={y} y2={axisY} class="stem" />
+              {b > a && <rect x={x(a)} y={y - 2.5} width={Math.max(3, x(b) - x(a))} height="5" rx="2.5" fill={c} opacity="0.45" />}
+            </g>
+          );
+        })}
+      </svg>
+      <div class="dots" aria-hidden="true">
+        {items.map(({ n, a, b }, i) => (
+          <span
+            class="dot"
+            style={`left:${(x(a) / W) * 100}%;top:${lanes[i % lanes.length]}px;background:${KIND_COLORS[n.kind]}`}
+            title={`${n.title}（${fmt(a)}${b > a ? `–${fmt(b)}` : ''}）`}
+          />
+        ))}
+      </div>
+      <div class="labels" aria-hidden="true">
+        <span style={`left:${(x(svg.min) / W) * 100}%`}>{fmt(svg.min)}</span>
+        {svg.ticks.map((t) => (
+          <span class="tick-label" style={`left:${(x(t) / W) * 100}%`}>{fmt(t)}</span>
+        ))}
+        <span style={`left:${(x(svg.max) / W) * 100}%`}>{fmt(svg.max)}</span>
+      </div>
+    </figure>
+  )
+}
+
+<style>
+  .strip { margin: 0; position: relative; }
+  svg { width: 100%; display: block; overflow: visible; }
+  .stem, .axis, .tick { vector-effect: non-scaling-stroke; }
+  .dots { position: absolute; inset: 0; pointer-events: none; }
+  .dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--card); pointer-events: auto; }
+  .dark .dot { box-shadow: 0 0 0 1.5px #16223a; }
+  .axis { stroke: var(--ink-2); stroke-width: 1.2; }
+  .tick { stroke: var(--ink-2); stroke-width: 1; }
+  .stem { stroke: var(--line-strong); stroke-width: 1; }
+  .labels { position: relative; height: 18px; margin-top: -18px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .dark .axis, .dark .tick { stroke: rgba(255, 255, 255, 0.6); }
+  .dark .stem { stroke: rgba(255, 255, 255, 0.2); }
+  .dark .labels { color: rgba(255, 255, 255, 0.65); }
+  @media (max-width: 640px) { .tick-label { display: none; } }
+</style>

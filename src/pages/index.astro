@@ -1,78 +1,201 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getGraph } from '../lib/graph';
-import { getWeeklies, formatPublishDate } from '../lib/weekly';
+import YearStrip from '../components/YearStrip.astro';
+import { getGraph, subgraph } from '../lib/graph';
+import { getWeeklies, formatPublishDate, formatIssue, yearSpan } from '../lib/weekly';
 
 const weeklies = await getWeeklies();
 const latest = weeklies[0];
 const graph = await getGraph();
-const counts = {
-  events: graph.nodes.filter((n) => n.kind === 'event').length,
-  nodes: graph.nodes.length,
-  edges: graph.edges.length,
-  weeks: weeklies.length,
-};
+const latestGraph = latest ? subgraph(graph, latest.data.nodes) : undefined;
+const stats = [
+  { n: weeklies.length, label: '期专题' },
+  { n: graph.nodes.filter((n) => n.kind === 'event').length, label: '个历史事件' },
+  { n: graph.nodes.length, label: '个知识节点' },
+  { n: graph.edges.length, label: '条关联' },
+];
 ---
 
 <Base title="历史可视化">
   <section class="hero">
-    <p class="eyebrow">每周一个头条 · 追溯它的历史</p>
-    <h1>今天的新闻，<br />都有很长的来历。</h1>
-    <p class="lead">
-      我们每周选一条重大新闻，往回追溯它的历史背景，用<strong>地图</strong>、<strong>时间轴</strong>和<strong>关系网络</strong>呈现出来。
-      每个专题都会接入同一张不断生长的历史知识网络。
-    </p>
-    <ul class="stats">
-      <li><b>{counts.weeks}</b>期专题</li>
-      <li><b>{counts.events}</b>个事件</li>
-      <li><b>{counts.nodes}</b>个节点</li>
-      <li><b>{counts.edges}</b>条关系</li>
-    </ul>
+    <div class="hero-text">
+      <p class="eyebrow">每周一个头条<span class="sep">/</span>追溯它的历史</p>
+      <h1>今天的新闻，<br />都有很长的<em>来历</em>。</h1>
+      <p class="lead">
+        每周选一条重大新闻，沿着因果链往回追溯，用地图、时间轴和关系网络呈现。
+        所有专题共享同一张历史知识网络，读得越多，越能看清事件之间的联系。
+      </p>
+      <div class="cta">
+        {latest && <a class="btn primary" href={`/weekly/${latest.id}/`}>阅读本周专题</a>}
+        <a class="btn" href="/graph/">探索知识网络 →</a>
+      </div>
+    </div>
+    <dl class="stats">
+      {
+        stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.n}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </section>
 
   {
-    latest && (
+    latest && latestGraph && (
       <section>
-        <h2>本周专题</h2>
-        <a class="card latest" href={`/weekly/${latest.id}/`}>
-          <p class="eyebrow">{formatPublishDate(latest.data.publishDate)} · {latest.data.headline}</p>
-          <h3>{latest.data.title}</h3>
-          <p>{latest.data.summary}</p>
+        <div class="rule"><h2>本周专题</h2></div>
+        <a class="feature" href={`/weekly/${latest.id}/`}>
+          <div class="feature-head">
+            <p class="eyebrow light">
+              {formatIssue(latest.issue)}
+              <span class="sep">/</span>
+              {formatPublishDate(latest.data.publishDate)}
+            </p>
+            <p class="headline">📰 {latest.data.headline}</p>
+            <h3>{latest.data.title}</h3>
+            <p class="summary">{latest.data.summary}</p>
+          </div>
+          <div class="feature-strip">
+            <p class="strip-caption">
+              时间跨度 {yearSpan(latestGraph.nodes.filter((n) => n.kind === 'event').map((n) => n.start))}
+              <span class="sep">·</span>
+              {latestGraph.nodes.length} 个节点
+              <span class="sep">·</span>
+              {latestGraph.edges.length} 条关联
+            </p>
+            <YearStrip nodes={latestGraph.nodes} dark />
+          </div>
           <span class="go">阅读并探索 →</span>
         </a>
       </section>
     )
   }
 
+  <section>
+    <div class="rule"><h2>三种视角看同一段历史</h2></div>
+    <div class="views">
+      <div class="view-card">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z" /><path d="M18 7v29M30 12v29" /><circle cx="24" cy="22" r="3" class="dot" /></svg>
+        <h3>地图</h3>
+        <p>事件发生在哪里？从苏伊士到好望角，一眼看清地理格局。</p>
+      </div>
+      <div class="view-card">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40" /><path d="M10 30v-8M22 30v-14M34 30v-6" /><circle cx="10" cy="20" r="3" /><circle cx="22" cy="14" r="3" class="dot" /><circle cx="34" cy="22" r="3" /></svg>
+        <h3>时间轴</h3>
+        <p>事情按什么顺序发生？百年跨度和几天之内的变化放在同一条轴上。</p>
+      </div>
+      <div class="view-card">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14l12 10 12-12M24 24l-8 14M24 24l12 12" /><circle cx="12" cy="14" r="3.5" /><circle cx="36" cy="12" r="3.5" /><circle cx="24" cy="24" r="4.5" class="dot" /><circle cx="16" cy="38" r="3.5" /><circle cx="36" cy="36" r="3.5" /></svg>
+        <h3>关系网络</h3>
+        <p>谁导致了什么？因果、先例、回应……把孤立的事件连成网络。</p>
+      </div>
+    </div>
+  </section>
+
   {
     weeklies.length > 1 && (
       <section>
-        <h2>往期</h2>
-        <ul class="past">
-          {weeklies.slice(1, 7).map((w) => (
+        <div class="rule"><h2>往期专题</h2></div>
+        <ol class="past">
+          {weeklies.slice(1, 9).map((w) => (
             <li>
+              <span class="issue">{formatIssue(w.issue)}</span>
               <a href={`/weekly/${w.id}/`}>{w.data.title}</a>
-              <span>{formatPublishDate(w.data.publishDate)}</span>
+              <span class="date">{formatPublishDate(w.data.publishDate)}</span>
             </li>
           ))}
-        </ul>
+        </ol>
+        <p><a href="/weekly/">全部专题 →</a></p>
       </section>
     )
   }
 </Base>
 
 <style>
-  .hero { padding: 24px 0 12px; max-width: 820px; }
-  .hero h1 { font-size: clamp(2rem, 4vw, 3rem); }
-  .lead { font-size: 1.1rem; color: #374151; }
-  .stats { display: flex; gap: 28px; list-style: none; padding: 0; margin: 20px 0 0; color: var(--muted); flex-wrap: wrap; }
-  .stats b { display: block; font-size: 1.8rem; color: var(--brand); line-height: 1.2; }
-  section { margin-top: 28px; }
-  .latest { display: block; color: inherit; max-width: 820px; transition: box-shadow 0.15s; }
-  .latest:hover { text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
-  .latest h3 { font-size: 1.5rem; margin: 4px 0; }
-  .go { color: var(--accent); font-weight: 600; }
-  .past { list-style: none; padding: 0; max-width: 820px; }
-  .past li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .past span { color: var(--muted); font-size: 0.9rem; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 48px;
+    align-items: end;
+    padding: 24px 0 8px;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 5.2vw, 4.2rem); line-height: 1.18; margin: 14px 0 20px; }
+  .hero h1 em { font-style: normal; color: var(--accent); position: relative; }
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 0.14em;
+    background: var(--accent);
+    opacity: 0.18;
+  }
+  .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 640px; margin: 0; }
+  .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-weight: 600;
+    background: var(--card);
+  }
+  .btn:hover { text-decoration: none; border-color: var(--ink-2); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #9a3822; }
+  .stats { margin: 0; border-left: 1px solid var(--line-strong); padding-left: 28px; display: grid; gap: 14px; }
+  .stats div { display: flex; flex-direction: column-reverse; }
+  .stats dt { color: var(--muted); font-size: 0.85rem; }
+  .stats dd { margin: 0; font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; color: var(--brand); font-variant-numeric: tabular-nums; }
+
+  .feature {
+    display: block;
+    position: relative;
+    color: #e9e4d8;
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(180, 67, 43, 0.35), transparent 55%),
+      linear-gradient(160deg, #1b2a41, #121c2c);
+    border-radius: var(--radius);
+    padding: 36px 40px 28px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .feature:hover { text-decoration: none; }
+  .feature:hover .go { transform: translateX(4px); }
+  .feature-head { max-width: 760px; }
+  .eyebrow.light { color: #c9a95c; }
+  .eyebrow.light .sep { color: rgba(255, 255, 255, 0.3); }
+  .headline { margin: 14px 0 6px; color: #f0e6d0; }
+  .feature h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); color: #fff; margin: 0 0 12px; }
+  .summary { color: #c5cbd5; margin: 0; font-size: 1.05rem; }
+  .feature-strip { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .strip-caption { font-size: 0.8rem; color: #aab3c0; margin: 0 0 4px; }
+  .strip-caption .sep { margin: 0 0.5em; opacity: 0.5; }
+  .go { display: inline-block; margin-top: 14px; color: #f2c6b8; font-weight: 600; transition: transform 0.2s; }
+
+  .views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .view-card { padding: 4px 0; }
+  .view-card svg { width: 48px; height: 48px; fill: none; stroke: var(--brand); stroke-width: 1.6; }
+  .view-card svg circle { fill: var(--card); }
+  .view-card svg .dot { fill: var(--accent); stroke: var(--accent); }
+  .view-card h3 { margin: 8px 0 4px; font-size: 1.2rem; }
+  .view-card p { margin: 0; color: var(--ink-2); }
+
+  .past { list-style: none; padding: 0; margin: 0; }
+  .past li { display: grid; grid-template-columns: 100px 1fr auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .past .issue { font-family: var(--serif); color: var(--accent); font-size: 0.9rem; }
+  .past a { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+  .past .date { color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .stats { border-left: none; padding-left: 0; border-top: 1px solid var(--line-strong); padding-top: 18px; grid-template-columns: repeat(2, 1fr); }
+    .feature { padding: 26px 22px 22px; }
+    .views { grid-template-columns: 1fr; }
+    .past li { grid-template-columns: 1fr; gap: 0; }
+  }
 </style>
