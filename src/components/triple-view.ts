@@ -17,7 +17,7 @@ import {
 
 type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init';
 
-const MAP_STYLE = 'https://tiles.openfreemap.org/styles/dark';
+const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 /** "1869-11-17" / "1869" / "-0221" → Date（支持公元 100 年以前和公元前） */
@@ -159,7 +159,7 @@ function init(root: HTMLElement) {
         id: 'edges',
         type: 'line',
         source: 'edges',
-        paint: { 'line-color': '#ff7a59', 'line-opacity': 0.45, 'line-width': 1.2, 'line-dasharray': [2, 2] },
+        paint: { 'line-color': '#e0492f', 'line-opacity': 0.4, 'line-width': 1.2, 'line-dasharray': [2, 2] },
       });
       map.addLayer({
         id: 'nodes',
@@ -168,7 +168,7 @@ function init(root: HTMLElement) {
         paint: {
           'circle-color': ['get', 'color'],
           'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 10, 6],
-          'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#ffffff', '#0a0d14'],
+          'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#0c0c0d', '#ffffff'],
           'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3, 1.5],
         },
       });
@@ -185,7 +185,7 @@ function init(root: HTMLElement) {
           'text-anchor': 'top',
           'text-optional': true,
         },
-        paint: { 'text-color': '#e9edf4', 'text-halo-color': '#0a0d14', 'text-halo-width': 1.6 },
+        paint: { 'text-color': '#26272b', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 },
       });
       map.fitBounds(bounds, { padding: 50, maxZoom: 6, duration: 0 });
 
@@ -292,18 +292,18 @@ function init(root: HTMLElement) {
           label: 'data(label)',
           'font-size': 11,
           'font-family': 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif',
-          color: '#c9d1df',
+          color: '#3a3b40',
           'text-valign': 'bottom',
           'text-margin-y': 4,
           'text-wrap': 'wrap',
           'text-max-width': '90px',
-          'text-background-color': '#111725',
+          'text-background-color': '#ffffff',
           'text-background-opacity': 0.75,
           'text-background-padding': '1px',
           width: 'data(size)',
           height: 'data(size)',
           'border-width': 2,
-          'border-color': '#111725',
+          'border-color': '#ffffff',
           'transition-property': 'opacity, width, height',
           'transition-duration': 200,
         },
@@ -312,29 +312,29 @@ function init(root: HTMLElement) {
         selector: 'edge',
         style: {
           width: 1.3,
-          'line-color': '#34405a',
-          'target-arrow-color': '#34405a',
+          'line-color': '#d6d6d2',
+          'target-arrow-color': '#d6d6d2',
           'target-arrow-shape': 'triangle',
           'arrow-scale': 0.8,
           'curve-style': 'bezier',
           label: '',
           'font-size': 10,
-          color: '#ffb3a0',
+          color: '#c23a22',
           'text-rotation': 'autorotate',
-          'text-background-color': '#111725',
+          'text-background-color': '#ffffff',
           'text-background-opacity': 0.9,
           'text-background-padding': '2px',
         },
       },
       { selector: 'edge.debated', style: { 'line-style': 'dashed' } },
-      { selector: '.faded', style: { opacity: 0.22 } },
+      { selector: '.faded', style: { opacity: 0.16 } },
       {
         selector: 'node.focus',
-        style: { 'border-color': '#ffffff', 'border-width': 3, color: '#ffffff', 'font-weight': 'bold', 'font-size': 13, 'z-index': 10 },
+        style: { 'border-color': '#0c0c0d', 'border-width': 3, color: '#0c0c0d', 'font-weight': 'bold', 'font-size': 13, 'z-index': 10 },
       },
       {
         selector: 'edge.focus',
-        style: { 'line-color': '#ff7a59', 'target-arrow-color': '#ff7a59', width: 2, label: 'data(label)', 'z-index': 9 },
+        style: { 'line-color': '#e0492f', 'target-arrow-color': '#e0492f', width: 2, label: 'data(label)', 'z-index': 9 },
       },
     ],
     layout: LAYOUT,
@@ -344,6 +344,7 @@ function init(root: HTMLElement) {
 
   // 节点很少时 fit 会放得过大，限制一下
   cy.on('layoutstop', () => {
+    cy.stop(true); // 取消布局前排队的居中动画，避免覆盖下面的居中
     if (cy.zoom() > 1.3) cy.zoom(1.3);
     // 重新布局后：大图保持选中节点居中，小图整体居中
     cy.center(selected && cy.nodes().length > 12 ? cy.getElementById(selected) : cy.elements());

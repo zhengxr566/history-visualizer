@@ -65,7 +65,7 @@ const stats = [
               <span class="sep">·</span>
               {latestGraph.edges.length} 条关联
             </p>
-            <YearStrip nodes={latestGraph.nodes} dark />
+            <YearStrip nodes={latestGraph.nodes} />
           </div>
           <span class="go">阅读并探索 →</span>
         </a>
@@ -128,7 +128,7 @@ const stats = [
     align-items: center;
     gap: 8px;
     border: 1px solid var(--line-strong);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--card);
     border-radius: 999px;
     padding: 4px 12px;
     text-transform: none;
@@ -136,7 +136,7 @@ const stats = [
     font-family: var(--sans);
     color: var(--ink-2);
   }
-  .hero .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .hero .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 640px; margin: 0; }
   .cta { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
   .btn {
@@ -146,12 +146,12 @@ const stats = [
     border: 1px solid var(--line-strong);
     color: var(--ink);
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--card);
     transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
   }
-  .btn:hover { text-decoration: none; border-color: #4a5878; background: rgba(255, 255, 255, 0.06); }
-  .btn.primary { background: var(--ink); border-color: var(--ink); color: #0a0d14; }
-  .btn.primary:hover { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08); }
+  .btn:hover { text-decoration: none; color: var(--ink); border-color: #b9b9b4; }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.primary:hover { color: #fff; background: #000; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45); }
   .stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .stats div {
     display: flex;
@@ -169,17 +169,16 @@ const stats = [
     position: relative;
     color: var(--ink-2);
     background:
-      radial-gradient(ellipse 70% 90% at 100% 0%, rgba(255, 122, 89, 0.16), transparent 60%),
-      radial-gradient(ellipse 60% 80% at 0% 100%, rgba(122, 162, 255, 0.14), transparent 60%),
-      linear-gradient(180deg, var(--card-2), var(--card));
-    border: 1px solid var(--line-strong);
+      radial-gradient(ellipse 60% 90% at 100% 0%, rgba(224, 73, 47, 0.07), transparent 60%),
+      var(--card);
+    border: 1px solid var(--line);
     border-radius: 16px;
     padding: 36px 40px 28px;
     box-shadow: var(--shadow);
     overflow: hidden;
     transition: border-color 0.2s;
   }
-  .feature:hover { text-decoration: none; border-color: #44527a; }
+  .feature:hover { text-decoration: none; border-color: var(--line-strong); box-shadow: 0 2px 4px rgba(16, 18, 24, 0.04), 0 24px 48px -24px rgba(16, 18, 24, 0.25); }
   .feature:hover .go { transform: translateX(4px); }
   .feature-head { max-width: 760px; }
   .eyebrow.light { color: var(--accent); }
@@ -189,7 +188,7 @@ const stats = [
   .feature-strip { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
   .strip-caption { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin: 0 0 4px; }
   .strip-caption .sep { margin: 0 0.5em; opacity: 0.5; }
-  .go { display: inline-block; margin-top: 14px; color: var(--ink); font-weight: 600; transition: transform 0.2s; }
+  .go { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 600; transition: transform 0.2s; }
 
   .views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .view-card {
@@ -198,7 +197,7 @@ const stats = [
     border-radius: var(--radius);
     background: linear-gradient(180deg, var(--card-2), var(--card));
   }
-  .view-card svg { width: 44px; height: 44px; fill: none; stroke: var(--accent-2); stroke-width: 1.6; padding: 8px; border-radius: 10px; background: rgba(122, 162, 255, 0.1); box-sizing: content-box; }
+  .view-card svg { width: 44px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 1.5; padding: 8px; border-radius: 10px; background: var(--paper-2); box-sizing: content-box; }
   .view-card svg circle { fill: var(--card); }
   .view-card svg .dot { fill: var(--accent); stroke: var(--accent); }
   .view-card h3 { margin: 14px 0 4px; font-size: 1.1rem; }

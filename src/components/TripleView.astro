@@ -75,7 +75,7 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
     align-items: baseline;
     gap: 8px;
     flex-wrap: wrap;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--card);
   }
   .tv .panel-title .n { font-size: 0.7rem; color: var(--accent); font-family: var(--mono); letter-spacing: 0.08em; }
   .tv .panel-title small { font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 0.75rem; }
@@ -94,7 +94,7 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
   .tv .shape-organization { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); width: 10px; }
   .tv .shape-place { border-radius: 0; }
   .tv .shape-concept { transform: rotate(45deg) scale(0.8); }
-  .tv .dash { display: inline-block; width: 14px; border-top: 2px dashed #56627e; }
+  .tv .dash { display: inline-block; width: 14px; border-top: 2px dashed #b5b6bb; }
   .tv .fit-btn {
     position: absolute;
     right: 10px;
@@ -102,16 +102,16 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
     font: inherit;
     font-size: 0.75rem;
     color: var(--ink-2);
-    background: rgba(17, 23, 37, 0.85);
+    background: rgba(255, 255, 255, 0.92);
     border: 1px solid var(--line-strong);
     border-radius: 999px;
     padding: 3px 12px;
     cursor: pointer;
   }
-  .tv .fit-btn:hover { border-color: #4a5878; color: var(--ink); }
+  .tv .fit-btn:hover { border-color: #b9b9b4; color: var(--ink); }
 
   /* 详情面板 */
-  .tv .detail-panel .d-band { height: 3px; background: var(--kind); box-shadow: 0 0 18px var(--kind); }
+  .tv .detail-panel .d-band { height: 3px; background: var(--kind); }
   .tv .detail-panel .d-body { padding: 18px 20px 20px; }
   .tv .detail-panel .hint { color: var(--muted); padding: 20px; margin: 0; }
   .tv .detail-panel h3 { margin: 12px 0 0; font-size: 1.35rem; line-height: 1.35; letter-spacing: -0.01em; }
@@ -127,9 +127,9 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
     border-radius: 999px;
     padding: 3px 14px;
     color: var(--ink);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--card);
   }
-  .tv .detail-panel .more:hover { text-decoration: none; border-color: #4a5878; background: rgba(255, 255, 255, 0.06); }
+  .tv .detail-panel .more:hover { text-decoration: none; color: #fff; border-color: var(--ink); background: var(--ink); }
   .tv .detail-panel h4 { margin: 24px 0 4px; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
   .tv .rel { list-style: none; padding: 0; margin: 0; }
   .tv .rel li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
@@ -141,36 +141,32 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
   .tv .debated { font-size: 0.68rem; color: var(--gold); background: rgba(232, 183, 90, 0.12); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
 
   /* 地图 */
-  .tv .maplibregl-ctrl-group { border-radius: 8px; box-shadow: none; background: #1a2131; border: 1px solid var(--line-strong); }
-  .tv .maplibregl-ctrl-group button + button { border-top-color: var(--line-strong); }
-  .tv .maplibregl-ctrl-icon { filter: invert(1) brightness(0.85); }
-  .tv .maplibregl-ctrl-attrib { background: rgba(10, 13, 20, 0.7) !important; color: var(--muted); }
-  .tv .maplibregl-ctrl-attrib a { color: var(--ink-2); }
-  .tv .maplibregl-ctrl-attrib-button { filter: invert(1); }
+  .tv .maplibregl-ctrl-group { border-radius: 8px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .tv .maplibregl-ctrl-attrib { color: var(--muted); }
 
   /* 时间轴 */
   .vis-timeline { border: none !important; font-family: var(--sans); }
   .vis-timeline .vis-panel, .vis-timeline .vis-panel.vis-bottom, .vis-timeline .vis-panel.vis-top,
   .vis-timeline .vis-panel.vis-left, .vis-timeline .vis-panel.vis-right, .vis-timeline .vis-panel.vis-center { border-color: var(--line) !important; }
   .vis-item .vis-item-content { color: var(--ink); }
-  .vis-item.vis-selected .vis-item-content { color: #0a0d14; }
+  .vis-item.vis-selected .vis-item-content { color: #fff; }
   .vis-time-axis .vis-text { color: var(--muted); font-size: 0.75rem; }
-  .vis-time-axis .vis-grid.vis-minor { border-color: #151c2a; }
+  .vis-time-axis .vis-grid.vis-minor { border-color: #f3f3f1; }
   .vis-time-axis .vis-grid.vis-major { border-color: var(--line); }
   .vis-panel.vis-top, .vis-panel.vis-center { border-color: var(--line); }
   .vis-item { font-size: 12px; border-radius: 6px; color: var(--ink); cursor: pointer; }
   .vis-timeline .vis-labelset .vis-label, .vis-foreground .vis-group { border-color: var(--line); }
   .vis-item.vis-range { border-width: 1px; }
-  .vis-item.kind-event { background: rgba(255, 122, 89, 0.16); border-color: rgba(255, 122, 89, 0.6); }
-  .vis-item.kind-person { background: rgba(90, 169, 255, 0.16); border-color: rgba(90, 169, 255, 0.6); }
-  .vis-item.kind-organization { background: rgba(62, 207, 142, 0.16); border-color: rgba(62, 207, 142, 0.6); }
+  .vis-item.kind-event { background: #fdeeea; border-color: #f3b4a7; }
+  .vis-item.kind-person { background: #eaf1fe; border-color: #a9c3f8; }
+  .vis-item.kind-organization { background: #e6f6f0; border-color: #9fd9c4; }
   .vis-item.vis-point { background: transparent; }
   .vis-item.vis-dot { border-width: 4px; border-radius: 50%; }
-  .vis-item.vis-dot.kind-event { border-color: #ff7a59; }
-  .vis-item.vis-dot.kind-person { border-color: #5aa9ff; }
-  .vis-item.vis-dot.kind-organization { border-color: #3ecf8e; }
-  .vis-item.vis-selected { background: #e9edf4; border-color: #fff; color: #0a0d14; z-index: 2; font-weight: 600; box-shadow: 0 0 16px rgba(255, 255, 255, 0.25); }
-  .vis-item.vis-point.vis-selected { background: #e9edf4; color: #0a0d14; }
+  .vis-item.vis-dot.kind-event { border-color: #e0492f; }
+  .vis-item.vis-dot.kind-person { border-color: #2f6fed; }
+  .vis-item.vis-dot.kind-organization { border-color: #0f9f74; }
+  .vis-item.vis-selected { background: #0c0c0d; border-color: #0c0c0d; color: #fff; z-index: 2; font-weight: 600; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.4); }
+  .vis-item.vis-point.vis-selected { background: #0c0c0d; color: #fff; }
   .vis-item.vis-line { border-color: var(--line-strong); }
 
   @media (max-width: 1100px) {
