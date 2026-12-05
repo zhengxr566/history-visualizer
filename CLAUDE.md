@@ -2,7 +2,7 @@
 
 Astro 静态站。每周一个头条专题，追溯历史背景，地图（MapLibre）+ 时间轴（vis-timeline）+ 关系网络（Cytoscape）三视图联动，所有专题共享一张知识图谱。
 
-- 数据规范和每周流程见 README.md；起草专题时按 docs/weekly-prompt.md 执行。
+- 专题由站长给出，Claude 负责制作（不做自动选题或定时任务）。收到专题后按 docs/weekly-prompt.md 执行；数据规范见 README.md。
 - 数据在 `src/content/`：nodes（一个 YAML 一个节点，文件名即 id）、relations、weekly。结构定义在 `src/content.config.ts`。
 - 新增节点前先搜索已有节点并优先复用。YAML 中的日期必须加引号。
 - 每个节点必须有来源；不确定的 Wikidata QID 留空，不要猜。

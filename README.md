@@ -90,20 +90,20 @@ draft: true                 # 草稿只在 npm run dev 中可见
 正文（Markdown）……
 ```
 
-## 每周更新流程
+## 专题制作流程
 
-| 时间 | 任务 |
-|---|---|
-| 周一 | 选题：从 3 个候选头条中选 1 个（可以让 Claude 根据本周新闻提出候选） |
-| 周二–三 | 让 Claude 起草：往回追溯 3–5 层，新增节点、关系文件和专题文章，`draft: true` |
-| 周四 | 人工核查：逐条打开来源核实事实和日期；检查争议性表述是否中立；`npm run build` 通过 |
-| 周五 | 改为 `draft: false`，提交并推送，自动部署 |
+没有定时任务或自动选题，每期专题都由站长决定，再交给 Claude 制作。
 
-给 Claude 的起草指令可以直接用 [docs/weekly-prompt.md](docs/weekly-prompt.md)。
+1. **站长给出专题**：一句话说明头条，最好附上 1–2 个新闻链接；也可以说明想侧重的角度。
+2. **Claude 制作**：往回追溯 3–5 层，新增或复用节点、写关系文件和专题文章，设 `draft: true`，确认 `npm run build` 通过，并列出需要人工核查的事实。
+3. **站长核查**：逐条打开来源核实事实和日期，检查争议性表述是否中立。
+4. **发布**：改为 `draft: false`，提交并推送，自动部署。
+
+Claude 的制作规范见 [docs/weekly-prompt.md](docs/weekly-prompt.md)。
 
 ## 部署
 
-推荐 Cloudflare Pages 或 Vercel：连接 Git 仓库，构建命令 `npm run build`，输出目录 `dist`，再把 historyvisualizer.com 绑定到项目上。每次推送都会自动部署，PR 会生成预览链接，方便周四核查。
+推荐 Cloudflare Pages 或 Vercel：连接 Git 仓库，构建命令 `npm run build`，输出目录 `dist`，再把 historyvisualizer.com 绑定到项目上。每次推送都会自动部署，PR 会生成预览链接，方便发布前核查。
 
 ## 后续可扩展
 
