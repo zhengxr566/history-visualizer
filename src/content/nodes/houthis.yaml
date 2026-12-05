@@ -1,0 +1,7 @@
+kind: organization
+title: { zh: 胡塞武装（安萨尔真主）, en: "Houthis (Ansar Allah)" }
+location: { name: 也门北部, lat: 16.0, lng: 43.9 }
+summary: 起源于也门北部宰德派复兴运动的政治与武装组织，自称"安萨尔真主"，目前控制也门首都萨那及北部大部分人口地区。
+tags: [也门]
+sources:
+  - { title: "Wikipedia: Houthis", url: "https://en.wikipedia.org/wiki/Houthis" }

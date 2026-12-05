@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 沙特领导的联军介入也门, en: Saudi Arabian-led intervention in Yemen }
+start: "2015-03-26"
+location: { name: 也门, lat: 15.6, lng: 47.6 }
+summary: >-
+  沙特阿拉伯牵头多国联军对胡塞武装发动空袭和地面行动，支持哈迪政府。战争造成严重人道危机，
+  胡塞武装在长期战争中发展出导弹和无人机打击能力。
+tags: [也门, 内战, 沙特]
+sources:
+  - { title: "Wikipedia: Saudi Arabian-led intervention in Yemen", url: "https://en.wikipedia.org/wiki/Saudi_Arabian-led_intervention_in_Yemen" }

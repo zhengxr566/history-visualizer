@@ -1,0 +1,8 @@
+kind: person
+title: { zh: 斐迪南·德·雷赛布, en: Ferdinand de Lesseps }
+start: "1805-11-19"
+end: "1894-12-07"
+summary: 法国外交官，苏伊士运河的主要推动者和建造组织者，后来主持巴拿马运河工程失败。
+tags: [法国]
+sources:
+  - { title: "Wikipedia: Ferdinand de Lesseps", url: "https://en.wikipedia.org/wiki/Ferdinand_de_Lesseps" }

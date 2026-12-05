@@ -1,0 +1,6 @@
+kind: concept
+title: { zh: 海上咽喉要道, en: Maritime chokepoint }
+summary: 全球航运必经的狭窄水道，如苏伊士运河、曼德海峡、霍尔木兹海峡、马六甲海峡。一旦受阻就会影响全球贸易。
+tags: [地缘政治, 航运]
+sources:
+  - { title: "Wikipedia: Choke point", url: "https://en.wikipedia.org/wiki/Choke_point" }

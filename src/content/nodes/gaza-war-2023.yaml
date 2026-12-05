@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 2023年加沙战争, en: "Gaza war (2023–)" }
+start: "2023-10-07"
+location: { name: 加沙地带, lat: 31.42, lng: 34.37 }
+summary: >-
+  2023年10月7日哈马斯袭击以色列南部，以色列随后对加沙地带发动大规模军事行动。
+  这场战争外溢到黎巴嫩、也门、红海等多个方向。
+tags: [中东, 战争]
+sources:
+  - { title: "Wikipedia: Gaza war", url: "https://en.wikipedia.org/wiki/Gaza_war" }

@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TripleView from '../../components/TripleView.astro';
+import { getGraph, neighborhood, KIND_LABELS, KIND_COLORS, formatRange } from '../../lib/graph';
+import { getWeeklies, formatPublishDate } from '../../lib/weekly';
+
+export async function getStaticPaths() {
+  const nodes = await getCollection('nodes');
+  return nodes.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const graph = neighborhood(await getGraph(), entry.id);
+const appearsIn = (await getWeeklies()).filter((w) => w.data.nodes.includes(entry.id));
+---
+
+<Base title={d.title.zh} description={d.summary}>
+  <p class="eyebrow">
+    <span class="kind" style={`background:${KIND_COLORS[d.kind]}`}>{KIND_LABELS[d.kind]}</span>
+    {d.title.en}
+  </p>
+  <h1>{d.title.zh}</h1>
+  <div class="facts">
+    {d.start && <span>🕰 {formatRange(d.start, d.end)}</span>}
+    {d.location && <span>📍 {d.location.name}</span>}
+    {d.tags.map((t) => <span class="tag">{t}</span>)}
+  </div>
+  <p class="prose">{d.summary}</p>
+
+  <TripleView graph={graph} focus={entry.id} />
+
+  <div class="cols">
+    <section>
+      <h2>出现在这些专题中</h2>
+      {
+        appearsIn.length ? (
+          <ul>
+            {appearsIn.map((w) => (
+              <li>
+                <a href={`/weekly/${w.id}/`}>{w.data.title}</a>（{formatPublishDate(w.data.publishDate)}）
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted">暂未出现在专题中。</p>
+        )
+      }
+    </section>
+    <section>
+      <h2>来源</h2>
+      <ul>
+        {d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}
+      </ul>
+      {d.wikidata && <p><a href={`https://www.wikidata.org/wiki/${d.wikidata}`} target="_blank" rel="noopener">Wikidata {d.wikidata}</a></p>}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .kind { color: #fff; border-radius: 999px; padding: 1px 10px; margin-right: 8px; font-size: 0.75rem; }
+  .facts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; color: #374151; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .muted { color: var(--muted); }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+</style>

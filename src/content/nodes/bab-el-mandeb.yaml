@@ -1,0 +1,7 @@
+kind: place
+title: { zh: 曼德海峡, en: Bab-el-Mandeb }
+location: { name: 曼德海峡, lat: 12.58, lng: 43.33 }
+summary: 连接红海与亚丁湾的海峡，最窄处约30公里。经苏伊士运河往来的船只都必须通过这里。
+tags: [航运, 地理]
+sources:
+  - { title: "Wikipedia: Bab-el-Mandeb", url: "https://en.wikipedia.org/wiki/Bab-el-Mandeb" }

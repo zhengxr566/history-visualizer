@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 1882年英埃战争, en: "Anglo-Egyptian War (1882)" }
+start: "1882-07"
+end: "1882-09"
+location: { name: 泰勒凯比尔, lat: 30.53, lng: 31.78 }
+summary: >-
+  英国以镇压乌拉比运动为由出兵埃及，在泰勒凯比尔击败埃及军队，开始了对埃及长达数十年的实际控制，
+  运河区也成为英国驻军的重点。
+tags: [英国, 埃及, 殖民时代]
+sources:
+  - { title: "Wikipedia: Anglo-Egyptian War", url: "https://en.wikipedia.org/wiki/Anglo-Egyptian_War" }

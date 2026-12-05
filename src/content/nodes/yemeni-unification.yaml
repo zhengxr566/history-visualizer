@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 南北也门统一, en: Yemeni unification }
+start: "1990-05-22"
+location: { name: 亚丁, lat: 12.8, lng: 45.03 }
+summary: >-
+  北也门（阿拉伯也门共和国）与南也门（也门人民民主共和国）合并为也门共和国，萨利赫出任总统。
+  统一后的政治和地区矛盾为之后的多场冲突埋下伏笔。
+tags: [也门, 冷战结束]
+sources:
+  - { title: "Wikipedia: Yemeni unification", url: "https://en.wikipedia.org/wiki/Yemeni_unification" }

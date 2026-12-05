@@ -1,0 +1,66 @@
+# 专题：红海航运危机与苏伊士运河
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。例如 "A caused B" 表示 A 导致 B；"A involved B" 表示 A（人物/组织）参与了 B。
+relations:
+  # 运河的诞生
+  - { from: ferdinand-de-lesseps, to: suez-canal-construction, type: involved }
+  - { from: suez-canal-company, to: suez-canal-construction, type: involved }
+  - { from: vasco-da-gama-cape-route, to: cape-of-good-hope, type: involved, note: 绕过好望角开辟欧亚航线 }
+  - from: vasco-da-gama-cape-route
+    to: suez-canal-construction
+    type: context
+    note: 好望角航线漫长，促使人们寻找穿越苏伊士地峡的捷径
+
+  # 殖民争夺
+  - { from: suez-canal-construction, to: british-purchase-canal-shares, type: led_to }
+  - { from: benjamin-disraeli, to: british-purchase-canal-shares, type: involved }
+  - from: british-purchase-canal-shares
+    to: anglo-egyptian-war-1882
+    type: context
+    note: 保护运河和通往印度的航线是英国出兵的重要考量
+  - from: anglo-egyptian-war-1882
+    to: convention-of-constantinople
+    type: context
+    note: 英国控制埃及后，列强要求以条约保障运河中立
+  - { from: convention-of-constantinople, to: freedom-of-navigation, type: part_of }
+
+  # 去殖民化与冷战
+  - { from: gamal-abdel-nasser, to: suez-canal-nationalization, type: involved }
+  - { from: suez-canal-nationalization, to: suez-canal-company, type: involved, note: 公司被收归国有 }
+  - { from: suez-canal-nationalization, to: suez-crisis, type: caused }
+  - { from: six-day-war, to: suez-canal-closure-1967, type: caused }
+  - from: suez-canal-closure-1967
+    to: red-sea-crisis
+    type: precedent
+    note: 航运再次被迫绕行好望角
+
+  # 也门的长期冲突
+  - from: yemeni-unification
+    to: houthi-insurgency
+    type: context
+    confidence: debated
+    note: 统一后的权力分配和地区矛盾是冲突背景之一，学界对其权重看法不一
+  - { from: houthis, to: houthi-insurgency, type: involved }
+  - { from: houthi-insurgency, to: houthi-takeover-sanaa, type: led_to }
+  - { from: saudi-intervention-yemen, to: houthi-takeover-sanaa, type: reaction_to }
+  - from: saudi-intervention-yemen
+    to: red-sea-crisis
+    type: context
+    confidence: debated
+    note: 长期战争中胡塞武装积累了导弹和无人机能力
+  - { from: houthis, to: red-sea-crisis, type: involved }
+
+  # 当下
+  - from: red-sea-crisis
+    to: gaza-war-2023
+    type: reaction_to
+    note: 胡塞武装宣称袭击商船是为声援加沙
+  - { from: bab-el-mandeb, to: red-sea-crisis, type: context, note: 袭击集中在曼德海峡附近 }
+  - { from: bab-el-mandeb, to: chokepoint, type: part_of }
+  - { from: suez-canal-construction, to: chokepoint, type: led_to, note: 运河成为全球最重要的咽喉要道之一 }
+  - from: ever-given-obstruction
+    to: red-sea-crisis
+    type: precedent
+    note: 两年前的堵塞已暴露全球供应链对运河的依赖
+  - { from: red-sea-crisis, to: cape-of-good-hope, type: involved, note: 大批船只改道好望角 }
+  - { from: freedom-of-navigation, to: red-sea-crisis, type: context, note: 多国以维护航行自由为由派出护航舰队 }

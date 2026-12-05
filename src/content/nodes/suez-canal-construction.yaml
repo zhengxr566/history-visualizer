@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 苏伊士运河修建与通航, en: Construction of the Suez Canal }
+start: "1859-04-25"
+end: "1869-11-17"
+location: { name: 伊斯梅利亚, lat: 30.59, lng: 32.27 }
+summary: >-
+  在法国人雷赛布主导下，苏伊士运河公司于1859年动工，1869年11月17日运河通航。
+  运河连接地中海与红海，使欧洲到亚洲的航程大大缩短，从此成为全球贸易的咽喉。
+tags: [航运, 埃及, 殖民时代]
+sources:
+  - { title: "Wikipedia: Suez Canal", url: "https://en.wikipedia.org/wiki/Suez_Canal" }

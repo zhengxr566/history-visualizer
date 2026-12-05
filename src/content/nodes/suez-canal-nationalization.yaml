@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 纳赛尔宣布运河国有化, en: Nationalisation of the Suez Canal }
+start: "1956-07-26"
+location: { name: 亚历山大, lat: 31.2, lng: 29.92 }
+summary: >-
+  美英撤回对阿斯旺大坝的资助承诺后，埃及总统纳赛尔在亚历山大发表演说，宣布将苏伊士运河公司收归国有，
+  用运河收入建设大坝。
+tags: [埃及, 冷战, 去殖民化]
+sources:
+  - { title: "Wikipedia: Suez Crisis", url: "https://en.wikipedia.org/wiki/Suez_Crisis" }

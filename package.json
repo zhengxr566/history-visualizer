@@ -1,0 +1,19 @@
+{
+  "name": "historyvisualizer",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "cytoscape": "^3.35.0",
+    "maplibre-gl": "^6.21.0",
+    "vis-data": "^8.0.6",
+    "vis-timeline": "^8.5.6"
+  }
+}

@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TripleView from '../../components/TripleView.astro';
+import { getGraph, subgraph } from '../../lib/graph';
+import { getWeeklies, formatPublishDate } from '../../lib/weekly';
+
+export async function getStaticPaths() {
+  const weeklies = await getWeeklies();
+  return weeklies.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const graph = subgraph(await getGraph(), entry.data.nodes);
+---
+
+<Base title={entry.data.title} description={entry.data.summary}>
+  <p class="eyebrow">{formatPublishDate(entry.data.publishDate)} · 每周专题</p>
+  <h1>{entry.data.title}</h1>
+  <p class="headline">📰 {entry.data.headline}</p>
+  <p class="summary">{entry.data.summary}</p>
+
+  <TripleView graph={graph} focus={entry.data.focus} />
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  <section class="nodes">
+    <h2>本期涉及的节点</h2>
+    <ul>
+      {graph.nodes.map((n) => <li><a href={`/node/${n.id}/`}>{n.title}</a></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .headline { font-size: 1.05rem; margin: 0; }
+  .summary { color: #374151; max-width: 860px; }
+  .nodes ul { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; padding: 0; }
+  .nodes { margin-top: 32px; }
+</style>

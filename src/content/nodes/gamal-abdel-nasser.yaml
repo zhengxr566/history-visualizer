@@ -1,0 +1,8 @@
+kind: person
+title: { zh: 贾迈勒·阿卜杜勒-纳赛尔, en: Gamal Abdel Nasser }
+start: "1918-01-15"
+end: "1970-09-28"
+summary: 埃及第二任总统，阿拉伯民族主义的代表人物，1956年宣布苏伊士运河国有化。
+tags: [埃及, 阿拉伯民族主义]
+sources:
+  - { title: "Wikipedia: Gamal Abdel Nasser", url: "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser" }

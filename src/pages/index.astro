@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { getGraph } from '../lib/graph';
+import { getWeeklies, formatPublishDate } from '../lib/weekly';
+
+const weeklies = await getWeeklies();
+const latest = weeklies[0];
+const graph = await getGraph();
+const counts = {
+  events: graph.nodes.filter((n) => n.kind === 'event').length,
+  nodes: graph.nodes.length,
+  edges: graph.edges.length,
+  weeks: weeklies.length,
+};
+---
+
+<Base title="历史可视化">
+  <section class="hero">
+    <p class="eyebrow">每周一个头条 · 追溯它的历史</p>
+    <h1>今天的新闻，<br />都有很长的来历。</h1>
+    <p class="lead">
+      我们每周选一条重大新闻，往回追溯它的历史背景，用<strong>地图</strong>、<strong>时间轴</strong>和<strong>关系网络</strong>呈现出来。
+      每个专题都会接入同一张不断生长的历史知识网络。
+    </p>
+    <ul class="stats">
+      <li><b>{counts.weeks}</b>期专题</li>
+      <li><b>{counts.events}</b>个事件</li>
+      <li><b>{counts.nodes}</b>个节点</li>
+      <li><b>{counts.edges}</b>条关系</li>
+    </ul>
+  </section>
+
+  {
+    latest && (
+      <section>
+        <h2>本周专题</h2>
+        <a class="card latest" href={`/weekly/${latest.id}/`}>
+          <p class="eyebrow">{formatPublishDate(latest.data.publishDate)} · {latest.data.headline}</p>
+          <h3>{latest.data.title}</h3>
+          <p>{latest.data.summary}</p>
+          <span class="go">阅读并探索 →</span>
+        </a>
+      </section>
+    )
+  }
+
+  {
+    weeklies.length > 1 && (
+      <section>
+        <h2>往期</h2>
+        <ul class="past">
+          {weeklies.slice(1, 7).map((w) => (
+            <li>
+              <a href={`/weekly/${w.id}/`}>{w.data.title}</a>
+              <span>{formatPublishDate(w.data.publishDate)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .hero { padding: 24px 0 12px; max-width: 820px; }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3rem); }
+  .lead { font-size: 1.1rem; color: #374151; }
+  .stats { display: flex; gap: 28px; list-style: none; padding: 0; margin: 20px 0 0; color: var(--muted); flex-wrap: wrap; }
+  .stats b { display: block; font-size: 1.8rem; color: var(--brand); line-height: 1.2; }
+  section { margin-top: 28px; }
+  .latest { display: block; color: inherit; max-width: 820px; transition: box-shadow 0.15s; }
+  .latest:hover { text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
+  .latest h3 { font-size: 1.5rem; margin: 4px 0; }
+  .go { color: var(--accent); font-weight: 600; }
+  .past { list-style: none; padding: 0; max-width: 820px; }
+  .past li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .past span { color: var(--muted); font-size: 0.9rem; }
+</style>

@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 红海航运危机, en: Red Sea crisis }
+start: "2023-11-19"
+location: { name: 红海南部, lat: 14.5, lng: 42.3 }
+summary: >-
+  2023年11月起，也门胡塞武装以声援加沙为由，在红海和亚丁湾袭击和扣押商船。
+  大批航运公司改道非洲好望角，苏伊士运河通行量大幅下降，全球运价和交货周期随之上升。
+tags: [航运, 中东, 供应链]
+sources:
+  - { title: "Wikipedia: Red Sea crisis", url: "https://en.wikipedia.org/wiki/Red_Sea_crisis" }

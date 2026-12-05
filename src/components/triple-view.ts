@@ -1,0 +1,360 @@
+// 浏览器端：地图 + 时间轴 + 关系网络三视图联动。
+// 任何一个视图里选中节点，都会通过 select() 同步到其他视图和详情面板。
+import * as maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre 默认按自身文件位置查找 worker，经 Vite 打包后会找不到，这里显式打包并指定。
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import { Timeline, DataSet } from 'vis-timeline/standalone';
+import 'vis-timeline/styles/vis-timeline-graph2d.min.css';
+import cytoscape from 'cytoscape';
+import {
+  KIND_COLORS,
+  KIND_LABELS,
+  formatRange,
+  type Graph,
+  type GraphNode,
+} from '../lib/constants';
+
+type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init';
+
+const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
+
+/** "1869-11-17" / "1869" / "-0221" → Date（支持公元 100 年以前和公元前） */
+function toDate(s: string): Date {
+  const bc = s.startsWith('-');
+  const [y, m = '1', d = '1'] = (bc ? s.slice(1) : s).split('-');
+  const date = new Date(0);
+  date.setFullYear(bc ? -Number(y) : Number(y), Number(m) - 1, Number(d));
+  date.setHours(0, 0, 0, 0);
+  return date;
+}
+
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+function init(root: HTMLElement) {
+  const dataEl = root.querySelector<HTMLScriptElement>('script[data-graph]');
+  if (!dataEl) return;
+  const graph: Graph = JSON.parse(dataEl.textContent || '{"nodes":[],"edges":[]}');
+  const focus = root.dataset.focus;
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+
+  const mapEl = root.querySelector<HTMLElement>('[data-map]')!;
+  const timelineEl = root.querySelector<HTMLElement>('[data-timeline]')!;
+  const networkEl = root.querySelector<HTMLElement>('[data-network]')!;
+  const detailEl = root.querySelector<HTMLElement>('[data-detail]')!;
+
+  let selected: string | undefined;
+  const listeners: Array<(id: string, origin: Origin) => void> = [];
+
+  function select(id: string, origin: Origin) {
+    if (!byId.has(id) || id === selected) return;
+    selected = id;
+    for (const fn of listeners) fn(id, origin);
+  }
+
+  // ---------- 详情面板 ----------
+  listeners.push((id) => {
+    const n = byId.get(id)!;
+    const related = graph.edges
+      .filter((e) => e.from === id || e.to === id)
+      .map((e) => {
+        const otherId = e.from === id ? e.to : e.from;
+        const other = byId.get(otherId)!;
+        const phrase =
+          e.from === id ? `${e.label} → ${other.title}` : `${other.title} → ${e.label}`;
+        return `<li><button type="button" data-goto="${otherId}">${escapeHtml(phrase)}</button>${
+          e.debated ? ' <span class="debated" title="学界有争议">有争议</span>' : ''
+        }${e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : ''}</li>`;
+      })
+      .join('');
+    detailEl.innerHTML = `
+      <span class="kind" style="--kind:${KIND_COLORS[n.kind]}">${KIND_LABELS[n.kind]}</span>
+      <h3>${escapeHtml(n.title)}</h3>
+      <p class="en">${escapeHtml(n.titleEn)}</p>
+      ${n.start ? `<p class="meta">🕰 ${formatRange(n.start, n.end)}</p>` : ''}
+      ${n.location ? `<p class="meta">📍 ${escapeHtml(n.location.name)}</p>` : ''}
+      <p>${escapeHtml(n.summary)}</p>
+      <a class="more" href="/node/${n.id}/">查看节点页 →</a>
+      ${related ? `<h4>关联</h4><ul class="rel">${related}</ul>` : ''}`;
+  });
+  detailEl.addEventListener('click', (ev) => {
+    const btn = (ev.target as HTMLElement).closest<HTMLElement>('[data-goto]');
+    if (btn?.dataset.goto) select(btn.dataset.goto, 'detail');
+  });
+
+  // ---------- 地图 ----------
+  const located = graph.nodes.filter((n): n is GraphNode & { location: NonNullable<GraphNode['location']> } =>
+    Boolean(n.location),
+  );
+  if (located.length === 0) {
+    mapEl.classList.add('empty');
+    mapEl.textContent = '这些节点没有地理位置';
+  } else {
+    const map = new maplibregl.Map({
+      container: mapEl,
+      style: MAP_STYLE,
+      center: [located[0].location.lng, located[0].location.lat],
+      zoom: 2,
+      attributionControl: { compact: true },
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+    const bounds = new maplibregl.LngLatBounds();
+    for (const n of located) bounds.extend([n.location.lng, n.location.lat]);
+
+    let ready = false;
+    let pending: string | undefined;
+    let prevSelected: string | undefined;
+
+    const highlight = (id: string, fly: boolean) => {
+      if (prevSelected) map.setFeatureState({ source: 'nodes', id: prevSelected }, { selected: false });
+      const n = byId.get(id);
+      if (!n?.location) {
+        prevSelected = undefined;
+        return;
+      }
+      map.setFeatureState({ source: 'nodes', id }, { selected: true });
+      prevSelected = id;
+      if (fly) map.flyTo({ center: [n.location.lng, n.location.lat], zoom: Math.max(map.getZoom(), 4), speed: 1.4 });
+    };
+
+    map.on('load', () => {
+      map.addSource('nodes', {
+        type: 'geojson',
+        promoteId: 'id',
+        data: {
+          type: 'FeatureCollection',
+          features: located.map((n) => ({
+            type: 'Feature',
+            properties: { id: n.id, title: n.title, color: KIND_COLORS[n.kind] },
+            geometry: { type: 'Point', coordinates: [n.location.lng, n.location.lat] },
+          })),
+        },
+      });
+      map.addSource('edges', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: graph.edges.flatMap((e) => {
+            const a = byId.get(e.from)?.location;
+            const b = byId.get(e.to)?.location;
+            if (!a || !b) return [];
+            return [
+              {
+                type: 'Feature' as const,
+                properties: { debated: e.debated },
+                geometry: { type: 'LineString' as const, coordinates: [[a.lng, a.lat], [b.lng, b.lat]] },
+              },
+            ];
+          }),
+        },
+      });
+      map.addLayer({
+        id: 'edges',
+        type: 'line',
+        source: 'edges',
+        paint: { 'line-color': '#6b7280', 'line-opacity': 0.35, 'line-width': 1.2 },
+      });
+      map.addLayer({
+        id: 'nodes',
+        type: 'circle',
+        source: 'nodes',
+        paint: {
+          'circle-color': ['get', 'color'],
+          'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 10, 6],
+          'circle-stroke-color': '#fff',
+          'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3, 1.5],
+        },
+      });
+      map.addLayer({
+        id: 'labels',
+        type: 'symbol',
+        source: 'nodes',
+        layout: {
+          'text-field': ['get', 'title'],
+          'text-size': 12,
+          // 底图字体服务器提供的字体；中日韩文字由浏览器本地字体渲染
+          'text-font': ['Noto Sans Regular'],
+          'text-offset': [0, 1.2],
+          'text-anchor': 'top',
+          'text-optional': true,
+        },
+        paint: { 'text-color': '#1f2937', 'text-halo-color': '#fff', 'text-halo-width': 1.5 },
+      });
+      map.fitBounds(bounds, { padding: 50, maxZoom: 6, duration: 0 });
+
+      map.on('click', 'nodes', (ev) => {
+        const id = ev.features?.[0]?.properties?.id;
+        if (id) select(String(id), 'map');
+      });
+      map.on('mouseenter', 'nodes', () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'nodes', () => (map.getCanvas().style.cursor = ''));
+
+      ready = true;
+      if (pending) highlight(pending, true);
+    });
+
+    listeners.push((id, origin) => {
+      if (!ready) {
+        pending = id;
+        return;
+      }
+      highlight(id, origin !== 'map');
+    });
+  }
+
+  // ---------- 时间轴 ----------
+  const dated = graph.nodes.filter((n) => n.start);
+  if (dated.length === 0) {
+    timelineEl.classList.add('empty');
+    timelineEl.textContent = '这些节点没有时间信息';
+  } else {
+    const items = new DataSet(
+      dated.map((n) => {
+        const isRange = Boolean(n.end && n.end !== n.start);
+        // 点事件不能带 end 字段（即使是 undefined），否则 vis-timeline 聚焦时会报错
+        return {
+          id: n.id,
+          content: escapeHtml(n.title),
+          start: toDate(n.start!),
+          ...(isRange ? { end: toDate(n.end!) } : {}),
+          type: isRange ? 'range' : 'point',
+          className: `kind-${n.kind}`,
+          title: `${n.title}（${formatRange(n.start, n.end)}）`,
+        };
+      }),
+    );
+    const timeline = new Timeline(timelineEl, items, {
+      stack: true,
+      maxHeight: 340,
+      minHeight: 200,
+      zoomKey: 'ctrlKey',
+      orientation: { axis: 'top' },
+      margin: { item: 6 },
+      showCurrentTime: false,
+    });
+    timeline.on('select', ({ items: ids }: { items: string[] }) => {
+      if (ids[0]) select(String(ids[0]), 'timeline');
+    });
+    listeners.push((id, origin) => {
+      if (!items.get(id)) {
+        timeline.setSelection([]);
+        return;
+      }
+      timeline.setSelection([id]);
+      // 只平移不缩放（focus 会把单点事件放大到毫秒级）
+      if (origin !== 'timeline' && origin !== 'init') {
+        const item = items.get(id)!;
+        const s = (item.start as Date).getTime();
+        const e = item.end ? (item.end as Date).getTime() : s;
+        timeline.moveTo(new Date((s + e) / 2), { animation: { duration: 600, easingFunction: 'easeInOutQuad' } });
+      }
+    });
+  }
+
+  // ---------- 关系网络 ----------
+  const cy = cytoscape({
+    container: networkEl,
+    elements: [
+      ...graph.nodes.map((n) => ({
+        data: { id: n.id, label: n.title, color: KIND_COLORS[n.kind] },
+      })),
+      ...graph.edges.map((e) => ({
+        data: { id: e.id, source: e.from, target: e.to, label: e.label },
+        classes: e.debated ? 'debated' : '',
+      })),
+    ],
+    style: [
+      {
+        selector: 'node',
+        style: {
+          'background-color': 'data(color)',
+          label: 'data(label)',
+          'font-size': 11,
+          color: '#1f2937',
+          'text-valign': 'bottom',
+          'text-margin-y': 4,
+          'text-wrap': 'wrap',
+          'text-max-width': '90px',
+          'text-background-color': '#fff',
+          'text-background-opacity': 0.75,
+          'text-background-padding': '1px',
+          width: 18,
+          height: 18,
+          'border-width': 2,
+          'border-color': '#fff',
+        },
+      },
+      {
+        selector: 'edge',
+        style: {
+          width: 1.4,
+          'line-color': '#9ca3af',
+          'target-arrow-color': '#9ca3af',
+          'target-arrow-shape': 'triangle',
+          'arrow-scale': 0.8,
+          'curve-style': 'bezier',
+          label: 'data(label)',
+          'font-size': 9,
+          color: '#6b7280',
+          'text-rotation': 'autorotate',
+          'text-background-color': '#fff',
+          'text-background-opacity': 0.85,
+        },
+      },
+      { selector: 'edge.debated', style: { 'line-style': 'dashed' } },
+      { selector: '.faded', style: { opacity: 0.15 } },
+      {
+        selector: 'node.focus',
+        style: { width: 28, height: 28, 'border-color': '#111827', 'border-width': 3, 'font-weight': 'bold' },
+      },
+      { selector: 'edge.focus', style: { 'line-color': '#374151', 'target-arrow-color': '#374151', width: 2.4 } },
+    ],
+    layout: { name: 'cose', animate: false, nodeRepulsion: () => 9000, idealEdgeLength: () => 90, padding: 20 },
+    minZoom: 0.2,
+    maxZoom: 3,
+  });
+
+  // 节点很少时 fit 会放得过大，限制一下
+  cy.on('layoutstop', () => {
+    if (cy.zoom() > 1.3) {
+      cy.zoom(1.3);
+      const sel = selected ? cy.getElementById(selected) : cy.elements();
+      cy.center(sel);
+    }
+  });
+  cy.on('tap', 'node', (ev) => select(ev.target.id(), 'network'));
+  cy.on('tap', (ev) => {
+    if (ev.target === cy) {
+      cy.elements().removeClass('faded focus');
+    }
+  });
+  listeners.push((id, origin) => {
+    const node = cy.getElementById(id);
+    const hood = node.closedNeighborhood();
+    cy.elements().removeClass('focus').addClass('faded');
+    hood.removeClass('faded');
+    node.addClass('focus');
+    node.connectedEdges().addClass('focus');
+    if (origin !== 'network') cy.animate({ center: { eles: node } }, { duration: 500 });
+  });
+
+  // 适应容器尺寸变化（例如窄屏布局切换）
+  let fitted = false;
+  new ResizeObserver(() => {
+    cy.resize();
+    // 首次拿到真实尺寸时重新布局并适配视野
+    if (!fitted && networkEl.clientHeight > 0) {
+      fitted = true;
+      cy.layout({ name: 'cose', animate: false, nodeRepulsion: () => 9000, idealEdgeLength: () => 90, padding: 20 }).run();
+    }
+  }).observe(networkEl);
+
+  if (focus && byId.has(focus)) select(focus, 'init');
+  else detailEl.innerHTML = '<p class="hint">点击地图、时间轴或网络中的任意节点，查看详情和关联。</p>';
+}
+
+document.querySelectorAll<HTMLElement>('[data-triple-view]').forEach(init);

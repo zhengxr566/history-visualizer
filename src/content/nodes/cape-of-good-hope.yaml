@@ -1,0 +1,7 @@
+kind: place
+title: { zh: 好望角, en: Cape of Good Hope }
+location: { name: 好望角, lat: -34.36, lng: 18.47 }
+summary: 非洲西南端的岬角，是绕行非洲往来欧亚的必经之地。红海受阻时，船只改走这条航线，航程通常要多出一两周。
+tags: [航运, 地理]
+sources:
+  - { title: "Wikipedia: Cape of Good Hope", url: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope" }

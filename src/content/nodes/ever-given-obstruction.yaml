@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 长赐号搁浅堵塞运河, en: 2021 Suez Canal obstruction }
+start: "2021-03-23"
+end: "2021-03-29"
+location: { name: 苏伊士运河南段, lat: 30.02, lng: 32.58 }
+summary: >-
+  超大型集装箱船"长赐号"在运河南段搁浅，运河双向堵塞六天，数百艘船只排队等候。
+  这件事让人们直观感受到全球供应链对单一航道的依赖。
+tags: [航运, 供应链]
+sources:
+  - { title: "Wikipedia: 2021 Suez Canal obstruction", url: "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction" }

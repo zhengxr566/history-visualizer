@@ -1,0 +1,7 @@
+kind: organization
+title: { zh: 苏伊士运河公司, en: Suez Canal Company }
+start: "1858"
+summary: 雷赛布创办的公司，负责修建和经营运河，主要股东为法国投资者和埃及政府（后为英国政府），1956年被埃及收归国有。
+tags: [航运, 企业]
+sources:
+  - { title: "Wikipedia: Suez Canal Company", url: "https://en.wikipedia.org/wiki/Suez_Canal_Company" }

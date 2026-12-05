@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 胡塞武装叛乱, en: Houthi insurgency }
+start: "2004-06"
+end: "2014"
+location: { name: 萨达, lat: 16.94, lng: 43.76 }
+summary: >-
+  也门北部萨达省的胡塞运动与萨利赫政府爆发多轮武装冲突，胡塞武装在战斗中逐渐壮大。
+tags: [也门, 内战]
+sources:
+  - { title: "Wikipedia: Houthi insurgency", url: "https://en.wikipedia.org/wiki/Houthi_insurgency" }

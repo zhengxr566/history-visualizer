@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 六日战争, en: Six-Day War }
+start: "1967-06-05"
+end: "1967-06-10"
+location: { name: 西奈半岛, lat: 29.5, lng: 33.8 }
+summary: >-
+  以色列与埃及、叙利亚、约旦之间的战争。以色列占领西奈半岛，运河成为双方对峙的前线。
+tags: [中东, 战争, 冷战]
+sources:
+  - { title: "Wikipedia: Six-Day War", url: "https://en.wikipedia.org/wiki/Six-Day_War" }

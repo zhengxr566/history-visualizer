@@ -1,0 +1,8 @@
+kind: person
+title: { zh: 本杰明·迪斯雷利, en: Benjamin Disraeli }
+start: "1804-12-21"
+end: "1881-04-19"
+summary: 英国保守党政治家，两度出任首相，1875年主导购入苏伊士运河公司股份。
+tags: [英国]
+sources:
+  - { title: "Wikipedia: Benjamin Disraeli", url: "https://en.wikipedia.org/wiki/Benjamin_Disraeli" }

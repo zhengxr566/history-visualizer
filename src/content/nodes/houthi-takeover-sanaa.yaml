@@ -1,0 +1,9 @@
+kind: event
+title: { zh: 胡塞武装夺取萨那, en: Houthi takeover in Yemen }
+start: "2014-09-21"
+location: { name: 萨那, lat: 15.35, lng: 44.21 }
+summary: >-
+  胡塞武装攻入首都萨那，此后逐步控制政府，哈迪总统出走。也门内战全面爆发。
+tags: [也门, 内战]
+sources:
+  - { title: "Wikipedia: Houthi takeover in Yemen", url: "https://en.wikipedia.org/wiki/Houthi_takeover_in_Yemen" }

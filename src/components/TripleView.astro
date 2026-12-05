@@ -1,0 +1,176 @@
+---
+import { KIND_COLORS, KIND_LABELS, NODE_KINDS, type Graph } from '../lib/constants';
+
+interface Props {
+  graph: Graph;
+  focus?: string;
+}
+const { graph, focus } = Astro.props;
+// 防止数据里的 "</script>" 提前结束标签
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind === k));
+---
+
+<section class="tv" data-triple-view data-focus={focus}>
+  <script type="application/json" data-graph set:html={json} />
+  <div class="panel map-panel">
+    <h2 class="panel-title">地图</h2>
+    <div class="view" data-map></div>
+  </div>
+  <div class="panel network-panel">
+    <h2 class="panel-title">
+      关系网络
+      <span class="legend">
+        {
+          kindsPresent.map((k) => (
+            <span class="legend-item">
+              <i style={`background:${KIND_COLORS[k]}`} />
+              {KIND_LABELS[k]}
+            </span>
+          ))
+        }
+        <span class="legend-item"><i class="dash" />有争议</span>
+      </span>
+    </h2>
+    <div class="view" data-network></div>
+  </div>
+  <aside class="panel detail-panel" data-detail aria-live="polite"></aside>
+  <div class="panel timeline-panel">
+    <h2 class="panel-title">时间轴 <small>拖动平移 · Ctrl + 滚轮缩放</small></h2>
+    <div data-timeline></div>
+  </div>
+</section>
+
+<script>
+  import './triple-view.ts';
+</script>
+
+<style is:global>
+  .tv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
+    grid-template-rows: 460px auto;
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+  .tv .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .tv .panel-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tv .panel-title small {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .tv .view {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+  }
+  .tv .empty {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    min-height: 120px;
+  }
+  .tv .map-panel { grid-column: 1; grid-row: 1; }
+  .tv .network-panel { grid-column: 2; grid-row: 1; }
+  .tv .timeline-panel { grid-column: 1 / 3; grid-row: 2; }
+  .tv .detail-panel {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    padding: 16px;
+    overflow-y: auto;
+    display: block;
+  }
+  .tv .legend {
+    display: flex;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .tv .legend-item i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 3px;
+  }
+  .tv .legend-item i.dash {
+    width: 14px;
+    height: 0;
+    border-radius: 0;
+    border-top: 2px dashed #9ca3af;
+    vertical-align: middle;
+  }
+
+  /* 详情面板 */
+  .tv .detail-panel .hint { color: var(--muted); }
+  .tv .detail-panel h3 { margin: 6px 0 0; font-size: 1.25rem; }
+  .tv .detail-panel .en { margin: 2px 0 10px; color: var(--muted); font-size: 0.85rem; }
+  .tv .detail-panel .meta { margin: 4px 0; font-size: 0.9rem; }
+  .tv .detail-panel .kind {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: #fff;
+    background: var(--kind);
+    border-radius: 999px;
+    padding: 1px 10px;
+  }
+  .tv .detail-panel .more { font-size: 0.9rem; }
+  .tv .detail-panel h4 { margin: 18px 0 6px; font-size: 0.9rem; }
+  .tv .rel { list-style: none; padding: 0; margin: 0; }
+  .tv .rel li { padding: 6px 0; border-top: 1px dashed var(--line); font-size: 0.85rem; }
+  .tv .rel button {
+    all: unset;
+    cursor: pointer;
+    color: var(--accent);
+  }
+  .tv .rel button:hover { text-decoration: underline; }
+  .tv .rel .note { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+  .tv .debated {
+    font-size: 0.7rem;
+    color: #92400e;
+    background: #fef3c7;
+    border-radius: 4px;
+    padding: 0 4px;
+  }
+
+  /* 时间轴配色 */
+  .vis-timeline { border: none; font-family: inherit; }
+  .vis-item { font-size: 12px; border-radius: 4px; }
+  .vis-item.kind-event { background: #fbe4dd; border-color: #c8553d; }
+  .vis-item.kind-person { background: #dbe8f3; border-color: #2f6690; }
+  .vis-item.kind-organization { background: #e1ecdc; border-color: #588157; }
+  .vis-item.vis-point.kind-event .vis-dot { border-color: #c8553d; }
+  .vis-item.vis-selected { background: #fde68a; border-color: #b45309; z-index: 2; }
+
+  @media (max-width: 1100px) {
+    .tv {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 360px 420px auto auto;
+    }
+    .tv .map-panel, .tv .network-panel, .tv .timeline-panel, .tv .detail-panel {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+</style>

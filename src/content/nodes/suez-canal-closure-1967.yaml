@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 苏伊士运河关闭八年, en: "Closure of the Suez Canal (1967–1975)" }
+start: "1967-06"
+end: "1975-06-05"
+location: { name: 苏伊士城, lat: 29.97, lng: 32.55 }
+summary: >-
+  六日战争后运河关闭长达八年，十多艘商船被困在大苦湖中，被称为"黄色舰队"。
+  这期间全球航运只能绕行好望角，也推动了超大型油轮的发展。
+tags: [航运, 中东]
+sources:
+  - { title: "Wikipedia: Suez Canal", url: "https://en.wikipedia.org/wiki/Suez_Canal" }

@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 达·伽马开辟好望角航线, en: "Vasco da Gama's voyage to India" }
+start: "1497-07"
+end: "1499"
+location: { name: 好望角, lat: -34.36, lng: 18.47 }
+summary: >-
+  葡萄牙航海家达·伽马绕过好望角，于1498年抵达印度卡利卡特，开辟了欧洲直通亚洲的海上航线。
+  在苏伊士运河开通前，这是欧亚海运的主要通道；今天船只避开红海时，走的仍是这条路。
+tags: [大航海时代, 航运]
+sources:
+  - { title: "Wikipedia: Vasco da Gama", url: "https://en.wikipedia.org/wiki/Vasco_da_Gama" }

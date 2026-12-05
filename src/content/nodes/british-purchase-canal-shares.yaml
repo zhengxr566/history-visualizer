@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 英国购入苏伊士运河股份, en: British purchase of Suez Canal shares }
+start: "1875-11"
+location: { name: 开罗, lat: 30.04, lng: 31.24 }
+summary: >-
+  埃及赫迪夫伊斯梅尔深陷债务，英国首相迪斯雷利迅速买下埃及持有的运河公司股份，
+  英国由此在运河事务上取得重要话语权，通往印度的航线也更有保障。
+tags: [英国, 埃及, 殖民时代]
+sources:
+  - { title: "Wikipedia: Suez Canal", url: "https://en.wikipedia.org/wiki/Suez_Canal" }

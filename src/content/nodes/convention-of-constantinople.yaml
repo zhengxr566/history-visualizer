@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 君士坦丁堡公约, en: Convention of Constantinople }
+start: "1888-10-29"
+location: { name: 君士坦丁堡, lat: 41.01, lng: 28.98 }
+summary: >-
+  欧洲列强与奥斯曼帝国签署公约，规定苏伊士运河无论战时还是平时，都对所有国家的船只开放。
+  这是运河"航行自由"原则的法律基础。
+tags: [国际法, 航运]
+sources:
+  - { title: "Wikipedia: Convention of Constantinople", url: "https://en.wikipedia.org/wiki/Convention_of_Constantinople" }

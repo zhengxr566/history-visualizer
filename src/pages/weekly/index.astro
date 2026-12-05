@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getWeeklies, formatPublishDate } from '../../lib/weekly';
+
+const weeklies = await getWeeklies();
+---
+
+<Base title="每周专题" description="历史可视化的每周专题合集：从头条新闻出发追溯历史背景。">
+  <h1>每周专题</h1>
+  <div class="list">
+    {
+      weeklies.map((w) => (
+        <a class="card item" href={`/weekly/${w.id}/`}>
+          <p class="eyebrow">
+            {formatPublishDate(w.data.publishDate)}
+            {w.data.draft && ' · 草稿'}
+          </p>
+          <h2>{w.data.title}</h2>
+          <p class="headline">{w.data.headline}</p>
+          <p>{w.data.summary}</p>
+        </a>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .list { display: grid; gap: 14px; max-width: 860px; }
+  .item { color: inherit; }
+  .item:hover { text-decoration: none; border-color: #c9c2b2; }
+  .item h2 { margin: 2px 0; font-size: 1.3rem; }
+  .headline { color: var(--muted); margin: 0 0 6px; }
+</style>

@@ -1,0 +1,96 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = '从每周头条出发，追溯历史背景，用地图、时间轴和关系网络把历史事件连成一张知识网络。' } =
+  Astro.props;
+const fullTitle = title === '历史可视化' ? title : `${title} · 历史可视化`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: '首页' },
+  { href: '/weekly/', label: '每周专题' },
+  { href: '/graph/', label: '知识网络' },
+  { href: '/about/', label: '关于' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>History Visualizer <small>历史可视化</small></span>
+        </a>
+        <nav>
+          {nav.map((n) => <a href={n.href} class={isActive(n.href) ? 'active' : ''}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>historyvisualizer.com · 每周一个头条，追溯它的来龙去脉。内容以公开资料为基础，欢迎指正。</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #f7f5f0;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e1d8;
+    --accent: #1f5f8b;
+    --brand: #1f3a5f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+  .site-header { background: var(--brand); color: #fff; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; }
+  .brand:hover { text-decoration: none; }
+  .brand small { font-weight: 400; opacity: 0.75; margin-left: 4px; }
+  .site-header nav { display: flex; gap: 4px; }
+  .site-header nav a { color: #dbe4ee; padding: 6px 12px; border-radius: 6px; }
+  .site-header nav a:hover, .site-header nav a.active { background: rgba(255, 255, 255, 0.12); color: #fff; text-decoration: none; }
+  main { padding: 28px 20px 48px; min-height: 70vh; }
+  .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  .eyebrow { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.05em; margin: 0; }
+  h1 { line-height: 1.3; margin: 0.2em 0 0.4em; }
+  .prose { max-width: 760px; font-size: 1.02rem; }
+  .prose blockquote { margin: 1em 0; padding: 8px 16px; background: #fff8e6; border-left: 4px solid #f2c14e; color: #5b4a1d; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .tag { display: inline-block; font-size: 0.75rem; background: #eef2f6; color: #374151; border-radius: 4px; padding: 0 6px; margin-right: 4px; }
+  @media (max-width: 640px) {
+    .brand small { display: none; }
+    .site-header nav a { padding: 6px 8px; }
+  }
+</style>
