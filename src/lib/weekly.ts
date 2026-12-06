@@ -16,7 +16,7 @@ export interface Issue {
   langs: Lang[];
 }
 
-let cache: Promise<{ zh: Issue[]; ja: Issue[] }> | undefined;
+let cache: Promise<Record<Lang, Issue[]>> | undefined;
 
 /** 已发布的每周专题，最新的在前。开发模式下也显示草稿。日语只列出已翻译的专题。 */
 export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
@@ -35,7 +35,7 @@ export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
       lang: 'zh',
       data: entry.data,
       body: entry,
-      langs: ja.has(entry.id) ? ['zh', 'ja'] : ['zh'],
+      langs: ja.has(entry.id) ? ['zh', 'zh-hant', 'ja'] : ['zh', 'zh-hant'],
     }));
     const jaIssues: Issue[] = zhIssues.flatMap((z) => {
       const t = ja.get(z.id);
@@ -62,7 +62,9 @@ export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
         },
       ];
     });
-    return { zh: zhIssues, ja: jaIssues };
+    // 繁体中文与简体内容相同，页面输出时转换
+    const hantIssues: Issue[] = zhIssues.map((z) => ({ ...z, lang: 'zh-hant' as const }));
+    return { zh: zhIssues, 'zh-hant': hantIssues, ja: jaIssues };
   })();
   return (await cache)[lang];
 }

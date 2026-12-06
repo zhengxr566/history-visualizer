@@ -39,7 +39,7 @@ export async function nodeText(entry: CollectionEntry<'nodes'>, lang: Lang): Pro
     keyFacts: d.keyFacts,
     tags: d.tags,
   };
-  if (lang === 'zh') return zh;
+  if (lang !== 'ja') return zh; // 繁体中文用简体原文，输出时转换
   const t = (await getJaNodes()).get(entry.id);
   if (!t) return zh;
   return {

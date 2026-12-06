@@ -12,11 +12,14 @@ const t = UI[lang].tv;
 const L = labels(lang);
 // 防止数据里的 "</script>" 提前结束标签
 const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+// 浏览器端用到的界面文案随页面输出（繁体页面会在服务端被整体转换，见 src/middleware.ts）
+const i18nJson = JSON.stringify({ ui: UI[lang], labels: L }).replace(/</g, '\\u003c');
 const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind === k));
 ---
 
 <section class="tv" data-triple-view data-focus={focus} data-lang={lang}>
   <script type="application/json" data-graph set:html={json} />
+  <script type="application/json" data-i18n set:html={i18nJson} />
   <div class="panel map-panel">
     <h3 class="panel-title"><span class="n">01</span>{t.map}<small>{t.mapSub}</small></h3>
     <div class="view" data-map></div>

@@ -1,13 +1,14 @@
 // 多语言：界面文案、标签和日期格式。不依赖 astro:content，服务端和浏览器端都能导入。
-// 中文是默认语言（路径无前缀），日语在 /ja/ 下。内容翻译放在 src/content/ja/。
+// 中文是默认语言（路径无前缀），繁体中文在 /zh-hant/ 下（由简体自动转换，见 src/lib/hant.ts 和 src/middleware.ts），
+// 日语在 /ja/ 下。内容翻译放在 src/content/ja/。
 import type { Mechanism, NodeKind, RelationType, Strength } from './constants';
 
-export const LANGS = ['zh', 'ja'] as const;
+export const LANGS = ['zh', 'zh-hant', 'ja'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'zh';
 
-export const HTML_LANG: Record<Lang, string> = { zh: 'zh-CN', ja: 'ja' };
-export const LANG_NAMES: Record<Lang, string> = { zh: '中文', ja: '日本語' };
+export const HTML_LANG: Record<Lang, string> = { zh: 'zh-CN', 'zh-hant': 'zh-Hant', ja: 'ja' };
+export const LANG_NAMES: Record<Lang, string> = { zh: '简体中文', 'zh-hant': '繁體中文', ja: '日本語' };
 
 /** 站内路径加语言前缀："/node/x/" → "/ja/node/x/" */
 export function localePath(lang: Lang, path: string): string {
@@ -16,26 +17,30 @@ export function localePath(lang: Lang, path: string): string {
 
 /** 从带前缀的路径中取出语言和不带前缀的路径 */
 export function splitLocale(pathname: string): { lang: Lang; path: string } {
-  const m = pathname.match(/^\/(ja)(\/.*|$)/);
+  const m = pathname.match(/^\/(ja|zh-hant)(\/.*|$)/);
   return m ? { lang: m[1] as Lang, path: m[2] || '/' } : { lang: DEFAULT_LANG, path: pathname };
 }
 
-const KIND: Record<Lang, Record<NodeKind, string>> = {
+// 繁体中文与简体共用中文文案，页面输出时再统一转换
+type BaseLang = Exclude<Lang, 'zh-hant'>;
+const baseLang = (lang: Lang): BaseLang => (lang === 'zh-hant' ? 'zh' : lang);
+
+const KIND: Record<BaseLang, Record<NodeKind, string>> = {
   zh: { event: '事件', person: '人物', organization: '组织', place: '地点', concept: '概念' },
   ja: { event: '出来事', person: '人物', organization: '組織', place: '場所', concept: '概念' },
 };
 
-const RELATION: Record<Lang, Record<RelationType, string>> = {
+const RELATION: Record<BaseLang, Record<RelationType, string>> = {
   zh: { caused: '导致', led_to: '演变为', precedent: '历史先例', reaction_to: '回应', part_of: '属于', involved: '参与', context: '背景' },
   ja: { caused: '引き起こした', led_to: '発展', precedent: '歴史的先例', reaction_to: '対応', part_of: '一部', involved: '関与', context: '背景' },
 };
 
-const MECHANISM: Record<Lang, Record<Mechanism, string>> = {
+const MECHANISM: Record<BaseLang, Record<Mechanism, string>> = {
   zh: { political: '政治', economic: '经济', military: '军事', ideological: '意识形态', legal: '法律', geographic: '地理', technological: '技术', social: '社会' },
   ja: { political: '政治', economic: '経済', military: '軍事', ideological: 'イデオロギー', legal: '法', geographic: '地理', technological: '技術', social: '社会' },
 };
 
-const STRENGTH: Record<Lang, Record<Strength, string>> = {
+const STRENGTH: Record<BaseLang, Record<Strength, string>> = {
   zh: { direct: '直接作用', contributing: '促成因素', background: '背景因素' },
   ja: { direct: '直接的要因', contributing: '促進要因', background: '背景要因' },
 };
@@ -311,10 +316,11 @@ const ja: Dict = {
   },
 };
 
-export const UI: Record<Lang, Dict> = { zh, ja };
+export const UI: Record<Lang, Dict> = { zh, 'zh-hant': zh, ja };
 
 export function labels(lang: Lang) {
-  return { kind: KIND[lang], relation: RELATION[lang], mechanism: MECHANISM[lang], strength: STRENGTH[lang] };
+  const b = baseLang(lang);
+  return { kind: KIND[b], relation: RELATION[b], mechanism: MECHANISM[b], strength: STRENGTH[b] };
 }
 
 /** "1869-11-17" → "1869年11月17日"；"-0221" → "公元前221年"（日语："紀元前221年"） */

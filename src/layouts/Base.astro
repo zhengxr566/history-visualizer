@@ -1,9 +1,10 @@
 ---
 // 字体：拉丁字母用 Inter；中日文优先用系统自带的高质量字体（苹果设备的苹方 / 冬青黑体），
-// 其他设备回退到自托管的思源黑体（Noto Sans SC / JP）。字体按 unicode-range 切片，浏览器只下载页面用到的部分。
+// 其他设备回退到自托管的思源黑体（Noto Sans SC / TC / JP）。字体按 unicode-range 切片，浏览器只下载页面用到的部分。
 import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-sc';
 import '@fontsource-variable/noto-sans-jp';
+import '@fontsource-variable/noto-sans-tc';
 import { HTML_LANG, LANGS, LANG_NAMES, UI, localePath, splitLocale, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -88,7 +89,8 @@ const others = LANGS.filter((l) => l !== lang);
           {
             others.map((l) => (
               <a class="lang-switch" href={alt[l] ?? localePath(l, '/')} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-label={`${t.langSwitch}：${LANG_NAMES[l]}`}>
-                {LANG_NAMES[l]}
+                {/* 语言名不参与繁体转换（繁体页面上仍显示“简体中文”） */}
+                <Fragment set:html={`<!--nohant-->${LANG_NAMES[l]}<!--/nohant-->`} />
               </a>
             ))
           }
@@ -145,6 +147,7 @@ const others = LANGS.filter((l) => l !== lang);
     --latin: 'Inter Variable', 'Inter', -apple-system, 'Segoe UI';
     --cjk-zh: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Noto Sans SC Variable', 'Microsoft YaHei', sans-serif;
     --cjk-ja: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Source Han Sans JP', 'Noto Sans JP Variable', 'Yu Gothic UI', Meiryo, sans-serif;
+    --cjk-tc: 'PingFang TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'Noto Sans TC Variable', 'Microsoft JhengHei', sans-serif;
     --cjk: var(--cjk-zh);
     --sans: var(--latin), var(--cjk);
     --serif: var(--sans);
@@ -153,6 +156,7 @@ const others = LANGS.filter((l) => l !== lang);
     --shadow: 0 1px 2px rgba(16, 18, 24, 0.04), 0 10px 30px -18px rgba(16, 18, 24, 0.18);
   }
   :root:lang(ja) { --cjk: var(--cjk-ja); }
+  :root:lang(zh-Hant) { --cjk: var(--cjk-tc); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; background: var(--paper); }
   body {

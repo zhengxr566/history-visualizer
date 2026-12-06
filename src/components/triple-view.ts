@@ -10,6 +10,8 @@ import cytoscape from 'cytoscape';
 import { KIND_COLORS, type Graph, type GraphEdge, type GraphNode } from '../lib/constants';
 import { UI, labels, localePath, formatLag as fmtLag, formatRange as fmtRange, type Lang } from '../lib/i18n';
 
+type Dict = (typeof UI)[Lang];
+
 /** 页面其他部分（如因果链卡片）请求在三视图中高亮一条路径 */
 export interface PathRequest {
   ids: string[];
@@ -41,8 +43,14 @@ function init(root: HTMLElement) {
   const graph: Graph = JSON.parse(dataEl.textContent || '{"nodes":[],"edges":[]}');
   const focus = root.dataset.focus;
   const lang = (root.dataset.lang as Lang) || 'zh';
-  const T = UI[lang].tv;
-  const L = labels(lang);
+  // 文案优先读页面里的 JSON（繁体页面已在服务端转换），没有时用内置文案
+  const i18nEl = root.querySelector<HTMLScriptElement>('script[data-i18n]');
+  const I: { ui: Dict; labels: ReturnType<typeof labels> } = i18nEl
+    ? JSON.parse(i18nEl.textContent || '{}')
+    : { ui: UI[lang], labels: labels(lang) };
+  const U = I.ui;
+  const T = U.tv;
+  const L = I.labels;
   const formatLag = (lag?: number) => fmtLag(lag, lang);
   const formatRange = (s?: string, e?: string) => fmtRange(s, e, lang);
   // 地图上的中日文标签用浏览器本地字体渲染，按语言选择字形
@@ -91,7 +99,7 @@ function init(root: HTMLElement) {
       e.strength ? `<span class="strength s-${e.strength}">${L.strength[e.strength]}</span>` : '',
       ...e.mechanisms.map((m) => `<span class="mech">${L.mechanism[m]}</span>`),
       e.lag !== undefined ? `<span class="lag">${formatLag(e.lag)}</span>` : '',
-      e.debated ? `<span class="debated" title="${UI[lang].debatedTitle}">${UI[lang].debated}</span>` : '',
+      e.debated ? `<span class="debated" title="${U.debatedTitle}">${U.debated}</span>` : '',
     ].join('');
 
   // ---------- 详情面板 ----------
@@ -116,13 +124,13 @@ function init(root: HTMLElement) {
         <span class="kind-pill" style="--kind:${KIND_COLORS[n.kind]}">${L.kind[n.kind]}</span>
         <h3>${escapeHtml(n.title)}</h3>
         <p class="en">${escapeHtml(n.titleEn)}</p>
-        ${n.start ? `<p class="meta"><b>${UI[lang].time}</b>${formatRange(n.start, n.end)}</p>` : ''}
-        ${n.location ? `<p class="meta"><b>${UI[lang].place}</b>${escapeHtml(n.location.name)}</p>` : ''}
+        ${n.start ? `<p class="meta"><b>${U.time}</b>${formatRange(n.start, n.end)}</p>` : ''}
+        ${n.location ? `<p class="meta"><b>${U.place}</b>${escapeHtml(n.location.name)}</p>` : ''}
         <p class="d-summary">${escapeHtml(n.summary)}</p>
-        ${n.significance ? `<div class="d-sig"><b>${UI[lang].significance}</b>${escapeHtml(n.significance)}</div>` : ''}
+        ${n.significance ? `<div class="d-sig"><b>${U.significance}</b>${escapeHtml(n.significance)}</div>` : ''}
         <a class="more" href="${localePath(lang, `/node/${n.id}/`)}">${T.nodeDetail}</a>
-        ${upstream ? `<h4>${UI[lang].upstream}</h4><ul class="rel">${upstream}</ul>` : ''}
-        ${downstream ? `<h4>${UI[lang].downstream}</h4><ul class="rel">${downstream}</ul>` : ''}
+        ${upstream ? `<h4>${U.upstream}</h4><ul class="rel">${upstream}</ul>` : ''}
+        ${downstream ? `<h4>${U.downstream}</h4><ul class="rel">${downstream}</ul>` : ''}
       </div>`;
   });
   function renderPathDetail(ids: string[], title?: string) {
