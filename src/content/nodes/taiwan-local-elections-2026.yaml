@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 2026年台湾地方选举, en: 2026 Taiwanese local elections }
+start: "2026-11-28"
+location: { name: 台湾, lat: 23.7, lng: 120.96 }
+summary: >-
+  台湾 22 个县市首长及各级地方议员选举。民进党取得 10 个县市首长席位，比 2022 年增加 5 席，翻转台中等地；
+  国民党拿下 11 席，保住台北、新北、桃园，并在议员席次上保持领先。
+significance: >-
+  北京较亲近的国民党在县市首长选举中失利，被不少分析视为对 2028 年总统选举的预演，也为选后的两岸紧张埋下伏笔。
+background: |-
+  2026 年 11 月 28 日的选举投票率约 65%。民进党在县市首长选举中取得十年来最好的成绩，翻转了台中、新竹县、云林等国民党执政的县市，其中云林县长选举两人得票率仅相差约 0.05 个百分点；国民党保住了台北、新北、桃园三个大城市。议员席次方面，国民党 344 席、民进党 309 席、民众党 34 席。
+
+  选前，国民党主席郑丽文曾与习近平会面，民进党则以抵御中国渗透为主要诉求之一。台湾方面指出，选举期间有来自中国的影响力行动在社交平台上针对民进党。选后第一个工作日，中国海警船即在台湾以东海域巡逻。
+keyFacts:
+  - 2026 年 11 月 28 日举行，投票率约 65%
+  - 县市首长：国民党 11 席、民进党 10 席
+  - 民进党翻转台中、新竹县、云林等县市
+  - 议员席次：国民党 344、民进党 309、民众党 34
+tags: [选举, 台湾, "2026"]
+sources:
+  - { title: "Wikipedia: 2026 Taiwanese local elections", url: "https://en.wikipedia.org/wiki/2026_Taiwanese_local_elections" }
+  - { title: "Bloomberg: Taiwan Election Results", url: "https://www.bloomberg.com/graphics/2026-taiwan-local-election-results/" }

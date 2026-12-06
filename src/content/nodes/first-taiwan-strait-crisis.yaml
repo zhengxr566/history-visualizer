@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 第一次台海危机, en: First Taiwan Strait Crisis }
+start: "1954-09-03"
+end: "1955-05"
+location: { name: 金门, lat: 24.44, lng: 118.32 }
+summary: >-
+  解放军炮击金门，并于 1955 年初攻占一江山岛，国民党军队随后撤出大陈岛。危机期间美台签订共同防御条约，
+  美国国会通过授权总统协防台湾的决议。
+significance: >-
+  它确立了此后几十年的模式：北京用有限军事行动测试美国的底线，美国以条约和军事部署回应，双方都避免全面战争。
+background: |-
+  1954 年 9 月 3 日解放军开始炮击金门。1955 年 1 月解放军攻占浙江沿海的一江山岛，美国协助国民党军队于 2 月撤出大陈岛。同月美国国会通过"福尔摩沙决议"，授权总统在必要时使用武力保卫台湾、澎湖及相关阵地，美方内部还曾讨论使用核武器的可能。
+
+  1955 年 4 月万隆会议期间，周恩来表示愿意与美国谈判，炮击随后停止，中美开启大使级会谈。危机没有改变控制线，却让美台同盟正式成形。
+keyFacts:
+  - 1954 年 9 月 3 日解放军炮击金门
+  - 1955 年 1 月解放军攻占一江山岛
+  - 1955 年 1 月美国国会通过福尔摩沙决议
+  - 万隆会议后炮击停止，中美开启大使级会谈
+tags: [冷战, 台海危机, 军事]
+sources:
+  - { title: "Wikipedia: First Taiwan Strait Crisis", url: "https://en.wikipedia.org/wiki/First_Taiwan_Strait_Crisis" }
+  - { title: "Office of the Historian: The Taiwan Strait Crises: 1954–55 and 1958", url: "https://history.state.gov/milestones/1953-1960/taiwan-strait-crises" }

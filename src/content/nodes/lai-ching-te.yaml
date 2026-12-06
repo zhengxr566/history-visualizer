@@ -1,0 +1,10 @@
+kind: person
+title: { zh: 赖清德, en: Lai Ching-te }
+start: "1959-10-06"
+summary: >-
+  民进党政治人物，医师出身，曾任台南市长、行政院长、副总统，2024 年 5 月就任中华民国总统，兼任民进党主席。
+  他主张"中华民国与中华人民共和国互不隶属"；北京称他为"台独分裂分子"。
+tags: [民进党, 人物]
+sources:
+  - { title: "Wikipedia: Lai Ching-te", url: "https://en.wikipedia.org/wiki/Lai_Ching-te" }
+  - { title: "Taipei Times: Defense a duty, not provocation: Lai", url: "https://taipeitimes.com/News/front/archives/2026/12/06/2003868957" }

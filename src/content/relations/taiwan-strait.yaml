@@ -1,0 +1,338 @@
+# 专题：台海局势——一道海峡背后的 130 年
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。mechanisms: political economic military ideological legal geographic technological social
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 法律地位：从割让到"未定" ──
+  - from: treaty-of-shimonoseki
+    to: end-of-japanese-rule-taiwan
+    type: context
+    strength: background
+    mechanisms: [legal, political]
+    note: 五十年的日本统治因日本战败而结束，"归还"的说法以割让为前提
+    analysis: >-
+      马关条约确立了台湾由日本统治的法律状态，因此 1945 年的接收被各方表述为"归还"或"光复"，法律叙事必须回溯到 1895 年的割让。
+      五十年的殖民统治也让台湾社会与大陆在制度、语言和记忆上产生差异，这些差异在战后接收过程中很快显现出来。
+  - from: end-of-japanese-rule-taiwan
+    to: treaty-of-san-francisco
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [legal, political]
+    note: 战时宣言安排了归还，但和约只写日本"放弃"，未写明承受方
+    analysis: >-
+      开罗宣言和波茨坦公告表达了同盟国让台湾归还中华民国的意向，中华民国也已实际治理台湾。但到 1951 年签订和约时，中国内战已分出结果，
+      冷战让美英等国不愿明确把台湾交给北京或台北，于是只写日本放弃权利。争议在于：宣言加上实际治理是否已完成领土转移，
+      还是领土归属要以和约为准——北京和台北的官方立场持前一种看法，"地位未定论"者持后一种。
+  - from: treaty-of-san-francisco
+    to: un-resolution-2758
+    type: context
+    strength: background
+    mechanisms: [legal, political]
+    note: 和约回避台湾归属，联合国后来也只处理了"谁代表中国"
+    analysis: >-
+      旧金山和约把"台湾属于谁"留白，2758 号决议则把问题定义为"中国的合法代表权"并作出裁决，同样没有直接处理台湾。
+      两份关键国际文件都回避了台湾地位本身，这使各方得以根据自己的立场解读，也让法律争论延续至今。
+  - from: un-resolution-2758
+    to: one-china
+    type: led_to
+    strength: contributing
+    confidence: debated
+    mechanisms: [legal, political]
+    note: 北京以决议作为一个中国原则的国际法依据，台北和美国对此有不同解读
+    analysis: >-
+      决议通过后，中华人民共和国取得中国在联合国的席位，越来越多国家以接受一个中国为前提与北京建交，一个中国原则在国际上得到广泛承认。
+      北京进一步认为决议确认了台湾是中国的一部分；台北和美国近年则强调决议只解决代表权问题，不涉及台湾地位，也不应被用来阻止台湾参与国际组织。
+      双方的分歧正在于决议的效力范围。
+  - from: one-china
+    to: ccg-patrols-east-of-taiwan
+    type: context
+    strength: contributing
+    mechanisms: [legal, political]
+    note: 北京以对台湾的主权主张为依据，把海警巡逻定性为国内执法
+    analysis: >-
+      在北京看来，台湾周边海域属于中国管辖，海警巡逻是"例行执法巡查"而非外国军事行动；这一定性本身就是在宣示管辖权。
+      台北则认为这些海域属于台湾管辖，北京不能"通过反复宣称取得原本不存在的管辖权"。一个中国原则的法律主张，由此被转化为日常的海上行动。
+
+  # ── 美国的角色：从同盟到模糊 ──
+  - from: korean-war
+    to: sino-american-mutual-defense-treaty
+    type: led_to
+    strength: contributing
+    mechanisms: [military, political]
+    note: 朝鲜战争让美国重新把台湾纳入冷战防线
+    analysis: >-
+      战前美国已准备放手台湾，朝鲜战争爆发后，台湾被视为阻止共产主义扩张的西太平洋防线的一环。第七舰队进入海峡、恢复军援，
+      再到 1954 年签订同盟条约，美国的介入一步步制度化。没有这场战争，两岸对峙很可能以另一种方式结束。
+  - from: korean-war
+    to: treaty-of-san-francisco
+    type: context
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 冷战对抗让对日和约无法确定台湾交给哪个中国政府
+    analysis: >-
+      和会召开时中美正在朝鲜半岛交战，美国不可能把台湾交给北京，英国等已承认北京的国家也不愿交给台北。
+      在这一僵局下，和约选择只写日本放弃、不写承受方，冷战格局直接塑造了条约文本的模糊。
+  - from: first-taiwan-strait-crisis
+    to: sino-american-mutual-defense-treaty
+    type: caused
+    strength: direct
+    mechanisms: [military, political]
+    note: 金门炮击促使美台在危机中签订同盟条约
+    analysis: >-
+      北京炮击金门的目的之一，是阻止美台结盟；结果适得其反，台北借危机促使华盛顿在 1954 年 12 月签约。但美方刻意把条约范围限于台湾和澎湖、
+      并以换文限制台北反攻大陆，说明美国既要防御台湾，也不想被卷入国共内战。
+  - from: sino-american-mutual-defense-treaty
+    to: us-prc-normalization
+    type: context
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 终止同盟条约是北京提出的建交三条件之一
+    analysis: >-
+      北京把"断交、废约、撤军"作为与美国建交的条件。卡特政府接受了这三项，按条约规定提前一年通知终止。
+      条约的存在因此成为中美和解必须跨越的障碍，它的终止也意味着美国对台湾的安全承诺失去了条约基础。
+  - from: taiwan-relations-act
+    to: us-prc-normalization
+    type: reaction_to
+    strength: direct
+    mechanisms: [legal, political]
+    note: 国会以国内法回应行政部门的建交安排
+    analysis: >-
+      卡特政府事先没有与国会充分协商，国会认为台湾的安全被忽视，于是在行政部门的草案中加入了军售和"严重关切"条款。
+      这一回应让美台关系在断交后仍保有实质内容，也让美国的对台政策从此由行政部门的外交承诺与国会立法共同塑造。
+  - from: taiwan-relations-act
+    to: strategic-ambiguity
+    type: led_to
+    strength: direct
+    mechanisms: [legal, military]
+    note: 法案只承诺提供防御武器、表示"严重关切"，不承诺出兵
+    analysis: >-
+      法案保留了美国介入的选项，却没有写明介入的条件和方式，具体行动交由总统和国会届时决定。这种安排后来被概括为"战略模糊"：
+      它让北京无法排除美国介入的可能，也让台北不能把美国的支持视为理所当然。
+  - from: strategic-ambiguity
+    to: gray-zone-coercion
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [military, political]
+    note: 模糊的承诺主要针对武力进攻，对低于战争门槛的施压缺少明确回应
+    analysis: >-
+      一些分析认为，战略模糊的威慑对象是大规模武力犯台，而海警巡逻、军机逼近等行动不构成美国介入的明确理由，
+      因此成为北京在不触发美方反应的前提下逐步施压的空间。另一些学者认为，灰色地带手段主要源于北京自身的战略选择和能力增长，
+      与美国政策的模糊程度关系不大，这一因果判断存在争议。
+  - from: ccg-patrols-east-of-taiwan
+    to: gray-zone-coercion
+    type: part_of
+    strength: direct
+    mechanisms: [military, legal]
+    note: 以海警而非海军出动，是典型的灰色地带手段
+    analysis: >-
+      海警船不是军舰，北京把行动称为执法，台湾也以海巡署而非海军监控，双方都把对抗限制在准军事层面。
+      但巡逻范围扩展到台湾东部，被台湾官员解读为在为海上封锁或"隔离"进行演练，这正是灰色地带施压的特点：低强度、常态化、指向长期目标。
+  - from: shanghai-communique
+    to: us-prc-normalization
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 上海公报开启中美和解，七年后正式建交
+    analysis: >-
+      公报确立了中美和解的框架，但因美国国内政治和台湾问题，正式建交又拖了七年。建交公报基本沿用了上海公报的措辞框架，
+      在一个中国问题上从"认识到"走到承认北京为中国唯一合法政府，同时保留与台湾的非官方关系。
+  - from: shanghai-communique
+    to: strategic-ambiguity
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 用"认识到"而非"承认"，开创了刻意模糊的外交措辞
+    analysis: >-
+      公报让中美双方各自陈述立场，美方只"认识到"两岸中国人都认为只有一个中国，并不表态接受。这种措辞让双方可以搁置分歧推进关系，
+      也确立了美国在台湾地位问题上不表态的传统，与后来安全承诺上的模糊一脉相承。
+  - from: un-resolution-2758
+    to: shanghai-communique
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 联合国席位的转移与尼克松访华发生在同一轮国际格局变动中
+    analysis: >-
+      1971 年基辛格秘密访华与联大表决几乎同时发生，美国在联合国的阻挡因此力不从心。北京进入联合国、中美走向和解，
+      反映的是中苏分裂后美国联华制苏的战略调整，台北的国际处境随之急转直下。
+
+  # ── 军事施压的升级：四次危机 ──
+  - from: roc-retreat-to-taiwan
+    to: first-taiwan-strait-crisis
+    type: caused
+    strength: contributing
+    mechanisms: [military, political]
+    note: 内战未结束，国民党仍控制沿海外岛
+    analysis: >-
+      国民党迁台后仍保有金门、马祖、大陈等紧邻大陆的岛屿，并以此作为"反攻"的前进基地；北京则视之为未完成的内战。
+      外岛的存在让两岸的军事接触点就在大陆门口，成为此后两次危机的直接舞台。
+  - from: first-taiwan-strait-crisis
+    to: second-taiwan-strait-crisis
+    type: precedent
+    strength: contributing
+    mechanisms: [military, political]
+    note: 同样以炮击金门测试美台同盟
+    analysis: >-
+      两次危机都以外岛为目标、以炮击为手段，北京借此观察美国对条约范围之外外岛的态度。第二次危机中美国以护航回应，但避免直接参战，
+      双方由此形成"有限对抗、避免全面战争"的默契，炮击后来甚至演变为"单打双不打"的象征性行动。
+  - from: second-taiwan-strait-crisis
+    to: third-taiwan-strait-crisis
+    type: precedent
+    strength: background
+    mechanisms: [military, political]
+    note: 军事施压对象从外岛转向台湾本岛周边和选举
+    analysis: >-
+      相隔近四十年，施压方式从炮击外岛变成在台湾本岛附近试射导弹，目标也从国民党政府的军事据点变成台湾的政治进程。
+      美国的回应同样升级为派出航母。不变的是双方都在展示决心的同时避免直接交火。
+  - from: third-taiwan-strait-crisis
+    to: taiwan-democratization
+    type: reaction_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 导弹试射针对李登辉访美和首次总统直选
+    analysis: >-
+      北京把李登辉访美视为推动"两个中国"，并在首次总统直选前试射导弹，意在影响选民。结果李登辉以过半得票当选，
+      军事压力没有改变选举结果，反而强化了台湾的自主意识。这一经验此后反复被各方引用，用于讨论施压对台湾民意的影响。
+  - from: third-taiwan-strait-crisis
+    to: pelosi-taiwan-visit-2022
+    type: precedent
+    strength: contributing
+    mechanisms: [military, technological]
+    note: 1996 年无力阻止航母，2022 年解放军已有能力在台湾周边大规模演习
+    analysis: >-
+      1996 年美国航母出现在台湾附近时，北京缺乏应对手段，此后二十多年大力发展海空军和导弹力量。到 2022 年，
+      解放军已能在台湾周边六个区域同时演习、导弹飞越台湾，美国航母则停在较远海域。两次事件的对比反映了台海军事平衡的变化。
+  - from: pelosi-taiwan-visit-2022
+    to: justice-mission-2025
+    type: precedent
+    strength: contributing
+    mechanisms: [military, political]
+    note: 2022 年后，重大政治事件之后举行命名演习成为固定模式
+    analysis: >-
+      2022 年演习之后，"联合利剑""海峡雷霆"等命名演习接连出现，每次都与台湾领导人出访、就职或美国军售等政治事件挂钩，
+      演练内容也从展示火力逐步转向封锁港口、联合海警行动。正义使命—2025 延续了这一模式，并把重点放在封锁基隆、高雄。
+  - from: justice-mission-2025
+    to: ccg-patrols-east-of-taiwan
+    type: context
+    strength: contributing
+    mechanisms: [military, legal]
+    note: 军演中的封锁科目与海警的常态化巡逻相互配合
+    analysis: >-
+      正义使命—2025 中海警船与军舰同时出动，2026 年海警又把巡逻扩展到台湾东部，未命名的大规模演习也在 11 月出现。
+      军演提供高强度的封锁演练，海警巡逻则把存在感变成日常，两者合起来被台湾官员视为在逐步构建封锁台湾的能力。
+  - from: anti-secession-law
+    to: justice-mission-2025
+    type: context
+    strength: background
+    mechanisms: [legal, military]
+    note: 法律为"非和平方式"提供了国内法依据
+    analysis: >-
+      《反分裂国家法》规定了采取非和平方式的条件，北京的军演宣传常以震慑"台独"和"外部势力干涉"为名，与这部法律的逻辑一致。
+      法律本身没有触发具体演习，但它把动武的可能性制度化，构成了此后军事施压的法律背景。
+  - from: one-china
+    to: anti-secession-law
+    type: context
+    strength: contributing
+    mechanisms: [legal, ideological]
+    note: 法律把一个中国原则和反对台独写成国内法
+    analysis: >-
+      《反分裂国家法》开篇即重申世界上只有一个中国、台湾是中国的一部分，并把"台独"定义为分裂国家的行为。
+      它把外交上的一个中国原则转化为具有国内法效力的规定，使原则与动武条件挂钩。
+
+  # ── 台湾内部：从威权到民主 ──
+  - from: end-of-japanese-rule-taiwan
+    to: february-28-incident
+    type: context
+    strength: contributing
+    mechanisms: [social, political, economic]
+    note: 接收后的通胀、腐败和隔阂引发本省民众不满
+    analysis: >-
+      战后接收初期，行政长官公署实行经济统制，物价飞涨、失业增加，加上语言隔阂和官员腐败，台湾民众对新政府的期待迅速转为失望。
+      查缉私烟的冲突只是导火线，背后是接收体制与五十年殖民统治下形成的台湾社会之间的结构性摩擦。
+  - from: february-28-incident
+    to: taiwan-democratization
+    type: context
+    strength: background
+    mechanisms: [social, ideological, political]
+    note: 对镇压和白色恐怖的记忆，成为反对运动和转型正义的动力
+    analysis: >-
+      二二八事件和随后的戒严使本省精英长期远离政治，也让省籍矛盾成为台湾政治的暗流。到 1980 年代，党外运动把平反二二八作为重要诉求，
+      民主化之后，政府道歉、设立纪念日和赔偿成为转型正义的核心议题。这段记忆也深刻影响了台湾人的身份认同。
+  - from: end-of-japanese-rule-taiwan
+    to: roc-retreat-to-taiwan
+    type: context
+    strength: contributing
+    mechanisms: [political, geographic]
+    note: 中华民国已实际治理台湾，使其成为内战失利后的退守之地
+    analysis: >-
+      1945 年后中华民国政府已在台湾建立行政体系，台湾又有海峡天险相隔，因此在大陆战局崩溃时成为国民党政府的首选退守地。
+      假如台湾仍在日本或盟军托管之下，两岸分治的格局可能完全不同。
+  - from: taiwan-democratization
+    to: consensus-1992
+    type: context
+    strength: contributing
+    mechanisms: [political, social]
+    note: 解严后两岸民间往来激增，需要半官方渠道处理事务
+    analysis: >-
+      1987 年开放赴大陆探亲后，两岸民间交流、贸易和投资迅速增长，文书认证、偷渡遣返等问题急需处理。双方于是成立海基会和海协会，
+      以"白手套"方式接触。如何表述"一个中国"成为谈判的前提，九二共识正是在这一背景下形成的。
+  - from: consensus-1992
+    to: taiwan-local-elections-2026
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [political, ideological]
+    note: 是否接受九二共识，仍是台湾两大党两岸路线的分界
+    analysis: >-
+      国民党主张在九二共识基础上与北京对话，民进党拒绝这一框架，两岸路线之争贯穿每一次选举。不过地方选举更多受地方治理、
+      候选人和经济议题影响，两岸议题对县市长选举结果的作用有多大，选后分析有不同看法。
+  - from: taiwan-local-elections-2026
+    to: ccg-patrols-east-of-taiwan
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [political, military]
+    note: 巡逻发生在选后第一个工作日，台湾方面认为时机并非巧合
+    analysis: >-
+      海警船在选后两天出现在台湾东部，台湾陆委会把时机与选举结果联系起来。北京则称这是例行巡查，6 月以来已多次进行。
+      巡逻是否针对选举结果、还是早已排定的常态化行动，目前没有直接证据，因此只能视为可能的关联。
+
+  # ── 参与者 ──
+  - { from: chiang-kai-shek, to: roc-retreat-to-taiwan, type: involved, mechanisms: [political, military] }
+  - { from: chiang-kai-shek, to: february-28-incident, type: involved, note: 下令从大陆调兵赴台, mechanisms: [military, political] }
+  - { from: kuomintang, to: roc-retreat-to-taiwan, type: involved, mechanisms: [political] }
+  - { from: kuomintang, to: consensus-1992, type: involved, note: 国民党政府时期达成，国民党概括为一中各表, mechanisms: [political] }
+  - { from: kuomintang, to: taiwan-local-elections-2026, type: involved, mechanisms: [political] }
+  - { from: democratic-progressive-party, to: taiwan-democratization, type: involved, note: 在党禁未解除时成立，推动开放, mechanisms: [political, social] }
+  - { from: democratic-progressive-party, to: taiwan-local-elections-2026, type: involved, mechanisms: [political] }
+  - { from: lai-ching-te, to: taiwan-local-elections-2026, type: involved, note: 以民进党主席身份领导选战, mechanisms: [political] }
+  - { from: taiwan-strait, to: third-taiwan-strait-crisis, type: involved, mechanisms: [geographic, military] }
+  - { from: taiwan-strait, to: chokepoint, type: part_of, note: 东亚南北向航运的主要通道之一, mechanisms: [geographic, economic] }
+  - from: taiwan-strait
+    to: freedom-of-navigation
+    type: context
+    strength: background
+    mechanisms: [legal, military]
+    note: 外国军舰通过海峡常以航行自由为依据，北京对海峡法律地位有不同主张
+    analysis: >-
+      美国及其盟国的军舰定期通过台湾海峡，并称海峡中存在国际航行的水域；北京则强调对海峡享有主权和管辖权，反对借航行自由进行"挑衅"。
+      与苏伊士运河一样，航行自由原则在这里也成为各方为自身行动辩护的共同语言。
+  - from: roc-retreat-to-taiwan
+    to: un-resolution-2758
+    type: context
+    strength: background
+    mechanisms: [political, legal]
+    note: 两个政府都宣称代表中国，联合国席位之争由此而来
+    analysis: >-
+      迁台后的中华民国政府保留了联合国创始会员国和安理会常任理事国席位，北京则要求取而代之。
+      两个政府都坚持自己代表全中国，不接受"两个中国"，这使问题只能以"谁代表中国"的零和方式解决。
+  - from: tsmc
+    to: ccg-patrols-east-of-taiwan
+    type: context
+    strength: background
+    mechanisms: [economic, technological]
+    note: 先进芯片高度集中于台湾，使任何封锁演练都牵动全球经济
+    analysis: >-
+      全球绝大部分最先进制程芯片在台湾生产，一旦台湾周边航运或空运受阻，影响将波及全球电子和 AI 产业。
+      这使海警巡逻和封锁演练不只是两岸问题，也是各大经济体的供应链问题，美国总统讲话中对台积电的强调即反映了这一点。

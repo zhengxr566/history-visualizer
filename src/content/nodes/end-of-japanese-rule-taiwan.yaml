@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 日本结束对台湾统治, en: End of Japanese rule in Taiwan }
+start: "1945-10-25"
+location: { name: 台北, lat: 25.04, lng: 121.51 }
+summary: >-
+  第二次世界大战结束后，中华民国政府派员在台北接受日军投降，开始治理台湾。依据 1943 年的《开罗宣言》和 1945 年的《波茨坦公告》，
+  同盟国此前已表示台湾应归还中华民国。
+significance: >-
+  这是"台湾归属中国"论述的核心依据；但宣言能否单独确定领土归属，此后成为法律争论的焦点。
+background: |-
+  1943 年 11 月，中、美、英三国首脑在开罗会谈后发表声明，称日本窃取的满洲、台湾、澎湖等地应归还中华民国；1945 年 7 月的《波茨坦公告》重申开罗宣言的条件必须实施。日本 8 月宣布投降后，中华民国政府任命陈仪为台湾省行政长官，10 月 25 日在台北公会堂（今中山堂）接受日军投降，这一天后来被称为"光复节"。
+
+  北京和台北的国民党政府都把这一过程视为台湾回归中国的法律依据。另一种观点认为，《开罗宣言》只是新闻公报而非条约，领土的最终处置要看此后的和约，而和约并未写明台湾交给谁。这一分歧至今仍是台湾法律地位讨论的起点之一。
+keyFacts:
+  - 1943 年《开罗宣言》称台湾、澎湖应归还中华民国
+  - 1945 年 10 月 25 日在台北举行受降仪式
+  - 陈仪出任台湾省行政长官
+  - 宣言的法律效力是此后争论的焦点之一
+tags: [二战, 主权, 日本]
+sources:
+  - { title: "Wikipedia: Cairo Declaration", url: "https://en.wikipedia.org/wiki/Cairo_Declaration" }
+  - { title: "Wikipedia: Taiwan under Japanese rule", url: "https://en.wikipedia.org/wiki/Taiwan_under_Japanese_rule" }

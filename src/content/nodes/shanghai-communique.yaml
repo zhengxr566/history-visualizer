@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 上海公报, en: Shanghai Communiqué }
+start: "1972-02-28"
+location: { name: 上海, lat: 31.23, lng: 121.47 }
+summary: >-
+  尼克松访华结束时中美发表的联合公报。美方"认识到"台湾海峡两边的所有中国人都认为只有一个中国、台湾是中国的一部分，
+  并表示对这一立场不提出异议。
+significance: >-
+  公报用精心选择的措辞让双方各自表述立场，开创了此后中美在台湾问题上"有意模糊"的外交语言。
+background: |-
+  1971 年基辛格秘密访华，1972 年 2 月 21 日至 28 日尼克松访问中国。公报采取罕见的"各说各话"格式：中方重申台湾是中国的一个省、解放台湾是中国内政；美方则用"认识到"（acknowledge）而非"承认"来表述，并重申关心由中国人自己和平解决台湾问题，承诺随着地区紧张局势缓和逐步减少在台美军。
+
+  上海公报与 1979 年的建交公报、1982 年的"八一七公报"合称"中美三个联合公报"，是美国一个中国政策的基础文件之一。
+keyFacts:
+  - 1972 年 2 月 28 日在上海发表
+  - 美方用"认识到"表述对一个中国立场的态度
+  - 美方表示关心台湾问题的和平解决
+  - 与 1979、1982 年公报合称"三个联合公报"
+tags: [冷战, 美国, 外交]
+sources:
+  - { title: "Wikipedia: Shanghai Communiqué", url: "https://en.wikipedia.org/wiki/Shanghai_Communiqu%C3%A9" }
+  - { title: "Office of the Historian: Rapprochement with China, 1972", url: "https://history.state.gov/milestones/1969-1976/rapprochement-china" }

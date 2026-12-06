@@ -1,0 +1,9 @@
+kind: organization
+title: { zh: 中国国民党, en: Kuomintang (KMT) }
+start: "1919-10-10"
+summary: >-
+  孙中山创建的政党，曾长期执政中华民国，1949 年随政府迁台，在台湾实行一党执政至民主化。
+  今天的国民党支持"九二共识"、反对台独，主张与北京对话交流，是台湾最大的在野党。
+tags: [政党, 台湾]
+sources:
+  - { title: "Wikipedia: Kuomintang", url: "https://en.wikipedia.org/wiki/Kuomintang" }

@@ -1,0 +1,11 @@
+kind: organization
+title: { zh: 台积电, en: TSMC }
+start: "1987"
+location: { name: 新竹, lat: 24.77, lng: 121.01 }
+summary: >-
+  1987 年由张忠谋在新竹创立的晶圆代工企业，生产全球绝大部分最先进制程芯片。台海局势因此直接牵动全球电子和人工智能产业链，
+  有人称之为台湾的"硅盾"。美国总统特朗普 2026 年 12 月 4 日的讲话也强调了台积电在美中 AI 竞争中的地位。
+tags: [半导体, 经济]
+sources:
+  - { title: "Wikipedia: TSMC", url: "https://en.wikipedia.org/wiki/TSMC" }
+  - { title: "Washington Times: Is Trump's policy toward Taiwan evolving?", url: "https://washingtontimes.com/news/2026/dec/5/threat-status-trumps-policy-toward-taiwan-evolving" }

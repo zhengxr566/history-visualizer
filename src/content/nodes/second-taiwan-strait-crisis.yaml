@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 第二次台海危机, en: Second Taiwan Strait Crisis }
+start: "1958-08-23"
+end: "1958-10"
+location: { name: 金门, lat: 24.44, lng: 118.32 }
+summary: >-
+  解放军对金门展开大规模炮击（八二三炮战），试图切断外岛补给。美国派舰艇为国民党军队护航运补，
+  10 月北京宣布"单日打、双日不打"，危机逐渐平息。
+significance: >-
+  炮击最终变成象征性的"政治炮战"，说明双方都把外岛视为维系两岸法律联系的纽带，而非单纯的军事目标。
+background: |-
+  1958 年 8 月 23 日，解放军对金门发动猛烈炮击，并试图封锁海上补给线。美国增派航空母舰和舰艇，为国民党运补船队护航至金门外海，并向台湾提供新式装备。双方在空中和海上多次交火，但美军避免直接进入金门近海。
+
+  10 月起北京先后宣布暂停炮击和"单日打、双日不打"。有研究认为，北京并不希望国民党撤出金门、马祖，因为外岛的存在象征台湾与大陆在法律上的联系。零星的象征性炮击一直持续到 1979 年中美建交。
+keyFacts:
+  - 1958 年 8 月 23 日开始大规模炮击金门
+  - 美国海军为运补船队护航
+  - 10 月北京宣布"单打双不打"
+  - 象征性炮击持续到 1979 年
+tags: [冷战, 台海危机, 军事]
+sources:
+  - { title: "Wikipedia: Second Taiwan Strait Crisis", url: "https://en.wikipedia.org/wiki/Second_Taiwan_Strait_Crisis" }
+  - { title: "Office of the Historian: The Taiwan Strait Crises: 1954–55 and 1958", url: "https://history.state.gov/milestones/1953-1960/taiwan-strait-crises" }

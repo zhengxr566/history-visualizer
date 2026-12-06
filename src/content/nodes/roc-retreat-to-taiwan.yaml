@@ -1,0 +1,21 @@
+kind: event
+title: { zh: 国民政府迁台, en: Retreat of the ROC government to Taiwan }
+start: "1949-12-07"
+location: { name: 台北, lat: 25.04, lng: 121.51 }
+summary: >-
+  国共内战中失利的中华民国政府于 1949 年底迁到台北，中华人民共和国在北京成立。此后两岸分治，各自宣称代表中国，
+  台湾海峡成为事实上的分界线。
+significance: >-
+  内战没有以和约结束，而是以一道海峡分隔两个政府。台海问题的根本结构，就是这场未完成的内战。
+background: |-
+  抗战结束后国共谈判破裂，1946 年全面内战爆发。1948–1949 年辽沈、淮海、平津三大战役后，国民党军队主力瓦解。1949 年 10 月 1 日中华人民共和国宣告成立，12 月 7 日中华民国政府决定迁往台北，一百多万军民随之来台。
+
+  1950 年 3 月蒋介石在台北"复行视事"，以"反攻大陆"为目标；北京则把解放台湾作为完成统一的任务。1949 年 10 月解放军进攻金门失利（古宁头战役），渡海作战的困难加上随后爆发的朝鲜战争，使两岸对峙固定下来。
+keyFacts:
+  - 1949 年 10 月 1 日中华人民共和国成立
+  - 1949 年 12 月 7 日中华民国政府决定迁往台北
+  - 随迁军民一百多万人
+  - 1949 年 10 月古宁头战役，解放军进攻金门失利
+tags: [内战, 两岸关系]
+sources:
+  - { title: "Wikipedia: Retreat of the government of the Republic of China to Taiwan", url: "https://en.wikipedia.org/wiki/Retreat_of_the_government_of_the_Republic_of_China_to_Taiwan" }

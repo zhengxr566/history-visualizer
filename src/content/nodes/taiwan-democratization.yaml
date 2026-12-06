@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 台湾民主化, en: Democratization of Taiwan }
+start: "1987-07-15"
+end: "1996-03-23"
+location: { name: 台北, lat: 25.04, lng: 121.51 }
+summary: >-
+  1987 年台湾解除实施 38 年的戒严，此后开放组党和报禁、国会全面改选，1996 年首次举行总统直选。
+  台湾由一党威权体制转型为多党民主。
+significance: >-
+  民主化改变了台海问题的性质：台湾的前途不再只由国共两党决定，而要经过选民同意，这使"统一"与"现状"的讨论都多了一个民意变量。
+background: |-
+  1980 年代，党外运动和美丽岛事件后的社会压力不断累积。1986 年 9 月民主进步党在党禁尚未解除时宣布成立，蒋经国政府未予取缔；1987 年 7 月 15 日解除戒严，同年开放民众赴大陆探亲，1988 年解除报禁。
+
+  李登辉继任后推动修宪：1991 年终止"动员戡乱时期"，1991–1992 年国民大会和立法院全面改选，1996 年 3 月 23 日首次总统直选，李登辉当选。2000 年民进党的陈水扁当选总统，台湾实现首次政党轮替。与此同时，自认为"台湾人"的民众比例在民调中长期上升。
+keyFacts:
+  - 1987 年 7 月 15 日解除戒严
+  - 1986 年 9 月民进党成立
+  - 1991 年终止动员戡乱时期
+  - 1996 年 3 月 23 日首次总统直选
+tags: [民主化, 台湾]
+sources:
+  - { title: "Wikipedia: Martial law in Taiwan", url: "https://en.wikipedia.org/wiki/Martial_law_in_Taiwan" }
+  - { title: "Wikipedia: 1996 Taiwanese presidential election", url: "https://en.wikipedia.org/wiki/1996_Taiwanese_presidential_election" }

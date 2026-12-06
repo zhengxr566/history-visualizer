@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 中美共同防御条约, en: Sino-American Mutual Defense Treaty }
+start: "1954-12-02"
+end: "1980-01-01"
+location: { name: 华盛顿, lat: 38.9, lng: -77.04 }
+summary: >-
+  美国与台北的中华民国政府签订的军事同盟条约，承诺共同防御台湾和澎湖。1979 年美国与北京建交后宣布终止，
+  条约于 1980 年失效。
+significance: >-
+  它把美国对台湾的安全承诺写成了条约；条约的终止，则迫使美国用国内法（台湾关系法）来替代。
+background: |-
+  条约在第一次台海危机期间签订，1955 年 3 月生效。条约适用范围限于台湾和澎湖，没有明确涵盖金门、马祖等外岛；美方同时通过换文约束国民党政府未经协商不得对大陆采取军事行动，既防共也防止台北把美国拖入战争。
+
+  美军随后在台湾驻军。1978 年底美国宣布与北京建交，按条约规定提前一年通知终止，条约于 1980 年 1 月 1 日失效，美军撤出台湾。
+keyFacts:
+  - 1954 年 12 月 2 日签订，1955 年 3 月生效
+  - 适用范围为台湾和澎湖，未明确涵盖金门、马祖
+  - 美方通过换文限制台北单方面对大陆用兵
+  - 1980 年 1 月 1 日终止
+tags: [冷战, 美国, 同盟]
+sources:
+  - { title: "Wikipedia: Sino-American Mutual Defense Treaty", url: "https://en.wikipedia.org/wiki/Sino-American_Mutual_Defense_Treaty" }

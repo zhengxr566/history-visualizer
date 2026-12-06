@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 佩洛西访台与2022年台海军演, en: 2022 Pelosi visit and PLA exercises }
+start: "2022-08-02"
+end: "2022-08-10"
+location: { name: 台北, lat: 25.04, lng: 121.51 }
+summary: >-
+  美国众议院议长佩洛西访问台湾后，解放军在台湾周边六个区域举行大规模演习，导弹飞越台湾上空，部分落入日本专属经济区。
+  此后解放军军机跨越海峡中线成为常态。
+significance: >-
+  这是 1996 年以来最大规模的台海军演，也是演习"常态化"的起点：此后每逢重大政治事件，解放军都会在台湾周边举行命名演习。
+background: |-
+  2022 年 8 月 2 日至 3 日，佩洛西作为 25 年来访台的最高级别美国官员抵达台北。北京此前多次警告，访问结束后随即宣布在台湾周边设置六个演习区，进行实弹射击和导弹试射，有导弹飞越台湾本岛上空，日本称有 5 枚落入其专属经济区。
+
+  此后解放军在台湾周边的演习越来越频繁并开始命名：2023 年 4 月"联合利剑"、2024 年 5 月赖清德就职后的"联合利剑—2024A"、同年 10 月的"2024B"、2025 年 4 月的"海峡雷霆—2025A"等。军机越过海峡中线也从罕见事件变为日常。
+keyFacts:
+  - 2022 年 8 月 2 日至 3 日佩洛西访台
+  - 解放军在台湾周边设立六个演习区
+  - 日本称 5 枚导弹落入其专属经济区
+  - 此后军机越过海峡中线成为常态
+tags: [军事, 美国, 军演]
+sources:
+  - { title: "Wikipedia: 2022 visit by Nancy Pelosi to Taiwan", url: "https://en.wikipedia.org/wiki/2022_visit_by_Nancy_Pelosi_to_Taiwan" }
+  - { title: "Wikipedia: 2022 Chinese military exercises around Taiwan", url: "https://en.wikipedia.org/wiki/2022_Chinese_military_exercises_around_Taiwan" }

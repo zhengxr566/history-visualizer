@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 马关条约, en: Treaty of Shimonoseki }
+start: "1895-04-17"
+location: { name: 下关, lat: 33.96, lng: 130.94 }
+summary: >-
+  甲午战争后清朝与日本签订的和约，清朝把台湾、澎湖割让给日本。台湾由此进入五十年的日本统治时期，
+  此后与中国大陆走上不同的历史轨迹。
+significance: >-
+  台湾问题的法律叙事几乎都从这里起算：割让、归还与此后的条约安排，构成了各方主权论述的共同起点。
+background: |-
+  1894 年中日因朝鲜问题开战，清朝陆海军接连失败。1895 年 4 月 17 日，李鸿章与伊藤博文在日本下关签订和约：清朝承认朝鲜独立，割让辽东半岛、台湾及澎湖，并支付巨额赔款。辽东半岛随后因俄、德、法"三国干涉"由清朝赎回，台湾则留在日本手中。
+
+  消息传到台湾，部分士绅成立"台湾民主国"试图抵抗，但数月内即被日军平定。日本在台湾推行殖民统治，一方面修建铁路、港口和教育体系，另一方面镇压武装抗日（如 1915 年西来庵事件、1930 年雾社事件）。这五十年让台湾的社会结构和集体记忆与大陆出现明显差异。
+keyFacts:
+  - 1895 年 4 月 17 日在日本下关签订
+  - 清朝割让台湾、澎湖，辽东半岛后经三国干涉赎回
+  - 台湾民主国的抵抗在数月内失败
+  - 台湾此后受日本统治五十年（1895–1945）
+tags: [条约, 日本, 清朝]
+sources:
+  - { title: "Wikipedia: Treaty of Shimonoseki", url: "https://en.wikipedia.org/wiki/Treaty_of_Shimonoseki" }
+  - { title: "Wikipedia: Taiwan under Japanese rule", url: "https://en.wikipedia.org/wiki/Taiwan_under_Japanese_rule" }

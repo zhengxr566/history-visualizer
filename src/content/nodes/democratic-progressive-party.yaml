@@ -1,0 +1,9 @@
+kind: organization
+title: { zh: 民主进步党, en: Democratic Progressive Party (DPP) }
+start: "1986-09-28"
+summary: >-
+  1986 年在党禁尚未解除时成立的政党，源自党外民主运动。2000 年首次执政，2016 年起连续执政。
+  该党强调台湾主体性，不接受"九二共识"，主张台湾前途由台湾人民决定。
+tags: [政党, 台湾]
+sources:
+  - { title: "Wikipedia: Democratic Progressive Party", url: "https://en.wikipedia.org/wiki/Democratic_Progressive_Party" }

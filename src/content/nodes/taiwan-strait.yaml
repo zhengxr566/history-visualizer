@@ -1,0 +1,9 @@
+kind: place
+title: { zh: 台湾海峡, en: Taiwan Strait }
+location: { name: 台湾海峡, lat: 24.0, lng: 119.5 }
+summary: >-
+  分隔台湾与中国大陆福建的海峡，宽约 130 至 180 公里，是东亚南北向航运的主要通道之一。1950 年代美方划定的"海峡中线"曾长期是双方默认的界线，
+  北京 2020 年后公开表示不存在所谓中线。
+tags: [地理, 航运]
+sources:
+  - { title: "Wikipedia: Taiwan Strait", url: "https://en.wikipedia.org/wiki/Taiwan_Strait" }

@@ -1,0 +1,10 @@
+kind: person
+title: { zh: 蒋介石, en: Chiang Kai-shek }
+start: "1887-10-31"
+end: "1975-04-05"
+summary: >-
+  中华民国领导人、国民党总裁。国共内战失利后率政府迁台，在台湾实行长期戒严，以"反攻大陆"为国策，
+  并坚持中华民国是代表全中国的唯一合法政府。
+tags: [国民党, 人物]
+sources:
+  - { title: "Wikipedia: Chiang Kai-shek", url: "https://en.wikipedia.org/wiki/Chiang_Kai-shek" }

@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 正义使命—2025演习, en: Justice Mission-2025 }
+start: "2025-12-29"
+end: "2025-12-30"
+location: { name: 台湾周边海域, lat: 25.6, lng: 121.9 }
+summary: >-
+  解放军东部战区在台湾周边举行的联合演习，重点演练封锁基隆、高雄等港口和实弹射击。演习发生在美国宣布一笔逾 110 亿美元对台军售之后，
+  被视为对封锁行动的一次预演。
+significance: >-
+  演习把重点从"打击"转向"封锁"，并与海警联合行动，显示北京正在练习不必开第一枪就能扼住台湾的方式。
+background: |-
+  2025 年 12 月，美国宣布向台湾出售价值逾 110 亿美元的武器装备。12 月 29 日至 30 日，东部战区举行"正义使命—2025"演习，称重点演练战备警巡、封控重要港口和要域、联合作战等，以震慑"台独"分裂势力和"外部势力干涉"。此前日本首相高市早苗关于台湾有事的国会答辩也引发北京强烈反应。
+
+  据台湾方面统计，12 月 29 日下午解放军舰艇 14 艘、海警船 14 艘、军机 89 架次在台湾周边活动；30 日解放军在台湾北部和西南部海域实弹射击，台方称共发射 27 枚火箭弹，落点接近台湾 24 海里线。民航受到影响，超过十万旅客的行程被打乱。美国国务院呼吁北京停止军事施压。
+keyFacts:
+  - 2025 年 12 月 29 日至 30 日举行
+  - 起因是逾 110 亿美元的美国对台军售
+  - 重点演练封锁基隆、高雄港
+  - 台方称共发射 27 枚火箭弹，超过十万旅客受影响
+tags: [军事, 军演, 封锁]
+sources:
+  - { title: "Wikipedia: Justice Mission-2025", url: "https://en.wikipedia.org/wiki/Justice_Mission-2025" }
+  - { title: "CNN: China stages war games around Taiwan after hitting out at major US arms deal", url: "https://www.cnn.com/2025/12/28/china/china-taiwan-military-drills-hnk-intl" }

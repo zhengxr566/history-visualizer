@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 朝鲜战争, en: Korean War }
+start: "1950-06-25"
+end: "1953-07-27"
+location: { name: 朝鲜半岛, lat: 38.0, lng: 127.0 }
+summary: >-
+  1950 年 6 月朝鲜战争爆发，两天后美国总统杜鲁门下令第七舰队进入台湾海峡，阻止两岸互相进攻。
+  美国对台政策由"放手"转为把台湾纳入冷战防线。
+significance: >-
+  一场发生在朝鲜半岛的战争改变了台湾的命运：美国军事力量进入海峡，使两岸分治从暂时状态变成长期格局。
+background: |-
+  1950 年 1 月，杜鲁门还公开表示美国不会介入台湾问题。6 月 25 日朝鲜战争爆发后，美国重新评估台湾的战略价值，6 月 27 日宣布派第七舰队"中立化"台湾海峡，同时提出台湾地位有待日后确定的说法。中国人民志愿军于 10 月入朝参战，中美在朝鲜半岛直接交战。
+
+  战争使美国把台湾视为西太平洋防线的一环，恢复对台军援，并为 1954 年的共同防御条约铺路。北京则把第七舰队进入海峡视为干涉中国内政。
+keyFacts:
+  - 1950 年 6 月 25 日战争爆发
+  - 6 月 27 日杜鲁门下令第七舰队进入台湾海峡
+  - 1950 年 10 月中国人民志愿军入朝
+  - 1953 年 7 月 27 日签订停战协定
+tags: [冷战, 美国]
+sources:
+  - { title: "Wikipedia: Korean War", url: "https://en.wikipedia.org/wiki/Korean_War" }
+  - { title: "Office of the Historian: The Taiwan Strait Crises: 1954–55 and 1958", url: "https://history.state.gov/milestones/1953-1960/taiwan-strait-crises" }

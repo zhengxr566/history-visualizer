@@ -1,0 +1,24 @@
+kind: event
+title: { zh: 中国海警台湾以东巡逻, en: China Coast Guard patrols east of Taiwan }
+start: "2026-06"
+location: { name: 台湾以东海域, lat: 22.3, lng: 122.3 }
+summary: >-
+  2026 年 6 月起，中国海警开始在台湾东部海域定期巡逻并公开宣传。地方选举后第一个工作日（11 月 30 日），
+  两艘海警船出现在绿岛以东 186 海里和兰屿以东 53 海里处。北京称之为例行执法巡查，台北谴责其违反国际法。
+significance: >-
+  海警以"执法"名义进入台湾以东海域，是在不动用军队的情况下宣示管辖权；台湾官员担心这是在为海上封锁做演练。
+background: |-
+  过去中国海警的活动主要集中在金门周边和台湾海峡。2026 年 6 月以来，海警把巡逻扩展到台湾东部，至少公开宣传了七次。11 月 30 日的巡逻发生在地方选举两天后：台湾海巡署派船监控，海洋委员会副主委宋承恩表示，中国不能通过反复宣称或强行介入取得原本不存在的管辖权；陆委会称此举动摇不了台湾人民对民主制度的坚持。
+
+  同一时期，解放军和海警在 11 月初举行了一次未命名的大规模演习，台湾安全官员称一度集结超过 100 艘船只，形容为"无声的恐吓"；11 月下旬，路透社报道解放军在福建沿海进行数周的登陆演练，测试用民用船只拼接浮桥的方法。12 月 1 日美国国务院表示，北京应停止对台湾的军事、外交和经济施压。
+keyFacts:
+  - 2026 年 6 月起海警在台湾以东定期巡逻，至少公开七次
+  - 11 月 30 日两艘海警船分别位于绿岛以东 186 海里、兰屿以东 53 海里
+  - 北京称"例行执法巡查"，台湾海委会称违反国际法
+  - 12 月 1 日美国国务院呼吁北京停止对台施压
+tags: [灰色地带, 海警, "2026"]
+sources:
+  - { title: "Taipei Times: Government condemns China Coast Guard activity", url: "https://www.taipeitimes.com/News/taiwan/archives/2026/12/01/2003868682" }
+  - { title: "Taipei Times: US urges China to end Taiwan coercion", url: "https://www.taipeitimes.com/News/front/archives/2026/12/03/2003868787" }
+  - { title: "Taipei Times: China drills 'silent intimidation': Taiwan", url: "https://www.taipeitimes.com/News/front/archives/2026/11/14/2003867710" }
+  - { title: "US News (Reuters): Chinese Military Tests New Taiwan Landing Tactics in Coastal Drills", url: "https://www.usnews.com/news/world/articles/2026-11-26/chinese-military-tests-new-taiwan-landing-tactics-in-coastal-drills" }
