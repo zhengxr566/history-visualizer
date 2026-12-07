@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 两伊战争, en: Iran–Iraq War }
+start: "1980-09-22"
+end: "1988-08-20"
+location: { name: 阿巴丹, lat: 30.34, lng: 48.3 }
+summary: >-
+  伊拉克萨达姆政权趁伊朗革命后的混乱入侵伊朗，战争持续近八年，双方伤亡惨重，最终以联合国安理会第 598 号决议停火、边界基本恢复原状告终。
+significance: 战争从陆地蔓延到海上，开启了攻击油轮和航运的"油轮战"，也让伊朗形成了"孤立无援、必须自强"的安全观。
+tags: [伊朗, 伊拉克, 战争]
+sources:
+  - { title: "Wikipedia: Iran–Iraq War", url: "https://en.wikipedia.org/wiki/Iran%E2%80%93Iraq_War" }

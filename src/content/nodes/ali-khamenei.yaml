@@ -1,0 +1,12 @@
+kind: person
+title: { zh: 阿里·哈梅内伊, en: Ali Khamenei }
+start: "1939-04-19"
+end: "2026-02-28"
+location: { name: 德黑兰, lat: 35.69, lng: 51.39 }
+summary: >-
+  1989 年接替霍梅尼成为伊朗最高领袖，执政近 37 年，主导了伊朗的核计划、"抵抗轴心"战略和对美强硬路线。2026 年 2 月 28 日在美以空袭中身亡。
+significance: 伊斯兰共和国历史上在位最久的最高领袖，他的死亡使伊朗在战时经历了权力交接。
+tags: [伊朗, 领导人]
+sources:
+  - { title: "Wikipedia: Ali Khamenei", url: "https://en.wikipedia.org/wiki/Ali_Khamenei" }
+  - { title: "Wikipedia: 2026 Iran war", url: "https://en.wikipedia.org/wiki/2026_Iran_war" }

@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 国际能源署史上最大规模释放储备, en: 2026 IEA emergency stock release }
+start: "2026-03-11"
+location: { name: 巴黎, lat: 48.86, lng: 2.35 }
+summary: >-
+  3 月 11 日，国际能源署 32 个成员国同意集体释放 4 亿桶石油储备，是该机构历史上规模最大的一次。10 月国际能源署称仍有约 1 亿桶尚未交付。
+significance: 1974 年建立的储备机制第一次面对长期而非短期的供应中断；储备能缓冲冲击，却无法替代一条通道。
+tags: [能源安全, 石油储备, "2026"]
+sources:
+  - { title: "IEA: Statement on meeting of IEA member governments on 7 October 2026", url: "https://www.iea.org/news/statement-by-iea-executive-director-on-meeting-of-iea-member-governments-on-7-october-2026" }
+  - { title: "Wikipedia: 2026 Strait of Hormuz crisis", url: "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" }

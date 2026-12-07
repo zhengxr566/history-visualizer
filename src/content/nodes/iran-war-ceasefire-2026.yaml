@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 巴基斯坦斡旋停火与伊斯兰堡谈判, en: 2026 Iran war ceasefire and Islamabad Talks }
+start: "2026-04-08"
+end: "2026-04-12"
+location: { name: 伊斯兰堡, lat: 33.69, lng: 73.05 }
+summary: >-
+  4 月 8 日，在巴基斯坦斡旋下美伊开始为期两周的停火；4 月 11 日至 12 日双方在伊斯兰堡谈判，没有达成协议。
+significance: 第一次停火没有解决海峡问题，谈判破裂直接导致美国转向封锁伊朗港口。
+tags: [外交, 巴基斯坦, "2026"]
+sources:
+  - { title: "Wikipedia: 2026 Iran war ceasefire", url: "https://en.wikipedia.org/wiki/2026_Iran_war_ceasefire" }

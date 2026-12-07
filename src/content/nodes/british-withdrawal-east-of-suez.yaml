@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 英国撤出苏伊士以东, en: British withdrawal from East of Suez }
+start: "1968-01-16"
+end: "1971-12"
+location: { name: 迪拜, lat: 25.27, lng: 55.3 }
+summary: >-
+  1968 年英国工党政府宣布在 1971 年底前撤出苏伊士运河以东的驻军。英国与休战诸国的条约终止，阿联酋于 1971 年 12 月成立，巴林和卡塔尔独立。
+significance: 海湾出现"安全真空"：先由美国支持的伊朗和沙特"双支柱"填补，1979 年后美国自己逐步走到前台。
+tags: [英国, 去殖民化, 海湾]
+sources:
+  - { title: "Wikipedia: East of Suez", url: "https://en.wikipedia.org/wiki/East_of_Suez" }

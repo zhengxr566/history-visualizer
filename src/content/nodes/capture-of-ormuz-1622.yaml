@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 英国与波斯联军夺取霍尔木兹岛, en: Capture of Ormuz (1622) }
+start: "1622"
+location: { name: 霍尔木兹岛, lat: 27.06, lng: 56.46 }
+summary: >-
+  萨法维王朝的阿拔斯一世与英国东印度公司联手，从葡萄牙人手中夺取了霍尔木兹岛要塞，结束了葡萄牙对海峡贸易一个多世纪的控制。
+significance: 第一次显示了霍尔木兹的控制权取决于外部海军与沿岸大国的合作，这个模式此后反复出现。
+tags: [葡萄牙, 萨法维王朝, 英国]
+sources:
+  - { title: "Wikipedia: Capture of Ormuz (1622)", url: "https://en.wikipedia.org/wiki/Capture_of_Ormuz_(1622)" }

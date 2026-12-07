@@ -1,0 +1,10 @@
+kind: organization
+title: { zh: 国际能源署, en: International Energy Agency }
+start: "1974-11-18"
+location: { name: 巴黎, lat: 48.86, lng: 2.35 }
+summary: >-
+  1973 年石油危机后由经合组织国家成立的能源协调机构，要求成员国持有相当于 90 天净进口量的石油储备，并在供应中断时协调集体释放。
+significance: 消费国应对供应冲击的主要工具；它能缓冲短期中断，但储备规模决定了能撑多久。
+tags: [能源安全, 国际组织]
+sources:
+  - { title: "Wikipedia: International Energy Agency", url: "https://en.wikipedia.org/wiki/International_Energy_Agency" }

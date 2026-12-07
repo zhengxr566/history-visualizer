@@ -1,0 +1,18 @@
+kind: concept
+title: { zh: 过境通行权, en: Transit passage }
+start: "1982-12-10"
+summary: >-
+  1982 年《联合国海洋法公约》为国际航行海峡设立的通行制度：所有船舶和飞机都享有连续、快速通过海峡的权利，沿岸国不得阻碍或停止。
+significance: 霍尔木兹的法律之争在于伊朗是否受此约束：伊朗签署但未批准公约，并声明只对缔约国给予这项权利。
+background: |-
+  传统上，船舶穿越他国领海只享有"无害通过"权，沿岸国可以以安全为由暂停。1982 年公约把领海扩大到 12 海里后，许多海峡被完全纳入沿岸国领海，因此公约另设"过境通行"制度，保证国际航行海峡不能被关闭。
+
+  霍尔木兹海峡的航道主要位于阿曼和伊朗领海内。伊朗在签署公约时声明，只有公约缔约国才能享有过境通行权；美国也未批准公约，但认为过境通行已成为习惯国际法，对所有国家都有约束力。双方的分歧正是"伊朗能否合法限制通行"争论的核心。
+keyFacts:
+  - 1982 年 12 月 10 日《联合国海洋法公约》开放签署
+  - 伊朗签署但未批准公约，美国也未批准
+  - 美国主张过境通行已成为习惯国际法
+tags: [海洋法, 国际法]
+sources:
+  - { title: "Wikipedia: Transit passage", url: "https://en.wikipedia.org/wiki/Transit_passage" }
+  - { title: "Wikipedia: United Nations Convention on the Law of the Sea", url: "https://en.wikipedia.org/wiki/United_Nations_Convention_on_the_Law_of_the_Sea" }

@@ -1,0 +1,10 @@
+kind: person
+title: { zh: 穆杰塔巴·哈梅内伊, en: Mojtaba Khamenei }
+location: { name: 德黑兰, lat: 35.69, lng: 51.39 }
+summary: >-
+  阿里·哈梅内伊之子，2026 年 3 月 8 日在战争中被专家会议推举为伊朗第三任最高领袖。
+significance: 战时接班的新领袖，他能否、以及愿意以什么条件与美国达成协议，是海峡能否重开的关键变量之一。
+tags: [伊朗, 领导人, "2026"]
+sources:
+  - { title: "Wikipedia: Mojtaba Khamenei", url: "https://en.wikipedia.org/wiki/Mojtaba_Khamenei" }
+  - { title: "Wikipedia: 2026 Iran war", url: "https://en.wikipedia.org/wiki/2026_Iran_war" }

@@ -1,0 +1,21 @@
+kind: concept
+title: { zh: 卡特主义, en: Carter Doctrine }
+start: "1980-01-23"
+location: { name: 华盛顿, lat: 38.9, lng: -77.04 }
+summary: >-
+  1980 年 1 月美国总统卡特宣布：任何外部势力控制波斯湾地区的企图，都将被视为对美国重大利益的攻击，美国将以包括军事力量在内的一切必要手段予以击退。
+significance: 美国把海湾石油通道正式定义为自己的核心利益，此后的护航、驻军和第五舰队都建立在这一承诺之上。
+background: |-
+  卡特主义是对两件事的回应：伊朗革命让美国失去了地区支柱，1979 年底苏联入侵阿富汗又让华盛顿担心苏联南下逼近海湾。卡特在国情咨文中把海湾石油的自由流动与美国安全直接挂钩。
+
+  这一承诺随后被制度化：美国组建快速部署部队，后来发展为中央司令部；1995 年重建第五舰队，总部设在巴林。冷战结束后，承诺的对象从"外部势力"扩大到地区内部的威胁，伊拉克和伊朗先后成为主要防范对象。
+
+  有观点认为，美国页岩油革命后自身对海湾石油的依赖已大幅下降，这一承诺的成本与收益正在被重新评估；但海湾石油价格仍影响美国国内油价和盟友经济。
+keyFacts:
+  - 1980 年 1 月 23 日在国情咨文中提出
+  - 直接背景是伊朗革命和苏联入侵阿富汗
+  - 美国第五舰队 1995 年重建，总部设在巴林
+tags: [美国, 冷战, 海湾安全]
+sources:
+  - { title: "Wikipedia: Carter Doctrine", url: "https://en.wikipedia.org/wiki/Carter_Doctrine" }
+  - { title: "Wikipedia: United States Fifth Fleet", url: "https://en.wikipedia.org/wiki/United_States_Fifth_Fleet" }

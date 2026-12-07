@@ -1,0 +1,480 @@
+# 专题：霍尔木兹海峡局势——一条水道与四百年的海权
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。mechanisms: political economic military ideological legal geographic technological social
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 地理与外部海权 ──
+  - from: strait-of-hormuz
+    to: chokepoint
+    type: part_of
+    mechanisms: [geographic]
+  - from: strait-of-hormuz
+    to: capture-of-ormuz-1622
+    type: context
+    strength: background
+    mechanisms: [geographic, economic]
+    note: 控制海峡口的岛屿就能向过往贸易征税，这是葡萄牙人和波斯人争夺霍尔木兹岛的原因
+    analysis: >-
+      霍尔木兹岛扼守海峡入口，谁占据它，谁就能对波斯湾与印度洋之间的贸易征税。葡萄牙凭借海军优势占据了一个多世纪，
+      但波斯在陆地上占优，只要找到一支能对抗葡萄牙舰队的海军，就能夺回要塞——英国东印度公司正好提供了这支力量。
+  - from: capture-of-ormuz-1622
+    to: general-maritime-treaty-1820
+    type: precedent
+    strength: background
+    mechanisms: [military, political]
+    note: 外部海权与沿岸力量合作控制海湾通道的模式，在两个世纪后以英国条约体系的形式重现
+    analysis: >-
+      1622 年英国还只是波斯的海上帮手，到 1820 年英国已能直接与海湾南岸的酋长订约、自己主导海上秩序。
+      两者的共同点是：外部海军提供海上力量，沿岸统治者提供陆上基础，海峡的安全取决于双方的利益交换。
+  - from: general-maritime-treaty-1820
+    to: british-withdrawal-east-of-suez
+    type: context
+    strength: background
+    mechanisms: [political, military]
+    note: 英国撤军终结的正是 1820 年开始的条约保护体系
+    analysis: >-
+      一个半世纪里，海湾南岸酋长国的防务和外交由英国负责，海峡安全实际上由英国海军保障。
+      这种安排让当地没有发展出自己的地区安全机制，因此英国一撤，海湾立即面临"由谁来保障"的问题。
+  - from: british-withdrawal-east-of-suez
+    to: iran-seizes-tunbs-abu-musa
+    type: caused
+    strength: direct
+    mechanisms: [military, political, geographic]
+    note: 英国撤离前夕，伊朗趁保护关系结束出兵占领海峡西侧的岛屿
+    analysis: >-
+      这些岛屿原由英国保护下的沙迦和哈伊马角管辖，英国撤离意味着保护关系即将终止。
+      巴列维国王选择在英军撤离、阿联酋成立前两天出兵，造成既成事实；英国没有阻止，因为它希望伊朗承担起海湾安全的角色。
+  - from: british-withdrawal-east-of-suez
+    to: carter-doctrine
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 英国撤出留下的安全真空，最终由美国直接填补
+    analysis: >-
+      英国撤离后，美国起初不愿直接驻军，而是依靠伊朗和沙特"双支柱"维持海湾秩序。
+      1979 年伊朗这根支柱倒下后，美国只能亲自承担安全责任，卡特主义就是这一转变的正式宣言。
+  # ── 石油：海峡成为能源通道 ──
+  - from: oil-discovery-persia-1908
+    to: iranian-coup-1953
+    type: context
+    strength: contributing
+    mechanisms: [economic, political]
+    note: 英国控制的伊朗石油引发国有化之争，最终导致政变
+    analysis: >-
+      英伊石油公司的利润分配长期偏向英国，伊朗民族主义者把石油国有化视为主权问题。
+      摩萨台推动国有化后，英国以封锁伊朗石油出口回应，并与美国策划政变，石油利益由此与外部干预紧密相连。
+  - from: oil-discovery-persia-1908
+    to: oil-crisis-1973
+    type: context
+    strength: background
+    mechanisms: [economic]
+    note: 中东成为世界主要产油区，石油供应才可能被当作政治武器
+    analysis: >-
+      从 1908 年起，中东油田一个接一个被发现，到 1970 年代西方经济已高度依赖海湾石油。
+      依赖越深，产油国减产的杠杆就越大，这是 1973 年禁运能够产生巨大冲击的前提。
+  - from: iranian-coup-1953
+    to: iranian-revolution
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [ideological, political]
+    note: 政变巩固了国王的独裁，也让反对派把国王视为美国的代理人
+    analysis: >-
+      政变后国王在美国支持下巩固了权力，压制了民族主义和左翼力量，宗教界成为少数有组织的反对力量。
+      革命中强烈的反美情绪常被追溯到 1953 年；但也有学者认为，革命的主要原因是 1960—70 年代的经济失衡和政治压制，政变只是远因。
+  - from: oil-crisis-1973
+    to: international-energy-agency
+    type: caused
+    strength: direct
+    mechanisms: [economic, political]
+    note: 石油禁运促使西方消费国建立协调机制和战略储备
+    analysis: >-
+      禁运期间各消费国各自争抢石油，加剧了恐慌。危机后美国推动成立国际能源署，要求成员国持有储备，
+      并在供应中断时协调释放，目的是让产油国的断供无法再造成同样的冲击。
+  - from: oil-crisis-1973
+    to: carter-doctrine
+    type: context
+    strength: background
+    mechanisms: [economic, military]
+    note: 1973 年的经验让美国把海湾石油供应视为国家安全问题
+    analysis: >-
+      1973 年证明了石油供应中断可以重创西方经济。到 1979—1980 年，伊朗革命引发第二次石油危机、苏联入侵阿富汗，
+      美国决定用军事承诺保障海湾石油的流动，而不只依靠外交和储备。
+  # ── 伊朗革命与美伊对抗 ──
+  - from: iranian-revolution
+    to: carter-doctrine
+    type: caused
+    strength: contributing
+    mechanisms: [political, military]
+    note: 美国失去伊朗这根"支柱"后，只能亲自承担海湾安全
+    analysis: >-
+      伊朗原本是美国在海湾的主要依托，革命后变成了敌对国家。几乎同时苏联入侵阿富汗，
+      美国担心海湾出现"真空"被苏联或敌对力量利用，于是把保护海湾石油流动宣布为必要时动武的核心利益。
+  - from: iranian-revolution
+    to: irgc
+    type: led_to
+    strength: direct
+    mechanisms: [military, ideological]
+    note: 新政权建立了独立于正规军的革命卫队，用来保卫革命
+    analysis: >-
+      新政权不信任国王时代的正规军，于是组建了直接对最高领袖负责的革命卫队。
+      两伊战争中革命卫队迅速扩张，并建立了海军力量，形成以快艇、水雷和导弹为核心的不对称作战思路。
+  - from: iranian-revolution
+    to: iran-iraq-war
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 萨达姆认为革命后的伊朗军队混乱、国际孤立，是进攻的好时机
+    analysis: >-
+      革命后伊朗军队遭到清洗，又因人质事件与美国断交，处于孤立状态。萨达姆担心伊朗向伊拉克什叶派输出革命，
+      也想夺取阿拉伯河的控制权，于是判断可以速战速决。结果战争拖了八年。
+  - from: carter-doctrine
+    to: operation-earnest-will
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 护航科威特油轮是卡特主义承诺的第一次大规模兑现
+    analysis: >-
+      卡特主义宣布了美国保护海湾石油流动的决心，油轮战让这一承诺面临考验。
+      美国担心若拒绝科威特的请求，苏联会填补空缺，于是选择换旗护航，把承诺变成了实际的海上存在。
+  # ── 油轮战：最接近"关闭海峡"的先例 ──
+  - from: iran-iraq-war
+    to: tanker-war
+    type: led_to
+    strength: direct
+    mechanisms: [military, economic]
+    note: 陆上战争陷入僵局后，双方转而攻击对方的石油出口
+    analysis: >-
+      陆上战线僵持，伊拉克试图通过打击伊朗的石油收入来削弱其战争能力，并希望把外部大国拖进冲突。
+      伊朗的石油出口完全依赖海湾，而伊拉克可以经陆上管道出口，这种不对称使伊朗只能报复伊拉克的盟友科威特和沙特的航运。
+  - from: irgc
+    to: tanker-war
+    type: involved
+    mechanisms: [military]
+  - from: tanker-war
+    to: operation-earnest-will
+    type: caused
+    strength: direct
+    mechanisms: [military, economic]
+    note: 科威特油轮屡遭袭击，科威特请求外国保护
+    analysis: >-
+      伊朗把科威特视为伊拉克的支持者，其油轮成为主要攻击目标。科威特同时向美苏求助，
+      美国为避免苏联在海湾扩大影响，同意为科威特油轮换旗护航，海上冲突由此国际化。
+  - from: operation-earnest-will
+    to: operation-praying-mantis
+    type: led_to
+    strength: direct
+    mechanisms: [military]
+    note: 护航期间美舰触雷，美国以打击伊朗海上平台和舰艇报复
+    analysis: >-
+      护航让美国海军长期暴露在伊朗水雷和快艇的威胁下。1988 年 4 月"塞缪尔·B·罗伯茨"号触雷，
+      美国在调查确认水雷来自伊朗后发动报复，表明护航行动很容易升级为直接的军事对抗。
+  - from: operation-praying-mantis
+    to: iran-air-655
+    type: context
+    strength: contributing
+    mechanisms: [military]
+    note: 美伊海上冲突造成的高度紧张，是误击客机的背景
+    analysis: >-
+      1988 年美舰与革命卫队快艇频繁交火，"文森斯"号击落客机时正与伊朗快艇交战。
+      高度紧张的交战环境、民航航线与战区重叠，加上识别错误，酿成了这场悲剧。
+  - from: iran-air-655
+    to: tanker-war
+    type: part_of
+    mechanisms: [military]
+  - from: tanker-war
+    to: persian-gulf-crisis-2019
+    type: precedent
+    strength: background
+    mechanisms: [military]
+    note: 袭击油轮、扣船和布雷，延续了油轮战形成的伊朗海上施压手段
+    analysis: >-
+      油轮战让伊朗认识到正面对抗美国海军代价过高，而难以溯源的袭击、扣船和水雷成本低、可否认。
+      2019 年的事件几乎重复了这套做法：施加足够的压力让对手付出代价，同时把冲突控制在全面战争以下。
+  - from: operation-earnest-will
+    to: operation-prosperity-guardian
+    type: precedent
+    strength: background
+    mechanisms: [military]
+    note: 美国牵头为商船护航的模式，三十多年后在红海重现
+    analysis: >-
+      1987 年的护航证明强大海军可以维持航运，但也暴露了它难以防住廉价水雷和导弹。
+      红海的护航行动面临同样的问题，而且对手的武器更便宜、射程更远。
+  # ── 法律与秩序 ──
+  - from: transit-passage
+    to: freedom-of-navigation
+    type: part_of
+    mechanisms: [legal]
+  - from: transit-passage
+    to: hormuz-closure-2026
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [legal]
+    note: 伊朗是否受过境通行制度约束，是关闭海峡是否合法之争的核心
+    analysis: >-
+      伊朗认为自己未批准海洋法公约，过境通行权只适用于缔约国，并在战时援引自卫权；
+      美国等国则认为过境通行已是习惯国际法，任何国家都无权关闭国际航行海峡。法律之争无法裁决，但它决定了各方如何定性"许可通行"和封锁。
+  # ── 核问题与 2019 年危机 ──
+  - from: jcpoa
+    to: persian-gulf-crisis-2019
+    type: context
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 美国退出协议并实施极限施压，伊朗以海上袭击和扣船回应
+    analysis: >-
+      美国退出核协议后力图把伊朗石油出口压到零，伊朗认为自己失去了留在协议内的经济收益。
+      伊朗的回应思路是"要么大家都能出口石油，要么谁都不能"，于是在海湾制造航运风险，让对手和国际市场一起付出代价。
+  - from: persian-gulf-crisis-2019
+    to: hormuz-closure-2026
+    type: precedent
+    strength: contributing
+    mechanisms: [military]
+    note: 2019 年的有限施压是 2026 年全面封锁的预演
+    analysis: >-
+      2019 年伊朗在不宣布关闭海峡的情况下，用有限袭击和扣船提高航运风险，美国也选择不大规模报复。
+      这一经验让伊朗相信海峡是有效的杠杆；2026 年在生存受到威胁时，伊朗把有限施压升级为全面封锁。
+  - from: talara-seizure
+    to: hormuz-closure-2026
+    type: precedent
+    strength: background
+    mechanisms: [military, legal]
+    note: 战前扣船延续了伊朗以控制航运回应压力的做法
+    analysis: >-
+      扣船是伊朗在不开战的情况下展示对航运控制力的常用方式。2025 年 11 月的扣押发生在制裁恢复后，
+      显示伊朗仍把海峡视为对抗压力的工具，三个月后这种控制被扩大为整个海峡的"许可通行"。
+  - from: jcpoa
+    to: twelve-day-war
+    type: context
+    strength: background
+    mechanisms: [political, military]
+    note: 协议瓦解后伊朗浓缩活动扩大，以色列以核计划接近临界为由开战
+    analysis: >-
+      协议失效后伊朗逐步提高浓缩丰度、扩大库存，外交约束消失。以色列认为伊朗的"突破时间"大幅缩短，
+      外交途径已经无效，选择了军事打击；伊朗则认为是美国先违约才导致局面失控。
+  - from: gaza-war-2023
+    to: twelve-day-war
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [military, political]
+    note: 加沙战争引发的多线冲突削弱了伊朗的地区盟友，也让以伊冲突公开化
+    analysis: >-
+      加沙战争后，以色列与真主党、胡塞武装和伊朗本身多次交火，2024 年以伊首次直接互袭。
+      真主党受到重创、叙利亚阿萨德政府倒台，有分析认为这削弱了伊朗的威慑力，使以色列敢于直接打击伊朗本土；也有观点认为核计划本身才是决定性因素。
+  - from: axis-of-resistance
+    to: twelve-day-war
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [military, political]
+    note: 伊朗的"前沿防御"体系在 2024 年后被削弱，本土直接暴露
+    analysis: >-
+      伊朗长期依靠地区盟友在本土之外威慑以色列和美国。2024 年真主党遭重创、阿萨德政府倒台后，这套前沿防御大幅收缩。
+      这在多大程度上促成了以色列直接攻击伊朗，存在不同看法。
+  - from: twelve-day-war
+    to: iran-war-2026
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 十二日战争打破了不直接交战的禁忌，八个月后升级为全面战争
+    analysis: >-
+      2025 年的战争证明美以可以直接打击伊朗本土，而伊朗的报复有限，这降低了再次开战的心理门槛。
+      战后核问题没有解决，制裁恢复、伊朗国内动荡，2026 年 2 月谈判期间局势再度失控，演变为规模更大的战争。
+  - from: jcpoa
+    to: iran-war-2026
+    type: context
+    strength: background
+    mechanisms: [political, legal]
+    note: 核协议失效后没有替代框架，核问题只能在谈判与打击之间摇摆
+    analysis: >-
+      核协议曾是约束伊朗核计划、给予伊朗经济回报的唯一框架。它瓦解后，联合国制裁恢复，
+      各方之间缺少能同时满足安全和经济诉求的安排，危机每次升级都只能靠军事手段或临时谈判处理。
+  # ── 2026 年：战争与海峡关闭 ──
+  - from: ali-khamenei
+    to: iran-war-2026
+    type: involved
+    mechanisms: [political]
+  - from: mojtaba-khamenei
+    to: iran-war-2026
+    type: involved
+    mechanisms: [political]
+  - from: iran-war-2026
+    to: hormuz-closure-2026
+    type: caused
+    strength: direct
+    mechanisms: [military, economic]
+    note: 遭到全面空袭后，伊朗动用了它最大的经济杠杆——关闭海峡
+    analysis: >-
+      伊朗在常规军事上远不如美以，但海峡让它可以把战争的代价转嫁给整个世界经济。
+      通过提高油价和航运风险，伊朗希望让国际社会向美国施压停战，同时为谈判积累筹码。
+  - from: irgc
+    to: hormuz-closure-2026
+    type: involved
+    mechanisms: [military]
+  - from: strait-of-hormuz
+    to: hormuz-closure-2026
+    type: context
+    strength: background
+    mechanisms: [geographic]
+    note: 狭窄的航道和伊朗一侧的岛屿与海岸，使伊朗能够有效封锁海峡
+    analysis: >-
+      深水航道狭窄、紧靠伊朗沿岸和岛屿，伊朗可以用岸基导弹、无人机、快艇和水雷覆盖整个航道。
+      地理决定了即使美国海军占据优势，也很难在短时间内保证商船安全通过。
+  - from: suez-canal-closure-1967
+    to: hormuz-closure-2026
+    type: precedent
+    strength: background
+    mechanisms: [economic, geographic]
+    note: 关键通道长期关闭的先例：世界航运被迫适应，而不是迅速恢复
+    analysis: >-
+      苏伊士运河 1967 年关闭了八年，航运改道好望角，催生了超级油轮。霍尔木兹的不同在于没有真正的替代航线，
+      海湾石油只能部分改走管道，因此长期关闭的冲击更难被市场吸收。
+  - from: red-sea-crisis
+    to: hormuz-closure-2026
+    type: precedent
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 红海危机证明廉价武器可以长期压制一条国际航道，海军护航难以根除威胁
+    analysis: >-
+      胡塞武装用导弹和无人机迫使大量航运绕行，多国护航和空袭都没能完全恢复航运。
+      这一经验显示，即使面对强大海军，沿岸力量也能长期维持对航道的威胁，而伊朗在霍尔木兹拥有更有利的地理条件。
+  - from: hormuz-closure-2026
+    to: qatar-lng-force-majeure-2026
+    type: caused
+    strength: direct
+    mechanisms: [economic]
+    note: 卡塔尔的天然气出口没有替代通道，海峡关闭即意味着停产
+    analysis: >-
+      沙特和阿联酋还可以用管道绕开海峡出口部分原油，卡塔尔的液化天然气却只能装船经海峡运出。
+      船只无法通行、储罐很快装满，生产只能停止，全球天然气市场随之紧张。
+  - from: hormuz-closure-2026
+    to: hormuz-bypass-pipelines
+    type: context
+    strength: contributing
+    mechanisms: [economic, geographic]
+    note: 海峡关闭后，绕行管道成为海湾原油出口的主要出路，但运力有限
+    analysis: >-
+      沙特东西管道和阿联酋哈布尚—富查伊拉管道在危机中满负荷运转，但两条管道合计远不足以替代海峡运量，
+      延布港的装船能力也成为瓶颈。管道减轻了冲击，却无法消除它。
+  - from: hormuz-bypass-pipelines
+    to: bab-el-mandeb
+    type: context
+    strength: contributing
+    mechanisms: [geographic, military]
+    note: 经红海延布港出口的石油又要面对曼德海峡的风险
+    analysis: >-
+      沙特把出口转向红海岸边的延布，但油轮南下仍需经过曼德海峡，那里同样受到胡塞武装的威胁。
+      两个咽喉都被与伊朗关系密切的力量威胁，海湾产油国很难找到完全安全的出口。
+  - from: hormuz-closure-2026
+    to: iea-release-2026
+    type: reaction_to
+    strength: direct
+    mechanisms: [economic]
+    note: 消费国以史上最大规模的储备释放应对供应中断
+    analysis: >-
+      储备机制原本针对数周到数月的短期中断。海峡长期关闭使储备释放只能争取时间，
+      而且随着中断延续，储备会逐步消耗，消费国的缓冲空间越来越小。
+  - from: international-energy-agency
+    to: iea-release-2026
+    type: involved
+    mechanisms: [economic]
+  - from: hormuz-closure-2026
+    to: unsc-resolution-2817
+    type: reaction_to
+    strength: direct
+    mechanisms: [legal, political]
+    note: 安理会谴责阻碍航行，但大国分歧限制了进一步行动
+    analysis: >-
+      决议表达了国际社会对海峡开放的广泛共识，但中俄弃权、随后否决第二份草案，
+      使安理会无法授权强制措施，海峡问题只能留给当事方的谈判和军事行动。
+  - from: iran-war-2026
+    to: iran-war-ceasefire-2026
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 经过五周多的战争，双方在巴基斯坦斡旋下停火
+    analysis: >-
+      战争和海峡关闭给双方都带来了沉重代价：伊朗遭受大规模打击，美国和盟友承受油价飙升。
+      停火是双方都需要的喘息，但海峡和核问题的分歧没有缩小，谈判很快破裂。
+  - from: iran-war-ceasefire-2026
+    to: us-blockade-iran-2026
+    type: caused
+    strength: direct
+    mechanisms: [military, economic]
+    note: 伊斯兰堡谈判失败后，美国转而封锁伊朗港口
+    analysis: >-
+      谈判破裂后，美国没有选择全面恢复空袭或强行打通海峡，而是封锁伊朗港口。
+      这样美国可以在阿曼湾这种对自己有利的海域施压，用切断伊朗石油收入来对抗伊朗切断别国石油出口。
+  - from: hormuz-closure-2026
+    to: us-blockade-iran-2026
+    type: reaction_to
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 封锁是对海峡关闭的"对等"回应
+    analysis: >-
+      伊朗关闭海峡时仍让部分"友好国家"的船只和自己的石油出口通过。美国封锁伊朗港口，
+      就是要让伊朗也承受海峡关闭的代价，从而改变它的成本计算。
+  - from: carter-doctrine
+    to: us-blockade-iran-2026
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 美国保护海湾石油流动的长期承诺，是它在海峡危机中直接动武的依据
+    analysis: >-
+      四十多年来，美国把海湾石油流动视为核心利益，并在海湾长期驻军。这让美国在危机中有现成的基地和兵力可用，
+      但也意味着美国需要承担封锁和护航的成本与风险。
+  - from: us-blockade-iran-2026
+    to: islamabad-memorandum
+    type: context
+    strength: contributing
+    mechanisms: [economic, political]
+    note: 双重封锁的代价迫使双方回到谈判桌，形成"海峡换封锁"的交易
+    analysis: >-
+      海峡关闭和港口封锁让双方都在流血：伊朗失去石油收入，美国和盟友承受高油价。
+      备忘录的结构正好对应这两种杠杆——伊朗开放海峡，美国解除封锁，在此基础上谈判最终协议。
+  - from: islamabad-memorandum
+    to: hormuz-dual-blockade-dec-2026
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 备忘录瓦解后，伊朗把它作为重开海峡条件的参照
+    analysis: >-
+      备忘录失败让双方都更加不信任对方：伊朗认为以色列在黎巴嫩的行动违背了停火精神，美国认为伊朗率先重新关闭海峡。
+      伊朗今天坚持对方先满足条件、再开放海峡，美国则要求伊朗先让步，双方在"谁先迈第一步"上陷入僵局。
+  - from: hormuz-closure-2026
+    to: iran-oman-corridor-2026
+    type: reaction_to
+    strength: contributing
+    mechanisms: [political, geographic]
+    note: 海峡另一侧的沿岸国阿曼试图用双边通道保住部分航运
+    analysis: >-
+      海峡航道很大一部分位于阿曼领海，阿曼又与伊朗保持着长期的对话渠道。
+      临时通道和联合扫雷是一种"双边管理"的尝试，但伊朗坚持这不代表重开海峡，这一渠道也没能扩大。
+  - from: us-blockade-iran-2026
+    to: hormuz-dual-blockade-dec-2026
+    type: led_to
+    strength: direct
+    mechanisms: [military, economic]
+    note: 美军持续拦截突破封锁的船只，"福加斯"号是最新一艘被击瘫的
+    analysis: >-
+      封锁恢复后执行力度不断加强，11 月进一步收紧。对试图突破封锁的船只，美军从勒令改道升级到击瘫，
+      这使封锁本身也成为海上对抗的一部分，与伊朗在海峡的袭击形成对称。
+  - from: hormuz-closure-2026
+    to: hormuz-dual-blockade-dec-2026
+    type: led_to
+    strength: direct
+    mechanisms: [military]
+    note: 伊朗的"许可通行"体系在 12 月以布雷和袭击强化执行
+    analysis: >-
+      伊朗用许可制决定哪些船可以通过，对"未经授权"的船只则以袭击和水雷相威胁。
+      随着谈判停滞，伊朗加大了执行力度，以此提醒各方：没有它的同意，海峡无法恢复正常。
+  - from: tanker-war
+    to: hormuz-dual-blockade-dec-2026
+    type: precedent
+    strength: contributing
+    mechanisms: [military]
+    note: 水雷威胁商船、强国海军护航与扫雷的局面，与 1980 年代的油轮战惊人相似
+    analysis: >-
+      油轮战中伊朗用水雷和快艇对抗美国护航，今天革命卫队同样以水雷和无人艇为主要手段，美军也在打击布雷船只。
+      不同在于：油轮战时伊朗从未宣布关闭海峡，今天伊朗以许可制正式控制通行，美国则同时封锁伊朗港口，对抗的规模和公开程度都大得多。

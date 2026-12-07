@@ -1,0 +1,22 @@
+kind: place
+title: { zh: 霍尔木兹海峡, en: Strait of Hormuz }
+location: { name: 霍尔木兹海峡, lat: 26.57, lng: 56.25 }
+summary: >-
+  连接波斯湾与阿曼湾、阿拉伯海的狭窄水道，北岸是伊朗，南岸是阿曼的穆桑代姆半岛。最窄处约 33 公里，
+  是波斯湾沿岸产油国通往外海的唯一海上出口。
+significance: >-
+  世界上最重要的石油咽喉：海湾产油国几乎没有替代出口，所以谁能威胁这条水道，谁就握有影响全球能源价格的筹码。
+background: |-
+  霍尔木兹海峡最窄处约 33 公里，但可供大型油轮通行的深水航道更窄：进出两条航道各宽约 3 公里，中间隔着缓冲带，而且大部分位于阿曼和伊朗的领海之内。海峡北侧的伊朗沿岸和岛屿居高临下，这让伊朗具备用水雷、快艇和岸基导弹威胁航运的地理条件。
+
+  沙特、伊拉克、科威特、卡塔尔、阿联酋和伊朗本身的石油与液化天然气出口，大部分都要经过这里。美国能源信息署估计，2024 年经海峡运输的石油约占全球石油消费的五分之一，卡塔尔的液化天然气也几乎全部经此出口。替代管道只能分流一部分。
+
+  从 16 世纪的葡萄牙要塞，到 19 世纪英国的海上条约体系，再到冷战后的美军第五舰队，外部海权一直试图掌控这条通道；而伊朗则多次把"关闭海峡"作为对抗制裁和军事压力的威胁。
+keyFacts:
+  - 最窄处约 33 公里，进出航道各宽约 3 公里
+  - 2024 年经海峡运输的石油约占全球消费的五分之一（美国能源信息署估计）
+  - 卡塔尔液化天然气出口几乎全部经过海峡
+tags: [咽喉要道, 能源, 伊朗]
+sources:
+  - { title: "Wikipedia: Strait of Hormuz", url: "https://en.wikipedia.org/wiki/Strait_of_Hormuz" }
+  - { title: "EIA: Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint", url: "https://www.eia.gov/todayinenergy/detail.php?id=65504" }

@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 以伊十二日战争, en: Twelve-Day War }
+start: "2025-06-13"
+end: "2025-06-24"
+location: { name: 福尔多, lat: 34.88, lng: 50.99 }
+summary: >-
+  以色列空袭伊朗核设施和军事指挥层，伊朗以导弹和无人机还击。6 月 22 日美国轰炸福尔多、纳坦兹和伊斯法罕核设施，6 月 24 日双方停火。
+significance: 以伊之间长期的"影子战争"第一次变成公开的国家间战争，美国直接参战，打破了此前避免与伊朗直接交战的惯例。
+background: |-
+  2025 年 6 月 13 日，以色列以伊朗核计划接近临界为由发动空袭，打击核设施、导弹基地，并击杀多名高级将领和核科学家。伊朗向以色列发射数百枚弹道导弹和大量无人机。
+
+  6 月 22 日美国出动 B-2 轰炸机，用钻地弹打击福尔多等核设施。伊朗议会当天表决支持关闭霍尔木兹海峡，但最终决定权在最高国家安全委员会，海峡没有关闭。次日伊朗导弹袭击美国在卡塔尔的乌代德空军基地，事先通报、未造成伤亡，随后在美国斡旋下停火。
+
+  打击对伊朗核计划的破坏程度存在争议。战后伊朗限制与国际原子能机构合作，英法德随后启动快速恢复制裁机制。
+keyFacts:
+  - 2025 年 6 月 13 日以色列发动空袭
+  - 6 月 22 日美国轰炸福尔多、纳坦兹和伊斯法罕
+  - 伊朗议会当天表决支持关闭海峡，但未付诸实施
+  - 6 月 24 日停火
+tags: [伊朗, 以色列, 美国, 核问题]
+sources:
+  - { title: "Wikipedia: Twelve-Day War", url: "https://en.wikipedia.org/wiki/Twelve-Day_War" }
+  - { title: "Wikipedia: 2025 United States strikes on Iranian nuclear sites", url: "https://en.wikipedia.org/wiki/2025_United_States_strikes_on_Iranian_nuclear_sites" }

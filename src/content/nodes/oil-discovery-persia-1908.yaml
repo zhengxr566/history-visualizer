@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 波斯发现石油, en: Discovery of oil at Masjed Soleyman }
+start: "1908-05-26"
+location: { name: 马斯吉德苏莱曼, lat: 31.94, lng: 49.3 }
+summary: >-
+  英国人达西资助的勘探队在波斯西南部的马斯吉德苏莱曼钻出大油田，次年成立英波石油公司（后来的英国石油公司 BP）。
+significance: 中东石油时代的开端；海湾从贸易通道变成了能源通道，海峡的战略地位由此根本改变。
+tags: [石油, 伊朗, 英国]
+sources:
+  - { title: "Wikipedia: Masjed Soleyman", url: "https://en.wikipedia.org/wiki/Masjed_Soleyman" }
+  - { title: "Wikipedia: Anglo-Persian Oil Company", url: "https://en.wikipedia.org/wiki/Anglo-Persian_Oil_Company" }

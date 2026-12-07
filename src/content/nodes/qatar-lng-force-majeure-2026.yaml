@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 卡塔尔液化天然气停产, en: QatarEnergy LNG force majeure }
+start: "2026-03-02"
+location: { name: 拉斯拉凡, lat: 25.9, lng: 51.53 }
+summary: >-
+  海峡关闭后，卡塔尔能源公司于 3 月 2 日停止液化天然气生产，3 月 4 日宣布不可抗力。卡塔尔是全球最大的液化天然气出口国之一，出口几乎全部要经过海峡。
+significance: 说明霍尔木兹不只是石油通道：欧洲和亚洲的天然气市场同样暴露在海峡风险之下。
+tags: [天然气, 卡塔尔, "2026"]
+sources:
+  - { title: "Wikipedia: 2026 Strait of Hormuz crisis", url: "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" }

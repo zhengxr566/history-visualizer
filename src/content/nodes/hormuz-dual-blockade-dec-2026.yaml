@@ -1,0 +1,28 @@
+kind: event
+title: { zh: 霍尔木兹"双重封锁"：油轮触雷与美军击瘫油轮, en: "Hormuz dual blockade: tanker mine strikes and the Fogas strike" }
+start: "2026-12-02"
+end: "2026-12-06"
+location: { name: 霍尔木兹海峡东口, lat: 26.2, lng: 56.7 }
+summary: >-
+  12 月 2 日以来，伊朗革命卫队称已有多艘油轮在海峡触雷起火，理由是它们走了"未经授权"的航线或关闭了定位信号，这些说法未获独立证实。
+  12 月 6 日，美军飞机在阿曼湾击瘫试图突破对伊封锁的油轮"福加斯"号。同一周，伊朗重申海峡在其"七项条件"满足前保持关闭。
+significance: >-
+  一天之内两种封锁同时出手：伊朗封锁别国的船出海峡，美国封锁伊朗自己的油出海。双方都想用对方的经济损失换谈判筹码，代价由全球航运承担。
+background: |-
+  自 2026 年 2 月底战争爆发以来，伊朗把海峡变成一道"许可制"关口：友好国家的船只可以获准通过，其余船只面临袭击。11 月以来袭击明显增多，联合海事信息中心统计，11 月 1 日至 29 日共有 17 艘船遭到攻击。12 月初，革命卫队声称多艘油轮触雷起火，美国未予证实，各方报道的船只数目也不一致。美军则在 11 月 29 日和 12 月 3 日先后宣布摧毁了正在布雷的伊朗无人艇。
+
+  另一边，美国自 4 月起封锁伊朗港口，7 月恢复后持续至今。12 月 6 日，美国中央司令部称，"福加斯"号在驶离伊朗港口时无视警告，被美军飞机以精确弹药击瘫，船员无人受伤。据中央司令部统计，封锁恢复以来已有 166 艘船被勒令改道、7 艘被击瘫。
+
+  外交上，伊朗最高国家安全委员会秘书 12 月 4 日表示，海峡在七项条件全部满足前不会重开；外长阿拉格齐则提出"两天方案"：美国第一天满足条件，伊朗第二天开放海峡。卡塔尔是主要调解方，但尚无正式谈判日程。
+keyFacts:
+  - 革命卫队称 12 月 2 日以来多艘油轮触雷，美方未证实
+  - 12 月 6 日美军在阿曼湾击瘫突破封锁的"福加斯"号
+  - 据美国中央司令部，封锁恢复以来 166 艘船被勒令改道、7 艘被击瘫
+  - 联合海事信息中心统计，11 月有 17 艘船遭攻击
+tags: [霍尔木兹, 封锁, 水雷, "2026"]
+sources:
+  - { title: "Al Jazeera: Five oil tankers catch fire in Strait of Hormuz, IRGC Navy says", url: "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says" }
+  - { title: "Times of Israel: US military says it struck tanker in Gulf of Oman that tried to break blockade on Iran", url: "https://www.timesofisrael.com/liveblog_entry/us-military-says-it-struck-tanker-in-gulf-of-oman-that-tried-to-break-blockade-on-iran/" }
+  - { title: "News on AIR: Iran sets 7 conditions for reopening Strait of Hormuz", url: "https://newsonair.gov.in/iran-sets-7-conditions-for-reopening-strait-of-hormuz-resuming-talks-with-us/" }
+  - { title: "CGTN: Iran signals openness to talks with US amid Strait of Hormuz tensions", url: "https://news.cgtn.com/news/2026-12-06/Iran-signals-openness-to-talks-with-US-amid-Strait-of-Hormuz-tensions-1SE3MAxy8cU/p.html" }
+  - { title: "Wikipedia: 2026 Iran war", url: "https://en.wikipedia.org/wiki/2026_Iran_war" }

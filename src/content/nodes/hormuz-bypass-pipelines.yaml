@@ -1,0 +1,11 @@
+kind: concept
+title: { zh: 绕开霍尔木兹的输油管道, en: Hormuz bypass pipelines }
+location: { name: 富查伊拉, lat: 25.13, lng: 56.33 }
+summary: >-
+  沙特的东西输油管道（通往红海岸边的延布）和阿联酋的哈布尚—富查伊拉管道（通往阿曼湾）可以绕开海峡出口原油，但运力只占经海峡运量的一部分。
+significance: 管道是海湾国家对冲海峡风险的主要办法，但运力有限；而且延布出口又要经过曼德海峡，等于把风险转移到另一个咽喉。
+tags: [管道, 能源, 沙特, 阿联酋]
+sources:
+  - { title: "Wikipedia: East–West Crude Oil Pipeline", url: "https://en.wikipedia.org/wiki/East%E2%80%93West_Crude_Oil_Pipeline" }
+  - { title: "Wikipedia: Habshan–Fujairah oil pipeline", url: "https://en.wikipedia.org/wiki/Habshan%E2%80%93Fujairah_oil_pipeline" }
+  - { title: "EIA: Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint", url: "https://www.eia.gov/todayinenergy/detail.php?id=65504" }

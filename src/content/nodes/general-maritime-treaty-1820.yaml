@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 1820 年《总海事条约》, en: General Maritime Treaty of 1820 }
+start: "1820"
+location: { name: 哈伊马角, lat: 25.79, lng: 55.94 }
+summary: >-
+  英国在远征海湾南岸后与当地酋长签订条约，以打击"海盗"为名建立海上秩序。此后的一系列条约把这些酋长国纳入英国保护体系，被称为"休战诸国"。
+significance: 英国主导海湾安全一个半世纪的起点；今天阿联酋等国的边界和对外关系格局都可追溯到这一体系。
+tags: [英国, 殖民, 海湾]
+sources:
+  - { title: "Wikipedia: General Maritime Treaty of 1820", url: "https://en.wikipedia.org/wiki/General_Maritime_Treaty_of_1820" }

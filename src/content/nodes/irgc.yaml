@@ -1,0 +1,15 @@
+kind: organization
+title: { zh: 伊斯兰革命卫队, en: Islamic Revolutionary Guard Corps }
+start: "1979-05-05"
+location: { name: 德黑兰, lat: 35.69, lng: 51.39 }
+summary: >-
+  伊朗革命后建立的武装力量，与正规军并行，直接对最高领袖负责。其海军负责波斯湾和海峡方向，以快艇、水雷和岸基导弹为主要手段。
+significance: 伊朗在海峡施压的主要执行者；它的"不对称"海上战术是为了抵消美国海军在常规力量上的绝对优势。
+keyFacts:
+  - 直接对最高领袖负责，与正规军并行
+  - 革命卫队海军负责波斯湾和霍尔木兹海峡方向
+  - 2019 年被美国列为外国恐怖组织
+tags: [伊朗, 军事]
+sources:
+  - { title: "Wikipedia: Islamic Revolutionary Guard Corps", url: "https://en.wikipedia.org/wiki/Islamic_Revolutionary_Guard_Corps" }
+  - { title: "Wikipedia: Islamic Revolutionary Guard Corps Navy", url: "https://en.wikipedia.org/wiki/Islamic_Revolutionary_Guard_Corps_Navy" }

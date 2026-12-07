@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 联合国安理会第 2817 号决议, en: UN Security Council Resolution 2817 }
+start: "2026-03-11"
+location: { name: 纽约联合国总部, lat: 40.75, lng: -73.97 }
+summary: >-
+  由巴林提出的决议以 13 票赞成、中俄弃权通过，谴责伊朗对海湾国家的袭击和任何阻碍霍尔木兹航行的行为。4 月 7 日巴林的第二份决议草案被中俄否决。
+significance: 国际社会在"海峡应该开放"上有广泛共识，但大国分歧让安理会无法授权进一步行动。
+tags: [联合国, 国际法, "2026"]
+sources:
+  - { title: "Wikipedia: United Nations Security Council Resolution 2817", url: "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_2817" }

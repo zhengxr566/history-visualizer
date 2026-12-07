@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 伊朗—阿曼临时通道, en: Iran–Oman temporary Hormuz corridor }
+start: "2026-08-26"
+location: { name: 穆桑代姆半岛, lat: 26.2, lng: 56.25 }
+summary: >-
+  伊朗与阿曼商定在海峡开辟一条临时航道并联合扫雷。伊朗强调这不是重新开放海峡；此后这一渠道再无明显进展。
+significance: 海峡另一侧的沿岸国阿曼试图用双边安排保住部分航运，显示"许可通行"正在变成一种事实上的新秩序。
+tags: [阿曼, 外交, "2026"]
+sources:
+  - { title: "Al Jazeera: Iran, Oman agree new temporary Hormuz route", url: "https://www.aljazeera.com/economy/2026/8/26/top-official-says-iran-oman-have-agreed-new-temporary-hormuz-route" }

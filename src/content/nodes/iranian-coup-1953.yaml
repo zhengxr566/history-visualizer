@@ -1,0 +1,13 @@
+kind: event
+title: { zh: 1953 年伊朗政变, en: 1953 Iranian coup d'état }
+start: "1953-08-19"
+location: { name: 德黑兰, lat: 35.69, lng: 51.39 }
+summary: >-
+  伊朗首相摩萨台在 1951 年推动石油国有化后，被美国中央情报局和英国情报机构支持的政变推翻，巴列维国王的权力得到巩固。
+significance: 石油利益与外部干预的结合，在伊朗留下深刻的反西方记忆，是理解 1979 年革命和此后伊美敌对的关键背景。
+keyFacts:
+  - 1951 年伊朗议会通过石油国有化，引发与英国的"阿巴丹危机"
+  - 美国 2013 年解密的文件正式承认中央情报局参与政变
+tags: [伊朗, 冷战, 石油]
+sources:
+  - { title: "Wikipedia: 1953 Iranian coup d'état", url: "https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat" }

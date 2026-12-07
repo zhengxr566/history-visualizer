@@ -1,0 +1,25 @@
+kind: event
+title: { zh: 2026 年霍尔木兹海峡危机, en: 2026 Strait of Hormuz crisis }
+start: "2026-02-28"
+location: { name: 霍尔木兹海峡, lat: 26.57, lng: 56.25 }
+summary: >-
+  战争爆发当天，革命卫队通过无线电警告船只禁止通行，3 月 4 日伊朗宣布海峡"关闭"，此后改为只放行"友好国家"船只的许可制。
+  商船通行量骤降，国际油价一度突破每桶 120 美元，卡塔尔液化天然气停产。
+significance: >-
+  伊朗几十年来的"关闭海峡"威胁第一次真正实施。它证明了一个沿岸国可以用水雷、导弹和许可制让全球最重要的能源通道长期瘫痪，而海军优势并不能迅速恢复航运。
+background: |-
+  2 月 28 日空袭开始后，革命卫队随即宣布禁止通行，通行量当天下降约七成。3 月 4 日伊朗正式宣布关闭海峡，之后逐步允许部分"友好国家"的船只通过，例如 4 月有马来西亚船只获准通行。6 月《伊斯兰堡备忘录》一度约定免费开放海峡 60 天，但伊朗在 6 月 20 日以以色列空袭黎巴嫩为由再次关闭。8 月伊朗与阿曼商定了一条临时通道并联合扫雷，但伊朗强调这不等于重新开放。
+
+  不同统计口径给出的通行量差异很大：国际货币基金组织 PortWatch 基于船舶定位信号的数据显示，11 月日均通行仅约 3 艘次，而战前约为 60 多艘次；英国海上贸易行动办公室的统计和能源咨询公司的油流估算则高得多。差异主要来自大量船只关闭定位信号航行。
+
+  冲击迅速传导到全球：布伦特原油 3 月初突破每桶 100 美元，4 月 30 日盘中最高约 126 美元；卡塔尔能源公司 3 月停产液化天然气并宣布不可抗力，科威特、伊拉克等国也相继宣布不可抗力。
+keyFacts:
+  - 3 月 4 日伊朗宣布关闭海峡，此后实行"友好国家"许可制
+  - 布伦特原油 4 月 30 日盘中最高约 126 美元
+  - 卡塔尔能源公司 3 月停产液化天然气并宣布不可抗力
+  - 船舶定位数据显示 11 月日均通行约 3 艘次，不同统计口径差异很大
+tags: [霍尔木兹, 能源, 航运, "2026"]
+sources:
+  - { title: "Wikipedia: 2026 Strait of Hormuz crisis", url: "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" }
+  - { title: "Euronews: Oil temporarily surges above $126 per barrel", url: "https://www.euronews.com/2026/04/30/oil-temporarily-surges-above-126-per-barrel-as-us-iran-conflict-seemingly-intensifies" }
+  - { title: "Al Jazeera: Iran, Oman agree new temporary Hormuz route", url: "https://www.aljazeera.com/economy/2026/8/26/top-official-says-iran-oman-have-agreed-new-temporary-hormuz-route" }

@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 伊朗航空 655 号班机被击落, en: Iran Air Flight 655 }
+start: "1988-07-03"
+location: { name: 格什姆岛附近海峡上空, lat: 26.67, lng: 56.04 }
+summary: >-
+  美国巡洋舰"文森斯"号在霍尔木兹海峡上空误击一架伊朗民航客机，机上 290 人全部遇难。美国表示遗憾并在 1996 年向遇难者家属赔偿，但未正式道歉。
+significance: 这场悲剧加深了伊朗对美国的敌意，也促使伊朗领导层在一个多月后接受停火，结束两伊战争。
+tags: [伊朗, 美国, 民航]
+sources:
+  - { title: "Wikipedia: Iran Air Flight 655", url: "https://en.wikipedia.org/wiki/Iran_Air_Flight_655" }

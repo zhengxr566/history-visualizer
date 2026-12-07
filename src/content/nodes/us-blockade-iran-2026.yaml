@@ -1,0 +1,19 @@
+kind: event
+title: { zh: 美国海上封锁伊朗, en: 2026 United States naval blockade of Iran }
+start: "2026-04-13"
+location: { name: 阿曼湾, lat: 24.6, lng: 58.6 }
+summary: >-
+  伊斯兰堡谈判失败后，美国从 4 月 13 日起封锁伊朗港口，拦截进出伊朗的船只。封锁在《伊斯兰堡备忘录》期间暂停，7 月 14 日恢复，11 月 20 日进一步加强。
+significance: 美国用"封锁对封锁"回应海峡关闭：不去强行打通海峡，而是切断伊朗自己的石油收入，逼伊朗先让步。
+background: |-
+  美国曾在 5 月初尝试为商船护航驶出海湾（"自由计划行动"），但仅两天就暂停。相比强行打通海峡，封锁伊朗港口的成本和风险更低：美国海军在阿曼湾和阿拉伯海拦截船只，不必进入伊朗火力覆盖最密集的海峡内部。
+
+  封锁的第一阶段何时结束，各方资料说法不一。7 月 13 日特朗普宣布恢复封锁，次日生效，11 月 20 日进一步加强。据美国中央司令部统计，封锁恢复以来已有 166 艘船被勒令改道、7 艘被击瘫，2026 年被阻止的伊朗原油出口价值超过 350 亿美元。伊朗则把解除封锁列为重开海峡的条件之一。
+keyFacts:
+  - 2026 年 4 月 13 日开始，7 月 14 日恢复
+  - 5 月初的商船护航行动仅持续两天即暂停
+  - 据美国中央司令部，封锁恢复以来 166 艘船被勒令改道、7 艘被击瘫
+tags: [美国, 封锁, 伊朗, "2026"]
+sources:
+  - { title: "Wikipedia: 2026 United States naval blockade of Iran", url: "https://en.wikipedia.org/wiki/2026_United_States_naval_blockade_of_Iran" }
+  - { title: "Times of Israel: US military says it struck tanker in Gulf of Oman that tried to break blockade on Iran", url: "https://www.timesofisrael.com/liveblog_entry/us-military-says-it-struck-tanker-in-gulf-of-oman-that-tried-to-break-blockade-on-iran/" }

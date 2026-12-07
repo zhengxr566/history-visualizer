@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 螳螂行动, en: Operation Praying Mantis }
+start: "1988-04-18"
+location: { name: 波斯湾南部, lat: 26.3, lng: 53.5 }
+summary: >-
+  美国护卫舰"塞缪尔·B·罗伯茨"号触雷受重创后，美国海军攻击伊朗的海上石油平台和舰艇，击沉、击伤多艘伊朗舰船，是二战后美国最大规模的水面海战。
+significance: 证明伊朗正面对抗美国海军会付出沉重代价，此后伊朗更倚重难以溯源的不对称手段。
+tags: [美国, 伊朗, 海战]
+sources:
+  - { title: "Wikipedia: Operation Praying Mantis", url: "https://en.wikipedia.org/wiki/Operation_Praying_Mantis" }

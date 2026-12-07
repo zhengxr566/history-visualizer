@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 伊朗扣押油轮"塔拉拉"号, en: Iranian seizure of the tanker Talara }
+start: "2025-11-14"
+end: "2025-11-19"
+location: { name: 豪尔费坎外海, lat: 25.34, lng: 56.45 }
+summary: >-
+  革命卫队在阿联酋豪尔费坎外海扣押马绍尔群岛籍油轮"塔拉拉"号，卸下货物后于 11 月 19 日放行。
+significance: 战争爆发前三个月的扣船，延续了伊朗以扣押商船回应压力的一贯做法。
+tags: [油轮, 伊朗]
+sources:
+  - { title: "Wikipedia: Iranian seizure of the tanker Talara", url: "https://en.wikipedia.org/wiki/Iranian_seizure_of_the_tanker_Talara" }
