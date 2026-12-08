@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 日韩合并, en: Japan–Korea Annexation }
+start: "1910-08-29"
+end: "1945-08-15"
+location: { name: 汉城, lat: 37.57, lng: 126.98 }
+summary: >-
+  日本在 1905 年把大韩帝国变为保护国后，1910 年通过《日韩合并条约》将其吞并，此后对朝鲜半岛实行 35 年殖民统治，直到 1945 年日本战败。
+significance: 殖民统治终结的方式——不是由朝鲜人自己完成，而是随日本战败、由美苏分区受降——直接埋下了半岛分裂的伏笔。
+background: |-
+  1895 年甲午战争后，清朝在《马关条约》中承认朝鲜"独立"，实际上退出了对朝鲜的宗主地位；1905 年日俄战争后，日本迫使大韩帝国签订保护条约，1910 年正式吞并。
+
+  殖民统治期间，日本推行同化政策，后期强制改用日式姓名、动员劳工和"慰安妇"。独立运动分化为多条路线：上海的临时政府、中国东北和苏联境内的武装抗日、国内的民族主义和共产主义团体。这些分化的力量在 1945 年后分别得到美苏支持，成为南北两个政权的源头。
+
+  殖民统治的历史至今仍是韩日关系中的敏感问题，强征劳工和"慰安妇"问题多次引发外交争端。
+keyFacts:
+  - 1905 年成为日本保护国，1910 年 8 月正式被吞并
+  - 殖民统治持续 35 年，1945 年 8 月 15 日结束
+  - 独立运动分化为民族主义与共产主义等不同路线
+tags: [殖民, 日本, 朝鲜半岛]
+sources:
+  - { title: "Wikipedia: Japan–Korea Treaty of 1910", url: "https://en.wikipedia.org/wiki/Japan%E2%80%93Korea_Treaty_of_1910" }
+  - { title: "Wikipedia: Korea under Japanese rule", url: "https://en.wikipedia.org/wiki/Korea_under_Japanese_rule" }

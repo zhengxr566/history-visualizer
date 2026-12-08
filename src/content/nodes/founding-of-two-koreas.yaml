@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 南北分别建国, en: Establishment of the two Korean states }
+start: "1948-08-15"
+end: "1948-09-09"
+location: { name: 首尔, lat: 37.57, lng: 126.98 }
+summary: >-
+  1948 年 5 月南方在联合国监督下单独选举，8 月 15 日大韩民国成立，李承晚任总统；9 月 9 日北方成立朝鲜民主主义人民共和国，金日成任首相。两个政权都宣称代表整个朝鲜半岛。
+significance: 两个都自认唯一合法、都以统一为目标的国家同时出现，使分裂从占领状态变成了政权之间的零和竞争，两年后爆发战争。
+tags: [冷战, 朝鲜半岛, 建国]
+sources:
+  - { title: "Wikipedia: Division of Korea", url: "https://en.wikipedia.org/wiki/Division_of_Korea" }
+  - { title: "Wikipedia: First Republic of Korea", url: "https://en.wikipedia.org/wiki/First_Republic_of_Korea" }

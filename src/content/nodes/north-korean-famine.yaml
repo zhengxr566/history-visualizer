@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 朝鲜"苦难的行军"大饥荒, en: North Korean famine }
+start: "1994"
+end: "1998"
+location: { name: 咸镜道, lat: 41.0, lng: 129.5 }
+summary: >-
+  苏联解体后援助和优惠贸易中断，加上洪灾和计划经济崩溃，朝鲜在 1990 年代中后期发生大饥荒。死亡人数的估计差异很大，从数十万到数百万不等。
+significance: 饥荒让朝鲜经济体制事实上瓦解，民间市场兴起；也让朝鲜领导层认定，在失去苏联保护后只有核武器能保证政权生存。
+tags: [朝鲜, 饥荒, 后冷战]
+sources:
+  - { title: "Wikipedia: North Korean famine", url: "https://en.wikipedia.org/wiki/North_Korean_famine" }

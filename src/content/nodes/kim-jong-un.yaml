@@ -1,0 +1,9 @@
+kind: person
+title: { zh: 金正恩, en: Kim Jong Un }
+location: { name: 平壤, lat: 39.03, lng: 125.75 }
+summary: >-
+  金日成之孙、金正日之子，2011 年 12 月金正日去世后成为朝鲜最高领导人。在任期间大幅推进核武器和导弹开发，2018—2019 年与美韩领导人多次会晤，2023 年底宣布南北是"两个敌对国家"。
+significance: 他把核武器从谈判筹码变成写进宪法的国家地位，并在外交上从对美谈判转向与俄罗斯结盟。
+tags: [朝鲜, 领导人]
+sources:
+  - { title: "Wikipedia: Kim Jong Un", url: "https://en.wikipedia.org/wiki/Kim_Jong_Un" }

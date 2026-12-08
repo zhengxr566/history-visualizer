@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 南北基本协议书, en: Inter-Korean Basic Agreement }
+start: "1991-12-13"
+location: { name: 首尔, lat: 37.57, lng: 126.98 }
+summary: >-
+  1991 年 9 月南北同时加入联合国，12 月签订《关于南北和解、互不侵犯和交流合作的协议书》，把南北关系定义为"迈向统一过程中暂时形成的特殊关系"，而不是国与国关系。
+significance: 南北关系"特殊关系"定位的法律基础；2023 年底朝鲜宣布南北是"两个敌对国家"，正是在推翻这一定位。
+tags: [南北关系, 联合国]
+sources:
+  - { title: "Wikipedia: South-North Basic Agreement", url: "https://en.wikipedia.org/wiki/South-North_Basic_Agreement" }

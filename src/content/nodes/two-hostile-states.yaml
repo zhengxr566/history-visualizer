@@ -1,0 +1,23 @@
+kind: concept
+title: { zh: "两个敌对国家论", en: Two hostile states doctrine }
+start: "2023-12"
+location: { name: 平壤, lat: 39.03, lng: 125.75 }
+summary: >-
+  2023 年底金正恩宣布，南北关系已是"两个相互敌对的国家"之间的关系，放弃统一目标。2024 年朝鲜拆除象征统一的设施、炸毁南北连接道路，并修宪把韩国定义为"敌对国家"；2026 年新宪法删除了所有关于统一的表述。
+significance: >-
+  朝鲜放弃了七十多年来"一个民族、终将统一"的官方叙事，这是半岛分裂史上最根本的转向：南北关系从"特殊关系"变成了敌对的国与国关系。
+background: |-
+  1972 年七四共同声明和 1991 年南北基本协议书都把南北关系定义为"迈向统一过程中的特殊关系"。2023 年 12 月底的劳动党全会上，金正恩宣布这一定位已经终结，称与以吸收统一为目标的韩国无法实现统一。2024 年 1 月，他在最高人民会议上要求修宪，把韩国定为"头号敌对国"。
+
+  此后朝鲜拆除了平壤的祖国统一三大宪章纪念碑，撤销了负责南北关系的机构，2024 年 10 月炸毁京义线和东海线的南北连接道路和铁路，并宣布宪法已把韩国定义为敌对国家。2026 年 2 月劳动党九大重申这一路线；3 月最高人民会议通过的新宪法删除了所有统一相关表述，并首次加入领土条款。
+
+  分析人士对这一转向的动机看法不一：有人认为是朝鲜在核武装后不再需要统一叙事，以"两国论"阻断韩国文化和信息的影响；也有人认为是为了在法律上为可能的对韩使用核武器扫清障碍。
+keyFacts:
+  - 2023 年 12 月底劳动党全会上提出
+  - 2024 年 10 月炸毁南北连接道路和铁路，宪法把韩国定为敌对国家
+  - 2026 年新宪法删除所有统一表述，并首次加入领土条款
+tags: [朝鲜, 南北关系, 统一]
+sources:
+  - { title: "NBC News: North Korea calls South Korea a hostile state in constitution change", url: "https://www.nbcnews.com/news/world/north-korea-calls-south-korea-hostile-state-constitution-change-rcna175865" }
+  - { title: "Wikipedia: Bombing of the North-South Joint Railway and Highway", url: "https://en.wikipedia.org/wiki/Bombing_of_the_North-South_Joint_Railway_and_Highway" }
+  - { title: "Korea Times: N. Korea's revised constitution defines territory, drops reunification references", url: "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260506/n-koreas-revised-constitution-defines-territory-drops-reunification-references" }

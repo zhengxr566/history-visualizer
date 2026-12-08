@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 七四南北共同声明, en: July 4 South–North Joint Communiqué }
+start: "1972-07-04"
+location: { name: 首尔, lat: 37.57, lng: 126.98 }
+summary: >-
+  南北双方在中美和解的背景下秘密接触后发表的第一份共同声明，提出"自主、和平、民族大团结"的统一三原则。不久后双方都以此为契机强化各自的集权体制。
+significance: 南北第一次承认需要对话；它的统一三原则至今仍被双方引用，但也显示南北对话常常受制于大国关系和国内政治。
+tags: [南北关系, 冷战]
+sources:
+  - { title: "Wikipedia: July 4 South–North Joint Statement", url: "https://en.wikipedia.org/wiki/July_4_South%E2%80%93North_Joint_Statement" }

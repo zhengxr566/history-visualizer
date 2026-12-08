@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 天安舰事件与延坪岛炮击, en: ROKS Cheonan sinking and Bombardment of Yeonpyeong }
+start: "2010-03-26"
+end: "2010-11-23"
+location: { name: 延坪岛, lat: 37.67, lng: 125.7 }
+summary: >-
+  2010 年 3 月韩国海军"天安"号在西海（黄海）沉没，46 名官兵遇难，韩国主导的国际调查认定为朝鲜鱼雷所致，朝鲜否认。11 月朝鲜炮击延坪岛，造成军民伤亡。
+significance: 停战后南北之间最严重的军事冲突之一，显示西海"北方界限线"一带是最容易擦枪走火的地方。
+tags: [南北关系, 军事冲突]
+sources:
+  - { title: "Wikipedia: ROKS Cheonan sinking", url: "https://en.wikipedia.org/wiki/ROKS_Cheonan_sinking" }
+  - { title: "Wikipedia: Bombardment of Yeonpyeong", url: "https://en.wikipedia.org/wiki/Bombardment_of_Yeonpyeong" }

@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 俄朝全面战略伙伴关系条约, en: Russia–North Korea Treaty on Comprehensive Strategic Partnership }
+start: "2024-06-19"
+location: { name: 平壤, lat: 39.03, lng: 125.75 }
+summary: >-
+  普京访问平壤期间与金正恩签订条约，规定一方遭到武力攻击时另一方提供军事援助，2024 年 12 月生效。此后朝鲜向俄罗斯提供弹药并派兵参战。
+significance: 朝鲜三十多年来第一次获得大国的正式军事承诺，不再完全依赖中国，也让朝鲜问题与俄乌战争连在一起。
+tags: [俄罗斯, 朝鲜, 同盟]
+sources:
+  - { title: "Wikipedia: North Korean–Russian Treaty on Comprehensive Strategic Partnership", url: "https://en.wikipedia.org/wiki/North_Korean%E2%80%93Russian_Treaty_on_Comprehensive_Strategic_Partnership" }

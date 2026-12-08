@@ -1,0 +1,18 @@
+kind: event
+title: { zh: 新加坡美朝首脑会晤, en: 2018 Singapore summit }
+start: "2018-06-12"
+location: { name: 新加坡, lat: 1.25, lng: 103.83 }
+summary: >-
+  特朗普与金正恩举行首次美朝首脑会晤，联合声明承诺建立新型美朝关系、构建半岛和平机制、朝鲜致力于"完全无核化"，但没有具体步骤和时间表。
+significance: 在任美国总统第一次会见朝鲜领导人；声明的模糊让双方对"无核化"的理解差异被掩盖，直到河内会谈才暴露出来。
+background: |-
+  2017 年朝鲜进行第六次核试验和洲际导弹试射，特朗普威胁以"炮火与怒火"回应，半岛一度被认为接近战争边缘。2018 年初，朝鲜借平昌冬奥会释放缓和信号，韩国从中斡旋，促成了美朝首脑会晤。
+
+  新加坡声明只有四条原则性承诺。美国理解的"完全无核化"是朝鲜先行全面弃核，朝鲜理解的则是包括美国对韩核保护伞在内的"朝鲜半岛无核化"，并要求分阶段、同步换取安全保证和制裁解除。
+keyFacts:
+  - 2018 年 6 月 12 日在新加坡举行
+  - 联合声明包括四条原则性承诺，没有时间表
+  - 双方对"无核化"的定义存在根本分歧
+tags: [核问题, 美国, 首脑会谈]
+sources:
+  - { title: "Wikipedia: 2018 North Korea–United States Singapore Summit", url: "https://en.wikipedia.org/wiki/2018_North_Korea%E2%80%93United_States_Singapore_Summit" }

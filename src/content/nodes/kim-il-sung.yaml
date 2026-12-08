@@ -1,0 +1,11 @@
+kind: person
+title: { zh: 金日成, en: Kim Il Sung }
+start: "1912-04-15"
+end: "1994-07-08"
+location: { name: 平壤, lat: 39.03, lng: 125.75 }
+summary: >-
+  朝鲜的建国领导人，从 1948 年起统治朝鲜直到 1994 年去世。曾在中国东北从事抗日游击战，1945 年后在苏联支持下掌权，发动了朝鲜战争，并建立以"主体思想"为核心、由家族世袭的统治体制。
+significance: 朝鲜国家体制的塑造者；他开创的个人崇拜和家族继承，让朝鲜成为罕见的三代世袭政权。
+tags: [朝鲜, 领导人]
+sources:
+  - { title: "Wikipedia: Kim Il Sung", url: "https://en.wikipedia.org/wiki/Kim_Il_Sung" }

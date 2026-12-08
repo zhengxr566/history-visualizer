@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 2025 年韩国总统选举与李在明政府, en: 2025 South Korean presidential election }
+start: "2025-06-03"
+location: { name: 首尔, lat: 37.57, lng: 126.98 }
+summary: >-
+  尹锡悦被罢免后举行提前大选，共同民主党的李在明当选，6 月 4 日就任。新政府随即停止对朝扩音器广播，朝鲜在数小时内也停止了对南广播；此后韩国增加南北合作预算，但朝鲜没有回应对话提议。
+significance: 韩国对朝政策再次从施压转向缓和，但这一次朝鲜已经宣布"两国论"，韩国的接触意愿第一次找不到对象。
+tags: [韩国, 选举, 南北关系]
+sources:
+  - { title: "Wikipedia: 2025 South Korean presidential election", url: "https://en.wikipedia.org/wiki/2025_South_Korean_presidential_election" }
+  - { title: "NPR: South Korea halts loudspeaker broadcasts, North follows", url: "https://www.npr.org/2025/06/12/nx-s1-5431364/south-korea-north-halts-broadcasts-kim-propaganda" }

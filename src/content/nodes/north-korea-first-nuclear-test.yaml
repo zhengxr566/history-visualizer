@@ -1,0 +1,19 @@
+kind: event
+title: { zh: 朝鲜首次核试验, en: 2006 North Korean nuclear test }
+start: "2006-10-09"
+location: { name: 丰溪里核试验场, lat: 41.28, lng: 129.08 }
+summary: >-
+  朝鲜在丰溪里进行第一次地下核试验，联合国安理会随即通过第 1718 号决议实施制裁。到 2017 年朝鲜共进行了六次核试验。
+significance: 朝鲜从"有核计划"变成"有核武器"，此后谈判的问题从防止朝鲜拥核，变成了如何让一个已经拥核的国家放弃核武器。
+background: |-
+  朝鲜宣称核武器是应对美国"敌视政策"的自卫手段。2006 年首次试验当量较小，此后多次试验的规模不断增大；2017 年 9 月的第六次试验，朝鲜称是氢弹。同年朝鲜试射了射程可覆盖美国本土的洲际弹道导弹，宣布"完成国家核武力"。
+
+  安理会对朝鲜的制裁逐步扩大，到 2017 年已覆盖煤炭、纺织品、海产品和劳务输出等主要外汇来源。2022 年朝鲜通过法令，把核武力政策写入法律，宣布不会以核武器作为谈判筹码。
+keyFacts:
+  - 2006 年 10 月 9 日首次核试验
+  - 2006 年至 2017 年共进行六次核试验
+  - 安理会第 1718 号决议起逐步扩大制裁
+tags: [核问题, 朝鲜]
+sources:
+  - { title: "Wikipedia: 2006 North Korean nuclear test", url: "https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test" }
+  - { title: "Wikipedia: North Korea and weapons of mass destruction", url: "https://en.wikipedia.org/wiki/North_Korea_and_weapons_of_mass_destruction" }

@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 尹锡悦戒严与弹劾, en: 2024 South Korean martial law crisis }
+start: "2024-12-03"
+end: "2025-04-04"
+location: { name: 首尔国会议事堂, lat: 37.53, lng: 126.91 }
+summary: >-
+  2024 年 12 月 3 日深夜，尹锡悦总统以"清除从北势力"为由宣布紧急戒严，国会在数小时内表决解除。12 月 14 日国会通过弹劾，2025 年 4 月 4 日宪法法院以 8 比 0 裁定罢免。
+significance: 韩国民主化后第一次戒严，最终以宪法程序收场；它也表明"朝鲜威胁"可以被用作国内政治斗争的理由。
+background: |-
+  尹锡悦在宣布戒严时指称在野党"从北"、瘫痪国政，但没有提出朝鲜即将发动攻击的证据。军队进入国会，议员翻墙进入议场，190 名在场议员一致表决要求解除戒严，尹锡悦随后宣布解除。
+
+  国会 12 月 14 日以 204 票通过弹劾，2025 年 4 月 4 日宪法法院全体一致裁定罢免。此后的司法程序中，尹锡悦被控主导内乱，2026 年 2 月一审被判无期徒刑；另一起案件中，法院认定他下令派无人机飞越平壤以刺激朝鲜，一审判处 30 年，2026 年 12 月二审减为 23 年，尹锡悦方面表示将上诉。
+keyFacts:
+  - 2024 年 12 月 3 日宣布戒严，数小时内被国会解除
+  - 2025 年 4 月 4 日宪法法院 8 比 0 裁定罢免
+  - 2026 年 2 月内乱案一审被判无期徒刑
+  - 无人机案二审于 2026 年 12 月 4 日由 30 年减为 23 年，仍可上诉
+tags: [韩国, 戒严, 民主]
+sources:
+  - { title: "Wikipedia: 2024 South Korean martial law crisis", url: "https://en.wikipedia.org/wiki/2024_South_Korean_martial_law_crisis" }
+  - { title: "Wikipedia: Impeachment of Yoon Suk Yeol", url: "https://en.wikipedia.org/wiki/Impeachment_of_Yoon_Suk_Yeol" }
+  - { title: "Al Jazeera: South Korean court lowers ex-president Yoon's sentence for drone incursions", url: "https://www.aljazeera.com/news/2026/12/4/south-korean-court-lowers-ex-president-yoons-sentence-for-drone-incursions" }

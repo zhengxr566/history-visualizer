@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 三一运动, en: March 1st Movement }
+start: "1919-03-01"
+location: { name: 首尔塔谷公园, lat: 37.57, lng: 126.99 }
+summary: >-
+  1919 年 3 月 1 日，朝鲜民族代表宣读《独立宣言》，全国爆发大规模和平示威，遭日本殖民当局镇压。同年 4 月大韩民国临时政府在上海成立。
+significance: 现代朝鲜民族主义的起点；韩国宪法序言称继承三一运动和临时政府的法统，朝鲜则更强调此后的武装抗日。
+tags: [独立运动, 殖民, 朝鲜半岛]
+sources:
+  - { title: "Wikipedia: March 1st Movement", url: "https://en.wikipedia.org/wiki/March_1st_Movement" }

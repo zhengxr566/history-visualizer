@@ -1,0 +1,329 @@
+# 专题：朝韩局势——一条停战线背后的八十年
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。mechanisms: political economic military ideological legal geographic technological social
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 殖民与分裂 ──
+  - from: treaty-of-shimonoseki
+    to: japan-korea-annexation
+    type: context
+    strength: background
+    mechanisms: [political, military]
+    note: 甲午战争后清朝放弃对朝鲜的宗主权，日本在朝鲜半岛失去主要对手
+    analysis: >-
+      《马关条约》第一条要求清朝承认朝鲜"完全无缺之独立自主"，实际含义是终结清朝对朝鲜的宗主关系。
+      十年后日本又在日俄战争中击败俄国，朝鲜半岛上再没有能制衡日本的大国，1905 年保护条约和 1910 年吞并随之而来。
+  - from: japan-korea-annexation
+    to: march-first-movement
+    type: caused
+    strength: direct
+    mechanisms: [political, social, ideological]
+    note: 武断统治下的民族抵抗，在一战后"民族自决"思潮的推动下爆发
+  - from: japan-korea-annexation
+    to: treaty-of-san-francisco
+    type: context
+    strength: background
+    mechanisms: [legal]
+    note: 日本在和约中放弃对朝鲜的一切权利，但南北双方都没有被邀请签约
+  - from: japan-korea-annexation
+    to: division-of-korea
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 日本战败后，美苏以北纬 38 度线为界分区受降，朝鲜从殖民地直接变成被分割占领的土地
+    analysis: >-
+      朝鲜不是战败国，却像战败国一样被分区占领，原因在于它是日本的殖民地：受降的对象是驻朝日军。
+      1945 年 8 月美国临时提出以 38 度线为界，苏联接受了。这条线原本只是军事上的便宜安排，
+      但随着美苏对立加深，统一政府的谈判破裂，受降分界线变成了国界。
+  - from: march-first-movement
+    to: founding-of-two-koreas
+    type: context
+    strength: background
+    mechanisms: [ideological, political]
+    note: 南北两个政权都把自己说成抗日独立运动的继承者：韩国宪法追溯到三一运动和上海临时政府，朝鲜则强调金日成的抗日游击战
+  - from: division-of-korea
+    to: founding-of-two-koreas
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 美苏联合委员会失败后，南方在联合国监督下单独选举，北方随即建国
+  - from: kim-il-sung
+    to: founding-of-two-koreas
+    type: involved
+    mechanisms: [political]
+  # ── 战争与停战体制 ──
+  - from: founding-of-two-koreas
+    to: korean-war
+    type: caused
+    strength: direct
+    mechanisms: [military, political, ideological]
+    note: 两个政权都宣称代表整个朝鲜，都把武力统一当作选项
+    analysis: >-
+      1948 年后南北边界冲突不断。李承晚公开谈论"北进统一"，但美国不给他进攻所需的武器；
+      金日成则多次请求斯大林批准南进，1950 年初终于得到同意，并获得毛泽东的支持。
+      战争的直接责任在发动进攻的北方，但根源在于两个都不承认对方合法性的政权共存于一个半岛。
+  - from: kim-il-sung
+    to: korean-war
+    type: involved
+    mechanisms: [military]
+  - from: korean-war
+    to: korean-armistice-agreement
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 战线在 38 度线附近僵持两年后，交战方签订停战协定；韩国没有签字
+  - from: korean-armistice-agreement
+    to: korean-dmz
+    type: caused
+    strength: direct
+    mechanisms: [military, geographic]
+    note: 停战协定以签字时的实际控制线为军事分界线，两侧各后撤 2 公里形成非军事区
+  - from: korean-armistice-agreement
+    to: us-rok-mutual-defense-treaty
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 李承晚反对停战，美国以签订同盟条约换取他不破坏停战
+    analysis: >-
+      李承晚坚持北进统一，1953 年 6 月擅自释放两万多名反共战俘，几乎让停战谈判破裂。
+      美国为了让韩国接受停战，承诺签订共同防御条约并提供经济和军事援助。条约至今是驻韩美军的法律基础，
+      也意味着半岛上任何新的战争都会直接把美国卷入。
+  - from: korean-war
+    to: sino-north-korean-treaty-1961
+    type: led_to
+    strength: contributing
+    mechanisms: [military, political]
+    note: 志愿军入朝作战结成的"血盟"，在中苏分裂、朝鲜两边周旋的时期被写进条约
+  - from: korean-armistice-agreement
+    to: cheonan-yeonpyeong-2010
+    type: context
+    strength: contributing
+    mechanisms: [geographic, legal, military]
+    note: 停战协定没有划定海上分界线，西海"北方界限线"一直被朝鲜否认，成为反复交火的地方
+    analysis: >-
+      停战协定只划定了陆上的军事分界线。联合国军随后单方面划出"北方界限线"，作为海上的事实分界，
+      朝鲜在 1970 年代起公开否认它。1999 年、2002 年和 2009 年的海上交火都发生在这一带，
+      2010 年天安舰沉没和延坪岛炮击也在这片海域，延坪岛炮击是停战以来朝鲜首次炮击韩国领土上的平民区。
+  # ── 统一叙事：从共同声明到"两个敌对国家" ──
+  - from: shanghai-communique
+    to: july-4-joint-statement
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 尼克松访华带来的中美缓和让南北双方都担心被大国抛弃，于是开始直接接触
+    analysis: >-
+      1971 年基辛格秘密访华、1972 年 2 月尼克松访华，美中两国开始和解。对南北双方来说，这既是机会也是威胁：
+      各自的盟友可能越过自己做交易。双方因此秘密互派特使，7 月发表共同声明，确立"自主、和平、民族大团结"三原则。
+      但声明发表后不久，朴正熙推出维新体制，金日成修宪设立国家主席，缓和成了强化各自集权的契机。
+  - from: july-4-joint-statement
+    to: inter-korean-basic-agreement
+    type: led_to
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 基本协议书继承了七四声明的三原则，并把南北关系定义为"迈向统一过程中的特殊关系"
+  - from: south-korea-democratization
+    to: inter-korean-basic-agreement
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 民主化后的卢泰愚政府推行"北方外交"，与苏联、中国建交，在此背景下与北方签订协议
+  - from: inter-korean-basic-agreement
+    to: inter-korean-summit-2000
+    type: led_to
+    strength: contributing
+    mechanisms: [political]
+    note: 基本协议书确立的"特殊关系"框架，是阳光政策和首次首脑会谈的出发点
+  - from: south-korea-democratization
+    to: inter-korean-summit-2000
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 长期反对军政府的金大中当选总统，把对北接触从国家安全问题变成了政策选择
+  - from: north-korean-famine
+    to: inter-korean-summit-2000
+    type: context
+    strength: contributing
+    mechanisms: [economic]
+    note: 饥荒后的朝鲜急需外部援助，这是它接受首脑会谈和经济合作的重要原因
+  - from: inter-korean-summit-2000
+    to: kaesong-industrial-region
+    type: led_to
+    strength: direct
+    mechanisms: [economic]
+    note: 首脑会谈后的经济合作中最具象征意义的成果：韩国企业在朝鲜境内雇用朝鲜工人生产
+  - from: inter-korean-summit-2000
+    to: panmunjom-declaration-2018
+    type: precedent
+    strength: background
+    mechanisms: [political]
+    note: 2018 年的首脑会谈沿用了 2000 年和 2007 年的框架，文在寅是卢武铉政府的幕僚长
+  - from: korean-dmz
+    to: panmunjom-declaration-2018
+    type: context
+    strength: background
+    mechanisms: [geographic, political]
+    note: 会谈在非军事区内的板门店举行，金正恩跨过军事分界线，宣言承诺把非军事区变成和平地带
+  - from: panmunjom-declaration-2018
+    to: two-hostile-states
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [political]
+    note: 2018 年和解在美朝谈判破裂后瓦解，2020 年朝鲜炸毁依宣言设立的开城联络办公室
+    analysis: >-
+      板门店宣言让南北关系达到 2000 年以来的高点，但它的落实依赖美朝无核化谈判。2019 年河内会谈破裂后，
+      朝鲜认为韩国无法摆脱美国、也给不了它想要的东西，2020 年炸毁了开城联络办公室。
+      一种看法认为，这次失望是朝鲜放弃统一叙事的直接原因；另一种看法则认为，"两国论"主要出于国内考量，
+      是为了阻断韩国文化的影响、为核武路线提供理论依据，与 2018 年的经历关系不大。
+  - from: kim-jong-un
+    to: two-hostile-states
+    type: involved
+    mechanisms: [political, ideological]
+  - from: two-hostile-states
+    to: wpk-9th-congress
+    type: led_to
+    strength: direct
+    mechanisms: [political, ideological]
+    note: 劳动党九大把"两国论"写进党的路线，随后的新宪法删除了所有统一表述
+  # ── 核问题：从无核化谈判到拥核外交 ──
+  - from: north-korean-famine
+    to: agreed-framework
+    type: context
+    strength: background
+    mechanisms: [economic]
+    note: 苏联解体后援助中断，朝鲜经济崩溃，核计划成为换取能源和援助的筹码
+  - from: agreed-framework
+    to: six-party-talks
+    type: led_to
+    strength: direct
+    mechanisms: [political, technological]
+    note: 2002 年美国指控朝鲜秘密进行铀浓缩，框架协议破裂，各方转向多边谈判
+  - from: six-party-talks
+    to: north-korea-first-nuclear-test
+    type: context
+    strength: contributing
+    mechanisms: [political, military]
+    note: 2005 年九一九共同声明后谈判又陷入僵局，朝鲜在谈判期间进行了首次核试验
+    analysis: >-
+      2005 年各方在六方会谈中发表共同声明，朝鲜承诺放弃核武器，换取能源援助和关系正常化。
+      但几乎同时，美国以洗钱为由冻结了朝鲜在澳门汇业银行的资金，朝鲜退出谈判，2006 年 10 月进行了首次核试验。
+      六方会谈此后仍断续进行到 2008 年，但再也没有回到 2005 年的高度。
+  - from: north-korea-first-nuclear-test
+    to: singapore-summit-2018
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 到 2017 年朝鲜已进行六次核试验并试射洲际导弹，以"核国家"的身份与美国总统首次会面
+  - from: panmunjom-declaration-2018
+    to: singapore-summit-2018
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 文在寅在南北会谈后充当美朝之间的中间人，促成新加坡会谈
+  - from: kim-jong-un
+    to: singapore-summit-2018
+    type: involved
+    mechanisms: [political]
+  - from: singapore-summit-2018
+    to: hanoi-summit-2019
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 新加坡声明只有原则，河内会谈本应落实"无核化换解除制裁"的具体顺序
+  - from: hanoi-summit-2019
+    to: two-hostile-states
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [political]
+    note: 河内破裂后朝鲜不再寻求与美韩和解，转而强化核武路线
+  # ── 大国重组 ──
+  - from: hanoi-summit-2019
+    to: russia-dprk-treaty-2024
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [political]
+    note: 与美国的谈判之路走不通后，朝鲜在俄乌战争中找到了新的伙伴
+  - from: russia-dprk-treaty-2024
+    to: north-korean-troops-russia
+    type: led_to
+    strength: direct
+    mechanisms: [military]
+    note: 条约的互助条款成为朝鲜派兵的法律依据，俄朝在承认派兵时都援引了这一条款
+  - from: russia-dprk-treaty-2024
+    to: xi-visit-pyongyang-2026
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [political]
+    note: 朝俄结盟让中国在朝鲜的影响力相对下降，习近平七年后再访平壤被普遍看作中国重新加强对朝关系
+    analysis: >-
+      2024 年前后，朝鲜的外交重心明显转向俄罗斯，中朝之间的高层往来减少，2024 年的"中朝友好年"也低调收场。
+      许多分析人士认为，2026 年中国主动推动高层互访，是为了避免朝鲜过度倒向俄罗斯；
+      也有看法认为，俄乌战争局势变化让朝鲜需要为俄罗斯援助可能减少做准备，主动转向中国。两种动力可能同时存在。
+  - from: north-korean-troops-russia
+    to: xi-visit-pyongyang-2026
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [military, political]
+    note: 朝鲜参战加深了俄朝绑定，也让中国面对一个获得实战经验和俄方技术的邻国
+  - from: xi-visit-pyongyang-2026
+    to: kim-state-visit-china-2026
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 半年内两国最高领导人互访，中朝关系恢复到最高规格
+  - from: sino-north-korean-treaty-1961
+    to: kim-state-visit-china-2026
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 1961 年的友好合作互助条约至今有效，是中国唯一的正式同盟条约
+  - from: wpk-9th-congress
+    to: kim-state-visit-china-2026
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 九大确立拥核和"两国论"路线后，访华时双方都不再提无核化
+  - from: kim-jong-un
+    to: kim-state-visit-china-2026
+    type: involved
+    mechanisms: [political]
+  # ── 韩国国内政治 ──
+  - from: two-hostile-states
+    to: pyongyang-drone-incident-2024
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 南北沟通渠道全部中断、双方互放气球和扩音广播的紧张时期
+  - from: pyongyang-drone-incident-2024
+    to: yoon-martial-law-2024
+    type: led_to
+    strength: contributing
+    mechanisms: [political, military]
+    note: 特别检察官认定，尹锡悦下令派无人机飞越平壤，意在诱发朝鲜军事反应、为戒严制造借口
+    analysis: >-
+      朝鲜在 2024 年 10 月公布无人机侵入平壤，韩国军方当时拒绝确认。尹锡悦被罢免后，特别检察官调查认定，
+      无人机行动是他下令实施的，目的是刺激朝鲜，制造可以援引的"战时或准战时"状态。朝鲜当时只以言辞回应，
+      没有采取军事行动，计划没有达到目的，两个月后尹锡悦仍以"从北势力"为由宣布了戒严。
+      法院在一审和二审中都认定了这一指控，二审刑期由 30 年减为 23 年，尹锡悦一方表示将上诉。
+  - from: south-korea-democratization
+    to: yoon-martial-law-2024
+    type: context
+    strength: background
+    mechanisms: [political, social]
+    note: 1987 年以后建立的民主制度在戒严危机中经受住了考验：国会数小时内解除戒严，宪法法院依法罢免总统
+  - from: yoon-martial-law-2024
+    to: south-korean-election-2025
+    type: caused
+    strength: direct
+    mechanisms: [political]
+    note: 尹锡悦被罢免后提前举行总统选举
+  - from: two-hostile-states
+    to: south-korean-election-2025
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 李在明政府恢复了缓和政策，但面对的是已经宣布"两国论"的朝鲜，对话提议没有得到回应

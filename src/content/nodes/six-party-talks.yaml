@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 六方会谈, en: Six-party talks }
+start: "2003-08-27"
+end: "2009-04"
+location: { name: 北京, lat: 39.9, lng: 116.4 }
+summary: >-
+  由中国主办，中、美、朝、韩、日、俄六国参加的朝核问题多边谈判。2005 年发表"九一九共同声明"，朝鲜承诺放弃核武器，但执行过程中屡生波折，2009 年朝鲜宣布退出。
+significance: 迄今唯一的多边无核化框架；它的瓦解让朝鲜问题回到双边和对抗，中国的调解角色也随之减弱。
+tags: [核问题, 多边外交, 中国]
+sources:
+  - { title: "Wikipedia: Six-party talks", url: "https://en.wikipedia.org/wiki/Six-party_talks" }

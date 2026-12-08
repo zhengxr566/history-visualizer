@@ -1,0 +1,11 @@
+kind: place
+title: { zh: 开城工业园区, en: Kaesong Industrial Region }
+start: "2004-12"
+end: "2016-02-10"
+location: { name: 开城, lat: 37.94, lng: 126.6 }
+summary: >-
+  韩国企业在朝鲜开城设厂、雇用朝鲜工人的合作园区，高峰时有一百多家韩企和五万多名朝鲜工人。2016 年朝鲜核试验后韩国宣布全面中断，2020 年朝鲜炸毁了园区内的南北联络办公室。
+significance: 南北经济合作最成功的象征，它的关闭和联络办公室被炸，标志着接触时代的结束。
+tags: [南北关系, 经济合作]
+sources:
+  - { title: "Wikipedia: Kaesong Industrial Region", url: "https://en.wikipedia.org/wiki/Kaesong_Industrial_Region" }

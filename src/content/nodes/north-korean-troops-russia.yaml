@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 朝鲜派兵赴俄参战, en: North Korean involvement in the Russo-Ukrainian war }
+start: "2024-10"
+location: { name: 库尔斯克, lat: 51.73, lng: 36.19 }
+summary: >-
+  2024 年 10 月起，朝鲜军队被部署到俄罗斯库尔斯克州参战，人数估计从一万多人到两万多人不等。俄朝在 2025 年 4 月正式承认派兵。
+significance: 朝鲜军队七十年来首次参加大规模战争，换来俄罗斯的资金、技术和外交支持，也获得了现代战争的实战经验。
+tags: [俄罗斯, 朝鲜, 俄乌战争]
+sources:
+  - { title: "Wikipedia: North Korean involvement in the Russo-Ukrainian war", url: "https://en.wikipedia.org/wiki/North_Korean_involvement_in_the_Russo-Ukrainian_war_(2022%E2%80%93present)" }

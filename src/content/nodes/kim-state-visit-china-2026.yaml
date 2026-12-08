@@ -1,0 +1,27 @@
+kind: event
+title: { zh: 金正恩对中国进行国事访问, en: 2026 state visit by Kim Jong Un to China }
+start: "2026-12-01"
+end: "2026-12-03"
+location: { name: 北京, lat: 39.9, lng: 116.4 }
+summary: >-
+  金正恩乘火车抵达北京，对中国进行国事访问，与习近平会谈。据朝中社报道，金正恩称对华关系是朝鲜外交的"首要战略任务"，
+  希望两国关系"最特殊、最真诚、最持久"；习近平表示中国的支持"不会改变"。双方都没有提及无核化或朝鲜半岛问题。
+significance: >-
+  这是 1982 年以来朝鲜最高领导人首次对华国事访问。中朝对"无核化"的集体沉默，显示朝鲜的拥核地位正在被它最重要的邻国默认，半岛问题的议程已经改变。
+background: |-
+  2026 年是中朝关系的回暖之年：6 月习近平七年来首次访问平壤，10 月新鸭绿江大桥开通。此前几年，朝鲜外交的重心在俄罗斯：2024 年两国签订带有互助条款的条约，朝鲜军队赴俄参战。金正恩此次访华被普遍解读为在俄罗斯之外重新平衡与中国的关系。
+
+  访问期间，金正恩在人民大会堂出席欢迎仪式和会谈，次日在中南海与习近平茶叙，参观中央党校，第三天在王沪宁陪同下参观天津。代表团包括金与正和外相崔善姬。双方强调扩大贸易、基础设施、旅游和党际交流，但没有公布签署任何协议。
+
+  同一周，韩国法院把前总统尹锡悦在"无人机案"中的刑期从 30 年减为 23 年；韩美军方披露了一个研究如何阻止中俄介入半岛冲突的联合机制。这些消息与北京的国事访问一起，勾勒出今天半岛的格局：南北之间没有对话，各自与大国的关系却都在重新调整。
+keyFacts:
+  - 2026 年 12 月 1 日至 3 日访华，1982 年以来朝鲜领导人首次对华国事访问
+  - 金正恩称对华关系是朝鲜外交的"首要战略任务"（据朝中社）
+  - 双方公开报道中都没有提及无核化或朝鲜半岛问题
+  - 同年 6 月习近平访问平壤，10 月新鸭绿江大桥开通
+tags: [中国, 朝鲜, 首脑外交, "2026"]
+sources:
+  - { title: "Wikipedia: 2026 state visit by Kim Jong Un to China", url: "https://en.wikipedia.org/wiki/2026_state_visit_by_Kim_Jong_Un_to_China" }
+  - { title: "Al Jazeera: North Korean leader Kim travels to China for first state visit", url: "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit" }
+  - { title: "Al Jazeera: N Korea's Kim pledges 'most special' ties with China in talks with Xi", url: "https://www.aljazeera.com/news/2026/12/2/n-koreas-kim-pledges-most-special-ties-with-china-in-talks-with-xi" }
+  - { title: "Korea JoongAng Daily: No mention of denuclearization, Korean Peninsula in Kim's state visit to China", url: "https://www.koreajoongangdaily.com/korea/no-mention-of-denuclearization-korean-peninsula-in-kims-state-visit-to-china/13001464" }

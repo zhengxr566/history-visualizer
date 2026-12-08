@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 中朝友好合作互助条约, en: Sino-North Korean Mutual Aid and Cooperation Friendship Treaty }
+start: "1961-07-11"
+location: { name: 北京, lat: 39.9, lng: 116.4 }
+summary: >-
+  中国与朝鲜签订的同盟条约，规定一方遭到武力进攻时另一方提供军事援助。这是中国目前唯一的正式军事同盟条约，每二十年自动续约。
+significance: 中朝"鲜血凝成的友谊"的法律形式；中国在朝鲜问题上既要维护盟友，又反对朝鲜发展核武器，两者之间的张力贯穿至今。
+tags: [同盟, 中国, 朝鲜]
+sources:
+  - { title: "Wikipedia: Sino-North Korean Mutual Aid and Cooperation Friendship Treaty", url: "https://en.wikipedia.org/wiki/Sino-North_Korean_Mutual_Aid_and_Cooperation_Friendship_Treaty" }

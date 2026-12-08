@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 习近平国事访问朝鲜, en: 2026 state visit by Xi Jinping to North Korea }
+start: "2026-06-08"
+location: { name: 平壤, lat: 39.03, lng: 125.75 }
+summary: >-
+  习近平对朝鲜进行国事访问，这是两人七年来首次会晤，也是 2026 年中朝关系回暖的开端。
+significance: 中国在朝俄走近之后重新加强对朝关系，为年底金正恩访华铺路。
+tags: [中国, 朝鲜, 首脑外交, "2026"]
+sources:
+  - { title: "Wikipedia: 2026 state visit by Xi Jinping to North Korea", url: "https://en.wikipedia.org/wiki/2026_state_visit_by_Xi_Jinping_to_North_Korea" }

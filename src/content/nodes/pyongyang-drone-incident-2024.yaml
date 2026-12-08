@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 平壤上空无人机事件, en: 2024 South Korean drone intrusion incident in North Korea }
+start: "2024-10"
+location: { name: 平壤, lat: 39.03, lng: 125.75 }
+summary: >-
+  2024 年 10 月朝鲜称韩国无人机侵入平壤上空散发传单，韩国军方当时不予确认。后来韩国特别检察官认定是尹锡悦下令实施，意在刺激朝鲜、为戒严制造借口。
+significance: 一场本可能引发军事冲突的行动，事后被认定是国内政治图谋的一部分；它显示南北之间沟通渠道断绝后，任何挑衅都缺少降温机制。
+tags: [南北关系, 无人机, 韩国]
+sources:
+  - { title: "Wikipedia: 2024 South Korean drone intrusion incident in North Korea", url: "https://en.wikipedia.org/wiki/2024_South_Korean_drone_intrusion_incident_in_North_Korea" }

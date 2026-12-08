@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 美韩共同防御条约, en: Mutual Defense Treaty between the United States and the Republic of Korea }
+start: "1953-10-01"
+location: { name: 华盛顿, lat: 38.9, lng: -77.04 }
+summary: >-
+  停战后美韩签订的同盟条约，为美军长期驻扎韩国提供了法律基础。至今仍有约两万多名美军驻韩，战时作战指挥权的移交是美韩之间长期讨论的议题。
+significance: 韩国安全的支柱，也是朝鲜要求"撤走美军"的对象；美韩同盟的起伏直接影响朝鲜的核计算。
+tags: [同盟, 美国, 韩国]
+sources:
+  - { title: "Wikipedia: Mutual Defense Treaty (United States–South Korea)", url: "https://en.wikipedia.org/wiki/Mutual_Defense_Treaty_(United_States%E2%80%93South_Korea)" }

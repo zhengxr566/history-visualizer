@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 韩国民主化, en: Democratization of South Korea }
+start: "1987-06-10"
+end: "1987-10-29"
+location: { name: 首尔, lat: 37.57, lng: 126.98 }
+summary: >-
+  1987 年"六月民主运动"迫使全斗焕政府接受总统直选，10 月通过新宪法，韩国从军人威权统治转向民主体制。此前 1980 年的光州民主化运动遭到军队血腥镇压。
+significance: 民主化让对朝政策成为选举议题：此后政府每五年轮替一次，对朝路线也常在接触与施压之间摆动。
+background: |-
+  1961 年朴正熙通过军事政变上台，以出口导向的工业化推动经济高速增长，同时实行威权统治，1979 年遇刺身亡。全斗焕随即通过军事政变掌权，1980 年 5 月光州的民主化运动遭到军队镇压，造成大量平民死伤。
+
+  1987 年 6 月，大学生朴钟哲被拷问致死等事件引发全国抗议，执政党候选人卢泰愚发表"六二九宣言"接受直选。10 月新宪法通过，总统任期为一届五年、不得连任，这一宪法沿用至今。
+
+  民主化后，韩国的左右两派在对朝政策上分歧明显：进步派倾向接触与合作，保守派强调同盟与施压，政府轮替常带来对朝路线的转向。
+keyFacts:
+  - 1980 年 5 月光州民主化运动遭军队镇压
+  - 1987 年 6 月民主运动后接受总统直选
+  - 1987 年宪法规定总统一届五年、不得连任，沿用至今
+tags: [韩国, 民主化]
+sources:
+  - { title: "Wikipedia: June Democratic Struggle", url: "https://en.wikipedia.org/wiki/June_Democratic_Struggle" }
+  - { title: "Wikipedia: Gwangju Uprising", url: "https://en.wikipedia.org/wiki/Gwangju_Uprising" }

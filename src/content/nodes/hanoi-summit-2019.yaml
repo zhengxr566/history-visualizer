@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 河内美朝首脑会谈破裂, en: 2019 Hanoi summit }
+start: "2019-02-27"
+end: "2019-02-28"
+location: { name: 河内, lat: 21.03, lng: 105.85 }
+summary: >-
+  第二次美朝首脑会晤未达成协议提前结束：朝鲜提出以拆除宁边核设施换取解除大部分制裁，美国要求更全面的无核化。此后美朝谈判陷入停滞。
+significance: 接触外交的转折点：朝鲜此后认定与美国谈判无法换来制裁解除，转而加速核武发展并寻求与俄罗斯合作。
+tags: [核问题, 美国, 首脑会谈]
+sources:
+  - { title: "Wikipedia: 2019 North Korea–United States Hanoi Summit", url: "https://en.wikipedia.org/wiki/2019_North_Korea%E2%80%93United_States_Hanoi_Summit" }

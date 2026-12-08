@@ -1,0 +1,9 @@
+kind: place
+title: { zh: 朝韩非军事区, en: Korean Demilitarized Zone }
+location: { name: 板门店, lat: 37.96, lng: 126.68 }
+summary: >-
+  根据 1953 年停战协定设立，沿军事分界线两侧各宽 2 公里、全长约 250 公里的缓冲地带。名为"非军事区"，实际是世界上军事力量最密集的边界之一。
+significance: 一条本应临时的停火线，七十多年来成了实际上的国界，也是南北关系冷暖最直观的标尺。
+tags: [朝鲜半岛, 边界]
+sources:
+  - { title: "Wikipedia: Korean Demilitarized Zone", url: "https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone" }

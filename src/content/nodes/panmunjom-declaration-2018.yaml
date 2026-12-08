@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 2018 年板门店宣言, en: Panmunjom Declaration }
+start: "2018-04-27"
+location: { name: 板门店, lat: 37.96, lng: 126.68 }
+summary: >-
+  平昌冬奥会期间南北关系解冻后，文在寅与金正恩在板门店会晤，宣布致力于半岛无核化、年内推动终战宣言，并设立南北联络办公室。9 月双方又签署军事协议，减少边境军事活动。
+significance: 半岛最接近和解的时刻之一；但南北的进展取决于美朝谈判，后者一失败，南北协议也随之落空。
+tags: [南北关系, 首脑会谈]
+sources:
+  - { title: "Wikipedia: Panmunjom Declaration", url: "https://en.wikipedia.org/wiki/Panmunjom_Declaration" }
