@@ -103,6 +103,7 @@ chains:                     # 3–4 条因果链；相邻节点之间必须已�
     analysis: 这条线索整体揭示了什么
 perspectives:               # 各相关方立场，客观转述
   - { label: 相关方, view: 立场 }
+hideSimplified: true        # 可选：涉及中共敏感话题时不出简体版（只有繁体、日语）
 draft: true                 # 草稿只在 npm run dev 中可见
 ---
 正文（Markdown）……

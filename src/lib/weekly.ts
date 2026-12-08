@@ -35,7 +35,11 @@ export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
       lang: 'zh',
       data: entry.data,
       body: entry,
-      langs: ja.has(entry.id) ? ['zh', 'zh-hant', 'ja'] : ['zh', 'zh-hant'],
+      langs: [
+        ...(entry.data.hideSimplified ? [] : (['zh'] as const)),
+        'zh-hant' as const,
+        ...(ja.has(entry.id) ? (['ja'] as const) : []),
+      ],
     }));
     const jaIssues: Issue[] = zhIssues.flatMap((z) => {
       const t = ja.get(z.id);
@@ -64,7 +68,8 @@ export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
     });
     // 繁体中文与简体内容相同，页面输出时转换
     const hantIssues: Issue[] = zhIssues.map((z) => ({ ...z, lang: 'zh-hant' as const }));
-    return { zh: zhIssues, 'zh-hant': hantIssues, ja: jaIssues };
+    // hideSimplified 的专题只有繁体和日语页面（期号仍按全部专题编号）
+    return { zh: zhIssues.filter((z) => z.langs.includes('zh')), 'zh-hant': hantIssues, ja: jaIssues };
   })();
   return (await cache)[lang];
 }

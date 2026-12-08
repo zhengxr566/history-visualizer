@@ -92,6 +92,8 @@ const weekly = defineCollection({
       .default([]),
     /** 多方视角：不同立场如何看待这件事 */
     perspectives: z.array(z.object({ label: z.string(), view: z.string() })).default([]),
+    /** 涉及中共敏感话题：不生成简体中文专题页，也不在简体首页和专题列表中出现（繁体、日语照常；节点页和知识网络不受影响） */
+    hideSimplified: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });
