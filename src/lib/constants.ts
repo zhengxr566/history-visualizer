@@ -67,3 +67,6 @@ export interface Graph {
 export function yearOf(d: string): number {
   return d.startsWith('-') ? -Number(d.slice(1).split('-')[0]) : Number(d.split('-')[0]);
 }
+
+/** Google Analytics 4 衡量 ID（G-XXXXXXXXXX）。留空则不加载统计代码；只在正式构建中加载。 */
+export const GA_MEASUREMENT_ID = 'G-KJ9LN9XRDR';
