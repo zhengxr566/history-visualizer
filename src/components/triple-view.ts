@@ -59,7 +59,7 @@ function init(root: HTMLElement) {
 
   const mapEl = root.querySelector<HTMLElement>('[data-map]')!;
   const timelineEl = root.querySelector<HTMLElement>('[data-timeline]');
-  const networkEl = root.querySelector<HTMLElement>('[data-network]')!;
+  const networkEl = root.querySelector<HTMLElement>('[data-network]');
   const detailEl = root.querySelector<HTMLElement>('[data-detail]')!;
 
   let selected: string | undefined;
@@ -123,7 +123,7 @@ function init(root: HTMLElement) {
     const downstream = graph.edges.filter((e) => e.from === id).map((e) => item(e, e.to, false)).join('');
     detailEl.innerHTML = `
       <div class="d-band" style="--kind:${KIND_COLORS[n.kind]}"></div>
-      <div class="d-body">
+      <div class="d-body"><div class="d-main">
         <span class="kind-pill" style="--kind:${KIND_COLORS[n.kind]}">${L.kind[n.kind]}</span>
         <h3>${escapeHtml(n.title)}</h3>
         <p class="en">${escapeHtml(n.titleEn)}</p>
@@ -132,9 +132,10 @@ function init(root: HTMLElement) {
         <p class="d-summary">${escapeHtml(n.summary)}</p>
         ${n.significance ? `<div class="d-sig"><b>${U.significance}</b>${escapeHtml(n.significance)}</div>` : ''}
         <a class="more" href="${localePath(lang, `/node/${n.id}/`)}">${T.nodeDetail}</a>
-        ${upstream ? `<h4>${U.upstream}</h4><ul class="rel">${upstream}</ul>` : ''}
-        ${downstream ? `<h4>${U.downstream}</h4><ul class="rel">${downstream}</ul>` : ''}
-      </div>`;
+        </div><div class="d-rels">
+        <div>${upstream ? `<h4>${U.upstream}</h4><ul class="rel">${upstream}</ul>` : ''}</div>
+        <div>${downstream ? `<h4>${U.downstream}</h4><ul class="rel">${downstream}</ul>` : ''}</div>
+      </div></div>`;
   });
   function renderPathDetail(ids: string[], title?: string) {
     const steps = ids
@@ -438,147 +439,151 @@ function init(root: HTMLElement) {
     });
   }
 
-  // ---------- 关系网络 ----------
-  const SHAPES = { event: 'ellipse', person: 'round-rectangle', organization: 'hexagon', place: 'rectangle', concept: 'diamond' } as const;
-  const degree = new Map<string, number>();
-  for (const e of graph.edges) {
-    degree.set(e.from, (degree.get(e.from) ?? 0) + 1);
-    degree.set(e.to, (degree.get(e.to) ?? 0) + 1);
-  }
-  const LAYOUT = { name: 'cose', animate: false, nodeRepulsion: () => 12000, idealEdgeLength: () => 85, padding: 24 } as const;
-  const cy = cytoscape({
-    container: networkEl,
-    elements: [
-      ...graph.nodes.map((n) => ({
-        data: {
-          id: n.id,
-          label: n.title,
-          color: KIND_COLORS[n.kind],
-          shape: SHAPES[n.kind],
-          size: 14 + Math.min(degree.get(n.id) ?? 0, 8) * 2.5,
-        },
-      })),
-      ...graph.edges.map((e) => ({
-        data: { id: e.id, source: e.from, target: e.to, label: e.label },
-        classes: e.debated ? 'debated' : '',
-      })),
-    ],
-    style: [
-      {
-        selector: 'node',
-        style: {
-          'background-color': 'data(color)',
-          shape: 'data(shape)' as never,
-          label: 'data(label)',
-          'font-size': 11,
-          'font-family': `"Inter Variable", ${cjkFont}`,
-          color: '#3a3b40',
-          'text-valign': 'bottom',
-          'text-margin-y': 4,
-          'text-wrap': 'wrap',
-          'text-max-width': '90px',
-          'text-background-color': '#ffffff',
-          'text-background-opacity': 0.75,
-          'text-background-padding': '1px',
-          width: 'data(size)',
-          height: 'data(size)',
-          'border-width': 2,
-          'border-color': '#ffffff',
-          'transition-property': 'opacity, width, height',
-          'transition-duration': 200,
-        },
-      },
-      {
-        selector: 'edge',
-        style: {
-          width: 1.3,
-          'line-color': '#d6d6d2',
-          'target-arrow-color': '#d6d6d2',
-          'target-arrow-shape': 'triangle',
-          'arrow-scale': 0.8,
-          'curve-style': 'bezier',
-          label: '',
-          'font-size': 10,
-          color: '#c23a22',
-          'text-rotation': 'autorotate',
-          'text-background-color': '#ffffff',
-          'text-background-opacity': 0.9,
-          'text-background-padding': '2px',
-        },
-      },
-      { selector: 'edge.debated', style: { 'line-style': 'dashed' } },
-      {
-        selector: 'node.path',
-        style: { 'border-color': '#e0492f', 'border-width': 3, color: '#0c0c0d', 'font-weight': 'bold', 'z-index': 10 },
-      },
-      {
-        selector: 'edge.path',
-        style: { 'line-color': '#e0492f', 'target-arrow-color': '#e0492f', width: 3, label: 'data(label)', 'z-index': 9 },
-      },
-      { selector: '.faded', style: { opacity: 0.16 } },
-      {
-        selector: 'node.focus',
-        style: { 'border-color': '#0c0c0d', 'border-width': 3, color: '#0c0c0d', 'font-weight': 'bold', 'font-size': 13, 'z-index': 10 },
-      },
-      {
-        selector: 'edge.focus',
-        style: { 'line-color': '#e0492f', 'target-arrow-color': '#e0492f', width: 2, label: 'data(label)', 'z-index': 9 },
-      },
-    ],
-    layout: LAYOUT,
-    minZoom: 0.2,
-    maxZoom: 3,
-  });
-
-  // 节点很少时 fit 会放得过大，限制一下
-  cy.on('layoutstop', () => {
-    cy.stop(true); // 取消布局前排队的居中动画，避免覆盖下面的居中
-    if (cy.zoom() > 1.3) cy.zoom(1.3);
-    // 重新布局后：大图保持选中节点居中，小图整体居中
-    cy.center(selected && cy.nodes().length > 12 ? cy.getElementById(selected) : cy.elements());
-  });
-  cy.on('tap', 'node', (ev) => select(ev.target.id(), 'network'));
-  cy.on('tap', (ev) => {
-    if (ev.target === cy) {
-      cy.elements().removeClass('faded focus');
+  // ---------- 关系网络（专题页没有） ----------
+  if (networkEl) initNetwork(networkEl);
+  function initNetwork(networkEl: HTMLElement) {
+    const SHAPES = { event: 'ellipse', person: 'round-rectangle', organization: 'hexagon', place: 'rectangle', concept: 'diamond' } as const;
+    const degree = new Map<string, number>();
+    for (const e of graph.edges) {
+      degree.set(e.from, (degree.get(e.from) ?? 0) + 1);
+      degree.set(e.to, (degree.get(e.to) ?? 0) + 1);
     }
-  });
-  listeners.push((id, origin) => {
-    const node = cy.getElementById(id);
-    const hood = node.closedNeighborhood();
-    cy.elements().removeClass('focus').addClass('faded');
-    hood.removeClass('faded');
-    node.addClass('focus');
-    node.connectedEdges().addClass('focus');
-    if (origin !== 'network' && cy.nodes().length > 12) cy.animate({ center: { eles: node } }, { duration: 500 });
-  });
-
-  pathListeners.push((ids) => {
-    cy.elements().removeClass('focus path').addClass('faded');
-    let eles = cy.collection();
-    ids.forEach((id, i) => {
-      const n = cy.getElementById(id);
-      eles = eles.union(n);
-      if (i < ids.length - 1) eles = eles.union(n.edgesWith(cy.getElementById(ids[i + 1])));
+    const LAYOUT = { name: 'cose', animate: false, nodeRepulsion: () => 12000, idealEdgeLength: () => 85, padding: 24 } as const;
+    const cy = cytoscape({
+      container: networkEl,
+      elements: [
+        ...graph.nodes.map((n) => ({
+          data: {
+            id: n.id,
+            label: n.title,
+            color: KIND_COLORS[n.kind],
+            shape: SHAPES[n.kind],
+            size: 14 + Math.min(degree.get(n.id) ?? 0, 8) * 2.5,
+          },
+        })),
+        ...graph.edges.map((e) => ({
+          data: { id: e.id, source: e.from, target: e.to, label: e.label },
+          classes: e.debated ? 'debated' : '',
+        })),
+      ],
+      style: [
+        {
+          selector: 'node',
+          style: {
+            'background-color': 'data(color)',
+            shape: 'data(shape)' as never,
+            label: 'data(label)',
+            'font-size': 11,
+            'font-family': `"Inter Variable", ${cjkFont}`,
+            color: '#3a3b40',
+            'text-valign': 'bottom',
+            'text-margin-y': 4,
+            'text-wrap': 'wrap',
+            'text-max-width': '90px',
+            'text-background-color': '#ffffff',
+            'text-background-opacity': 0.75,
+            'text-background-padding': '1px',
+            width: 'data(size)',
+            height: 'data(size)',
+            'border-width': 2,
+            'border-color': '#ffffff',
+            'transition-property': 'opacity, width, height',
+            'transition-duration': 200,
+          },
+        },
+        {
+          selector: 'edge',
+          style: {
+            width: 1.3,
+            'line-color': '#d6d6d2',
+            'target-arrow-color': '#d6d6d2',
+            'target-arrow-shape': 'triangle',
+            'arrow-scale': 0.8,
+            'curve-style': 'bezier',
+            label: '',
+            'font-size': 10,
+            color: '#c23a22',
+            'text-rotation': 'autorotate',
+            'text-background-color': '#ffffff',
+            'text-background-opacity': 0.9,
+            'text-background-padding': '2px',
+          },
+        },
+        { selector: 'edge.debated', style: { 'line-style': 'dashed' } },
+        {
+          selector: 'node.path',
+          style: { 'border-color': '#e0492f', 'border-width': 3, color: '#0c0c0d', 'font-weight': 'bold', 'z-index': 10 },
+        },
+        {
+          selector: 'edge.path',
+          style: { 'line-color': '#e0492f', 'target-arrow-color': '#e0492f', width: 3, label: 'data(label)', 'z-index': 9 },
+        },
+        { selector: '.faded', style: { opacity: 0.16 } },
+        {
+          selector: 'node.focus',
+          style: { 'border-color': '#0c0c0d', 'border-width': 3, color: '#0c0c0d', 'font-weight': 'bold', 'font-size': 13, 'z-index': 10 },
+        },
+        {
+          selector: 'edge.focus',
+          style: { 'line-color': '#e0492f', 'target-arrow-color': '#e0492f', width: 2, label: 'data(label)', 'z-index': 9 },
+        },
+      ],
+      layout: LAYOUT,
+      minZoom: 0.2,
+      maxZoom: 3,
     });
-    eles.removeClass('faded').addClass('path');
-    cy.stop(true);
-    cy.animate({ fit: { eles, padding: 40 } }, { duration: 600 });
-  });
-  clearPathFns.push(() => cy.elements().removeClass('path'));
 
-  root.querySelector('[data-fit]')?.addEventListener('click', () => cy.animate({ fit: { eles: cy.elements(), padding: 24 } }, { duration: 400 }));
+    // 节点很少时 fit 会放得过大，限制一下
+    cy.on('layoutstop', () => {
+      cy.stop(true); // 取消布局前排队的居中动画，避免覆盖下面的居中
+      if (cy.zoom() > 1.3) cy.zoom(1.3);
+      // 重新布局后：大图保持选中节点居中，小图整体居中
+      cy.center(selected && cy.nodes().length > 12 ? cy.getElementById(selected) : cy.elements());
+    });
+    cy.on('tap', 'node', (ev) => select(ev.target.id(), 'network'));
+    cy.on('tap', (ev) => {
+      if (ev.target === cy) {
+        cy.elements().removeClass('faded focus');
+      }
+    });
+    listeners.push((id, origin) => {
+      const node = cy.getElementById(id);
+      const hood = node.closedNeighborhood();
+      cy.elements().removeClass('focus').addClass('faded');
+      hood.removeClass('faded');
+      node.addClass('focus');
+      node.connectedEdges().addClass('focus');
+      if (origin !== 'network' && cy.nodes().length > 12) cy.animate({ center: { eles: node } }, { duration: 500 });
+    });
 
-  // 适应容器尺寸变化（例如窄屏布局切换）
-  let fitted = false;
-  new ResizeObserver(() => {
-    cy.resize();
-    // 首次拿到真实尺寸时重新布局并适配视野
-    if (!fitted && networkEl.clientHeight > 0) {
-      fitted = true;
-      cy.layout(LAYOUT).run();
-    }
-  }).observe(networkEl);
+    pathListeners.push((ids) => {
+      cy.elements().removeClass('focus path').addClass('faded');
+      let eles = cy.collection();
+      ids.forEach((id, i) => {
+        const n = cy.getElementById(id);
+        eles = eles.union(n);
+        if (i < ids.length - 1) eles = eles.union(n.edgesWith(cy.getElementById(ids[i + 1])));
+      });
+      eles.removeClass('faded').addClass('path');
+      cy.stop(true);
+      cy.animate({ fit: { eles, padding: 40 } }, { duration: 600 });
+    });
+    clearPathFns.push(() => cy.elements().removeClass('path'));
+
+    root.querySelector('[data-fit]')?.addEventListener('click', () => cy.animate({ fit: { eles: cy.elements(), padding: 24 } }, { duration: 400 }));
+
+    // 适应容器尺寸变化（例如窄屏布局切换）
+    let fitted = false;
+    new ResizeObserver(() => {
+      cy.resize();
+      // 首次拿到真实尺寸时重新布局并适配视野
+      if (!fitted && networkEl.clientHeight > 0) {
+        fitted = true;
+        cy.layout(LAYOUT).run();
+      }
+    }).observe(networkEl);
+
+  }
 
   // ---------- 时间地图（专题页） ----------
   const periodsEl = root.querySelector<HTMLScriptElement>('script[data-periods]');
@@ -835,6 +840,8 @@ function init(root: HTMLElement) {
     pathListeners.push(() => {
       stop();
       evCard.hidden = true;
+      // 因果链跨越多个时期，显示整条链时取消时间筛选
+      setFiltering(false);
     });
 
     renderPeriodCard();
