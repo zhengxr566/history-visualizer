@@ -36,6 +36,7 @@ frontmatter 中的分析字段：
 - `chains`：3–4 条因果链，每条 4–6 个节点，从不同维度通向头条（如地理、制度/法律、内部冲突、历史先例）。链中相邻节点之间必须已有关系（任一方向），否则构建失败。每条链写一段 `analysis`，说明这条线索整体揭示了什么。
 - `perspectives`：4–6 个相关方的立场，各用一两句客观转述，不加评价；包括受影响但非冲突方的群体。
 
+- `periods`：时间地图的时期分段，4–6 段，与正文的"层"大致对应，按起始年份升序：`- { title: 时期名, from: 年份 }`，每段到下一段开始为止。专题页的时间条按这些时期着色分段，播放时按时间顺序经过本期所有带日期的节点（人物除外）。
 - `hideSimplified: true`：专题涉及中共敏感话题时设置（如台湾地位、两岸关系、新疆、西藏、香港、六四、中国领导人等）。设置后不生成简体中文专题页，也不在简体首页和专题列表中出现；繁体、日语照常，节点页和知识网络不受影响。拿不准时在收尾时请站长决定。
 
 正文结构：头条 → 分析框架（区分触发因素与结构条件）→ 分层追溯（每层一个小标题）→ 对比表（与历史上的同类事件比较）→ 延伸思考。语言简明、立场中立，涉及争议的话题并列不同观点。
@@ -46,7 +47,7 @@ frontmatter 中的分析字段：
 
 - 节点：`ja/nodes/<id>.yaml`，文件名与中文节点相同；字段 `title`、`location`（地名）、`summary`、`significance`、`background`、`keyFacts`、`tags`。本期新增的节点都要翻译；复用的旧节点若已有翻译则跳过。
 - 关系：`ja/relations/<专题名>.yaml`，每条写 `from`、`to` 以及 `note` / `analysis` 的译文。
-- 专题：`ja/weekly/<与中文相同的文件名>.md`，翻译 `title`、`headline`、`summary`、`keyQuestion`、`takeaways`、`perspectives`，`chains` 按原文顺序只写 `title` 和 `analysis`，再加正文译文。
+- 专题：`ja/weekly/<与中文相同的文件名>.md`，翻译 `title`、`headline`、`summary`、`keyQuestion`、`takeaways`、`perspectives`，`chains` 按原文顺序只写 `title` 和 `analysis`，`periods` 按原文顺序只写 `title`，再加正文译文。
 
 用词遵循日语的通行译名（例：苏伊士运河危机 → スエズ危機（第二次中東戦争），胡塞武装 → フーシ派），不要逐字照搬中文汉字词。构建时会检查译文是否都能对应到原文。
 

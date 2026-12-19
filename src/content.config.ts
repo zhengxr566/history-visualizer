@@ -92,6 +92,11 @@ const weekly = defineCollection({
       .default([]),
     /** 多方视角：不同立场如何看待这件事 */
     perspectives: z.array(z.object({ label: z.string(), view: z.string() })).default([]),
+    /** 时间地图的时期分段：按起始年份升序，每段到下一段开始为止（可与正文的"层"对应） */
+    periods: z
+      .array(z.object({ title: z.string(), from: z.number().int() }))
+      .default([])
+      .refine((ps) => ps.every((p, i) => i === 0 || p.from > ps[i - 1].from), { message: 'periods 必须按 from 升序排列' }),
     /** 涉及中共敏感话题：不生成简体中文专题页，也不在简体首页和专题列表中出现（繁体、日语照常；节点页和知识网络不受影响） */
     hideSimplified: z.boolean().default(false),
     draft: z.boolean().default(false),
@@ -138,6 +143,8 @@ const jaWeekly = defineCollection({
     takeaways: z.array(z.string()).default([]),
     chains: z.array(z.object({ title: z.string(), analysis: z.string() })).default([]),
     perspectives: z.array(z.object({ label: z.string(), view: z.string() })).default([]),
+    /** 时期标题，按原文顺序 */
+    periods: z.array(z.object({ title: z.string() })).default([]),
   }),
 });
 

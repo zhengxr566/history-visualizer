@@ -1,13 +1,17 @@
 ---
-import { KIND_COLORS, NODE_KINDS, type Graph } from '../lib/constants';
+import { KIND_COLORS, NODE_KINDS, type Graph, type Period } from '../lib/constants';
 import { UI, labels, type Lang } from '../lib/i18n';
 
 interface Props {
   graph: Graph;
   focus?: string;
   lang: Lang;
+  /** 传入时启用"时间地图"：地图放大，配事件列表和按时期分段的时间条，可以按时间顺序播放 */
+  periods?: Period[];
 }
-const { graph, focus, lang } = Astro.props;
+const { graph, focus, lang, periods } = Astro.props;
+const story = Boolean(periods);
+const periodsJson = JSON.stringify(periods ?? []).replace(/</g, '\\u003c');
 const t = UI[lang].tv;
 const L = labels(lang);
 // 防止数据里的 "</script>" 提前结束标签
@@ -17,12 +21,38 @@ const i18nJson = JSON.stringify({ ui: UI[lang], labels: L }).replace(/</g, '\\u0
 const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind === k));
 ---
 
-<section class="tv" data-triple-view data-focus={focus} data-lang={lang}>
+<section class:list={['tv', { story }]} data-triple-view data-focus={focus} data-lang={lang}>
   <script type="application/json" data-graph set:html={json} />
   <script type="application/json" data-i18n set:html={i18nJson} />
-  <div class="panel map-panel">
-    <h3 class="panel-title"><span class="n">01</span>{t.map}<small>{t.mapSub}</small></h3>
-    <div class="view" data-map></div>
+  {story && <script type="application/json" data-periods set:html={periodsJson} />}
+  <div class="panel map-panel" data-story-panel>
+    <h3 class="panel-title"><span class="n">01</span>{story ? t.story : t.map}<small>{story ? t.storySub : t.mapSub}</small></h3>
+    {
+      story ? (
+        <>
+          <div class="story-body">
+            <div class="story-map">
+              <div class="view" data-map />
+              <div class="period-card" data-period-card aria-live="polite" />
+              <div class="ev-card" data-ev-card hidden />
+            </div>
+            <ol class="story-rail" data-rail />
+          </div>
+          <div class="scrubber">
+            <div class="sc-buttons">
+              <button type="button" class="sc-btn sc-play" data-play aria-label={t.play} title={t.play}>▶</button>
+              <button type="button" class="sc-btn" data-prev aria-label={t.prev} title={t.prev}>‹</button>
+              <button type="button" class="sc-btn" data-next aria-label={t.next} title={t.next}>›</button>
+              <button type="button" class="sc-btn sc-speed" data-speed aria-label={t.speed} title={t.speed}>1×</button>
+            </div>
+            <div class="sc-track" data-track />
+            <button type="button" class="sc-all" data-all title={t.showAllTitle}>{t.showAll}</button>
+          </div>
+        </>
+      ) : (
+        <div class="view" data-map />
+      )
+    }
   </div>
   <div class="panel network-panel">
     <h3 class="panel-title">
@@ -43,10 +73,15 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
     <button type="button" class="fit-btn" data-fit title={t.fitAllTitle}>{t.fitAll}</button>
   </div>
   <aside class="panel detail-panel" data-detail aria-live="polite"></aside>
-  <div class="panel timeline-panel">
-    <h3 class="panel-title"><span class="n">03</span>{t.timeline}<small>{t.timelineSub}</small></h3>
-    <div data-timeline></div>
-  </div>
+  {
+    /* 时间地图已经有按时间排列的事件列表和时间条，不再重复显示时间轴 */
+    !story && (
+      <div class="panel timeline-panel">
+        <h3 class="panel-title"><span class="n">03</span>{t.timeline}<small>{t.timelineSub}</small></h3>
+        <div data-timeline />
+      </div>
+    )
+  }
 </section>
 
 <script>
@@ -200,8 +235,77 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
   .vis-item.vis-point.vis-selected { background: #0c0c0d; color: #fff; }
   .vis-item.vis-line { border-color: var(--line-strong); }
 
+  /* 时间地图 */
+  .tv.story { grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto 480px; }
+  .tv.story .map-panel { grid-column: 1 / -1; grid-row: 1; }
+  .tv.story .network-panel { grid-column: 1; grid-row: 2; }
+  .tv.story .detail-panel { grid-column: 2; grid-row: 2; }
+  .tv .story-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; height: 560px; min-height: 0; }
+  .tv .story-map { position: relative; min-height: 0; display: flex; }
+  .tv .story-map .view { flex: 1; }
+  .tv .story-rail { list-style: none; margin: 0; padding: 0 0 12px; overflow-y: auto; border-left: 1px solid var(--line); background: var(--card-2, #fafaf8); position: relative; }
+  .tv .story-rail .r-period { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px 6px; font-size: 0.78rem; font-weight: 700; color: var(--ink); background: var(--card); border-bottom: 1px solid var(--line); }
+  .tv .story-rail .r-period i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--pc); align-self: center; }
+  .tv .story-rail .r-period span { font-weight: 400; color: var(--muted); font-family: var(--mono); font-size: 0.7rem; margin-left: auto; }
+  .tv .story-rail button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 8px; width: 100%; padding: 6px 14px; font-size: 0.84rem; line-height: 1.45; color: var(--ink-2); border-left: 3px solid transparent; }
+  .tv .story-rail button:hover { background: var(--paper-2); color: var(--ink); }
+  .tv .story-rail button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tv .story-rail .r-date { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding-top: 2px; }
+  .tv .story-rail li.current button { background: var(--accent-soft); border-left-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .tv .story-rail li.future button { opacity: 0.55; }
+
+  .tv .period-card, .tv .ev-card { position: absolute; left: 12px; z-index: 2; background: rgba(255, 255, 255, 0.95); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); backdrop-filter: blur(4px); }
+  .tv .period-card { bottom: 12px; max-width: min(380px, calc(100% - 24px)); padding: 9px 13px; font-size: 0.82rem; color: var(--ink-2); }
+  .tv .period-card .pc-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .tv .period-card b { color: var(--ink); font-size: 0.95rem; }
+  .tv .period-card .pc-years { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .tv .period-card .pc-step { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+  .tv .period-card .pc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--pc); }
+  .tv .period-card p { margin: 0; }
+  .tv .ev-card { top: 12px; width: min(340px, calc(100% - 70px)); padding: 12px 14px 12px; border-top: 3px solid var(--kind, var(--accent)); }
+  .tv .ev-card[hidden] { display: none; }
+  .tv .ev-card .ec-date { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+  .tv .ev-card h4 { margin: 2px 24px 4px 0; font-size: 1.02rem; line-height: 1.4; }
+  .tv .ev-card p { margin: 0 0 6px; font-size: 0.84rem; color: var(--ink-2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .tv .ev-card .ec-loc { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+  .tv .ev-card a { font-size: 0.78rem; font-weight: 600; }
+  .tv .ev-card .ec-close { all: unset; cursor: pointer; position: absolute; top: 8px; right: 10px; color: var(--muted); font-size: 1rem; line-height: 1; padding: 2px 4px; border-radius: 4px; }
+  .tv .ev-card .ec-close:hover { color: var(--ink); background: var(--paper-2); }
+
+  .tv .scrubber { display: flex; align-items: center; gap: 12px; padding: 10px 14px 12px; border-top: 1px solid var(--line); background: var(--card); }
+  .tv .sc-buttons { display: flex; gap: 6px; flex: none; }
+  .tv .sc-btn { font: inherit; font-size: 0.95rem; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .tv .sc-btn:hover { border-color: var(--ink); }
+  .tv .sc-btn:focus-visible, .tv .sc-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tv .sc-play { background: var(--ink); color: #fff; border-color: var(--ink); font-size: 0.8rem; }
+  .tv .sc-play:hover { background: var(--accent); border-color: var(--accent); }
+  .tv .sc-speed { font-size: 0.72rem; font-family: var(--mono); }
+  .tv .sc-all { flex: none; font: inherit; font-size: 0.75rem; color: var(--ink-2); background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .tv .sc-all:hover { border-color: var(--ink); color: var(--ink); }
+  .tv .sc-all.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tv .sc-track { position: relative; flex: 1; min-width: 0; height: 50px; cursor: pointer; }
+  .tv .sc-seg { position: absolute; top: 0; height: 22px; border-radius: 5px; background: var(--pc); overflow: hidden; display: flex; align-items: center; padding: 0 7px; font-size: 0.7rem; font-weight: 600; color: rgba(20, 20, 22, 0.78); white-space: nowrap; text-overflow: ellipsis; box-sizing: border-box; border: 2px solid transparent; transition: border-color 0.2s; }
+  .tv .sc-seg span { overflow: hidden; text-overflow: ellipsis; }
+  .tv .sc-seg.active { border-color: rgba(20, 20, 22, 0.55); }
+  .tv .sc-tick { position: absolute; top: 26px; width: 3px; height: 9px; margin-left: -1.5px; border-radius: 2px; background: rgba(20, 20, 22, 0.35); pointer-events: none; }
+  .tv .sc-tick.past { background: rgba(20, 20, 22, 0.7); }
+  .tv .sc-year { position: absolute; top: 37px; font-family: var(--mono); font-size: 0.66rem; color: var(--muted); transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
+  .tv .sc-year.first { transform: none; }
+  .tv .sc-cursor { position: absolute; top: 23px; height: 15px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 2px #fff; pointer-events: none; transition: left 0.35s ease; }
+  .tv .sc-cursor[hidden] { display: none; }
+
   @media (max-width: 1100px) {
-    .tv { grid-template-columns: minmax(0, 1fr); grid-template-rows: 380px 440px auto auto; }
-    .tv .map-panel, .tv .network-panel, .tv .timeline-panel, .tv .detail-panel { grid-column: 1; grid-row: auto; }
+    .tv, .tv.story { grid-template-columns: minmax(0, 1fr); grid-template-rows: 380px 440px auto auto; }
+    .tv.story { grid-template-rows: auto 440px auto; }
+    .tv .map-panel, .tv .network-panel, .tv .timeline-panel, .tv .detail-panel,
+    .tv.story .map-panel, .tv.story .network-panel, .tv.story .timeline-panel, .tv.story .detail-panel { grid-column: 1; grid-row: auto; }
+  }
+  @media (max-width: 760px) {
+    .tv .story-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 400px 200px; height: auto; }
+    .tv .story-rail { border-left: none; border-top: 1px solid var(--line); }
+    .tv .scrubber { flex-wrap: wrap; }
+    .tv .sc-track { order: 3; flex-basis: 100%; }
+    .tv .ev-card { width: calc(100% - 64px); }
+    .tv .ev-card p { -webkit-line-clamp: 3; }
   }
 </style>

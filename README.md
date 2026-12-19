@@ -103,6 +103,8 @@ chains:                     # 3–4 条因果链；相邻节点之间必须已�
     analysis: 这条线索整体揭示了什么
 perspectives:               # 各相关方立场，客观转述
   - { label: 相关方, view: 立场 }
+periods:                    # 时间地图的时期分段，按 from 升序，每段到下一段开始为止
+  - { title: 时期名, from: 1897 }
 hideSimplified: true        # 可选：涉及中共敏感话题时不出简体版（只有繁体、日语）
 draft: true                 # 草稿只在 npm run dev 中可见
 ---

@@ -45,6 +45,9 @@ export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
       const t = ja.get(z.id);
       if (!t) return [];
       const src = z.data;
+      if (t.data.periods.length && t.data.periods.length !== src.periods.length) {
+        throw new Error(`ja/weekly/${z.id}：时期数量（${t.data.periods.length}）与原文（${src.periods.length}）不一致`);
+      }
       if (t.data.chains.length !== src.chains.length) {
         throw new Error(`ja/weekly/${z.id}：因果链数量（${t.data.chains.length}）与原文（${src.chains.length}）不一致`);
       }
@@ -62,6 +65,7 @@ export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
             takeaways: t.data.takeaways.length ? t.data.takeaways : src.takeaways,
             chains: src.chains.map((c, i) => ({ ...c, title: t.data.chains[i].title, analysis: t.data.chains[i].analysis })),
             perspectives: t.data.perspectives.length ? t.data.perspectives : src.perspectives,
+            periods: src.periods.map((p, i) => ({ ...p, title: t.data.periods[i]?.title ?? p.title })),
           },
         },
       ];

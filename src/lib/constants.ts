@@ -58,6 +58,15 @@ export interface GraphEdge {
   debated: boolean;
 }
 
+/** 专题的时期分段（时间地图用）：from 为起始年份，每段到下一段开始为止 */
+export interface Period {
+  title: string;
+  from: number;
+}
+
+/** 时期色带的颜色，按顺序循环使用 */
+export const PERIOD_COLORS = ['#e9d3b8', '#cfdcb6', '#bcd3e6', '#dccbe4', '#f1c9bd', '#c9e0d6', '#e6dfb0'];
+
 export interface Graph {
   nodes: GraphNode[];
   edges: GraphEdge[];

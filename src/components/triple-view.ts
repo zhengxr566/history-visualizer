@@ -7,7 +7,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import { Timeline, DataSet } from 'vis-timeline/standalone';
 import 'vis-timeline/styles/vis-timeline-graph2d.min.css';
 import cytoscape from 'cytoscape';
-import { KIND_COLORS, type Graph, type GraphEdge, type GraphNode } from '../lib/constants';
+import { KIND_COLORS, PERIOD_COLORS, type Graph, type GraphEdge, type GraphNode, type Period } from '../lib/constants';
 import { UI, labels, localePath, formatLag as fmtLag, formatRange as fmtRange, type Lang } from '../lib/i18n';
 
 type Dict = (typeof UI)[Lang];
@@ -18,7 +18,7 @@ export interface PathRequest {
   title?: string;
 }
 
-type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init';
+type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init' | 'story';
 
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
@@ -58,13 +58,16 @@ function init(root: HTMLElement) {
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
 
   const mapEl = root.querySelector<HTMLElement>('[data-map]')!;
-  const timelineEl = root.querySelector<HTMLElement>('[data-timeline]')!;
+  const timelineEl = root.querySelector<HTMLElement>('[data-timeline]');
   const networkEl = root.querySelector<HTMLElement>('[data-network]')!;
   const detailEl = root.querySelector<HTMLElement>('[data-detail]')!;
 
   let selected: string | undefined;
   const listeners: Array<(id: string, origin: Origin) => void> = [];
   const pathListeners: Array<(ids: string[]) => void> = [];
+  /** 时间地图的"当前时刻"：之后的节点在地图上变淡；undefined 表示不按时间筛选 */
+  const cursorListeners: Array<(t: number | undefined) => void> = [];
+  const startTime = (n?: GraphNode) => (n?.start ? toDate(n.start).getTime() : undefined);
   const clearPathFns: Array<() => void> = [];
   let pathActive = false;
 
@@ -216,6 +219,7 @@ function init(root: HTMLElement) {
       });
       map.addSource('edges', {
         type: 'geojson',
+        promoteId: 'id',
         data: {
           type: 'FeatureCollection',
           features: graph.edges.flatMap((e) => {
@@ -225,7 +229,7 @@ function init(root: HTMLElement) {
             return [
               {
                 type: 'Feature' as const,
-                properties: { debated: e.debated },
+                properties: { id: e.id, debated: e.debated },
                 geometry: { type: 'LineString' as const, coordinates: [[a.lng, a.lat], [b.lng, b.lat]] },
               },
             ];
@@ -236,7 +240,12 @@ function init(root: HTMLElement) {
         id: 'edges',
         type: 'line',
         source: 'edges',
-        paint: { 'line-color': '#e0492f', 'line-opacity': 0.4, 'line-width': 1.2, 'line-dasharray': [2, 2] },
+        paint: {
+          'line-color': '#e0492f',
+          'line-opacity': ['case', ['boolean', ['feature-state', 'future'], false], 0.06, 0.4],
+          'line-width': 1.2,
+          'line-dasharray': [2, 2],
+        },
       });
       map.addLayer({
         id: 'path',
@@ -254,6 +263,8 @@ function init(root: HTMLElement) {
           'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 10, ['boolean', ['feature-state', 'path'], false], 8, 6],
           'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#0c0c0d', '#ffffff'],
           'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3, 1.5],
+          'circle-opacity': ['case', ['boolean', ['feature-state', 'future'], false], 0.18, 1],
+          'circle-stroke-opacity': ['case', ['boolean', ['feature-state', 'future'], false], 0.3, 1],
         },
       });
       map.addLayer({
@@ -269,7 +280,12 @@ function init(root: HTMLElement) {
           'text-anchor': 'top',
           'text-optional': true,
         },
-        paint: { 'text-color': '#26272b', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 },
+        paint: {
+          'text-color': '#26272b',
+          'text-halo-color': '#ffffff',
+          'text-halo-width': 1.6,
+          'text-opacity': ['case', ['boolean', ['feature-state', 'future'], false], 0.2, 1],
+        },
       });
       map.fitBounds(bounds, { padding: 50, maxZoom: 6, duration: 0 });
 
@@ -281,8 +297,27 @@ function init(root: HTMLElement) {
       map.on('mouseleave', 'nodes', () => (map.getCanvas().style.cursor = ''));
 
       ready = true;
+      if (pendingCursor !== null) applyCursor(pendingCursor);
       if (pendingPath) drawPath(pendingPath);
       else if (pending) highlight(pending, true);
+    });
+
+    // 时间筛选：晚于当前时刻的节点和连线变淡
+    let pendingCursor: number | undefined | null = null;
+    const applyCursor = (t: number | undefined) => {
+      for (const n of located) {
+        const s = startTime(n);
+        map.setFeatureState({ source: 'nodes', id: n.id }, { future: t !== undefined && s !== undefined && s > t });
+      }
+      for (const e of graph.edges) {
+        if (!byId.get(e.from)?.location || !byId.get(e.to)?.location) continue;
+        const s = Math.max(startTime(byId.get(e.from)) ?? -Infinity, startTime(byId.get(e.to)) ?? -Infinity);
+        map.setFeatureState({ source: 'edges', id: e.id }, { future: t !== undefined && s > t });
+      }
+    };
+    cursorListeners.push((t) => {
+      if (!ready) pendingCursor = t;
+      else applyCursor(t);
     });
 
     let pendingPath: string[] | undefined;
@@ -338,7 +373,9 @@ function init(root: HTMLElement) {
 
   // ---------- 时间轴 ----------
   const dated = graph.nodes.filter((n) => n.start);
-  if (dated.length === 0) {
+  if (!timelineEl) {
+    // 时间地图页面没有单独的时间轴
+  } else if (dated.length === 0) {
     timelineEl.classList.add('empty');
     timelineEl.textContent = T.noTime;
   } else {
@@ -542,6 +579,267 @@ function init(root: HTMLElement) {
       cy.layout(LAYOUT).run();
     }
   }).observe(networkEl);
+
+  // ---------- 时间地图（专题页） ----------
+  const periodsEl = root.querySelector<HTMLScriptElement>('script[data-periods]');
+  if (periodsEl) initStory(JSON.parse(periodsEl.textContent || '[]') as Period[]);
+
+  function initStory(periodDefs: Period[]) {
+    const railEl = root.querySelector<HTMLElement>('[data-rail]')!;
+    const trackEl = root.querySelector<HTMLElement>('[data-track]')!;
+    const periodCard = root.querySelector<HTMLElement>('[data-period-card]')!;
+    const evCard = root.querySelector<HTMLElement>('[data-ev-card]')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const speedBtn = root.querySelector<HTMLButtonElement>('[data-speed]')!;
+    const allBtn = root.querySelector<HTMLButtonElement>('[data-all]')!;
+    const panel = root.querySelector<HTMLElement>('[data-story-panel]')!;
+    const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+    // 时间点：有日期的节点（人物的日期是生年，不算），按时间排序
+    const steps = graph.nodes
+      .filter((n) => n.start && n.kind !== 'person')
+      .map((n) => ({ n, t: startTime(n)!, y: Number(n.start!.startsWith('-') ? '-' + n.start!.slice(1).split('-')[0] : n.start!.split('-')[0]) }))
+      .sort((a, b) => a.t - b.t || a.n.title.localeCompare(b.n.title));
+    if (!steps.length) {
+      panel.querySelector('.scrubber')?.remove();
+      railEl.remove();
+      periodCard.remove();
+      return;
+    }
+    const lastYear = steps[steps.length - 1].y;
+    const periods = (periodDefs.length ? periodDefs : [{ title: '', from: steps[0].y }]).map((p, i, arr) => ({
+      ...p,
+      to: i < arr.length - 1 ? arr[i + 1].from - 1 : Math.max(lastYear, p.from),
+      color: PERIOD_COLORS[i % PERIOD_COLORS.length],
+    }));
+    const periodOf = (y: number) => {
+      let k = 0;
+      periods.forEach((p, i) => {
+        if (y >= p.from) k = i;
+      });
+      return k;
+    };
+    const stepPeriod = steps.map((s) => periodOf(s.y));
+    const stepIndex = new Map(steps.map((s, i) => [s.n.id, i]));
+    const yearsLabel = (p: (typeof periods)[number]) => (p.from === p.to ? `${p.from}` : `${p.from}–${p.to}`);
+    const shortDate = (d: string) => {
+      const [y, m] = (d.startsWith('-') ? d.slice(1) : d).split('-');
+      return (d.startsWith('-') ? '-' : '') + (m ? `${y}.${m}` : y);
+    };
+
+    // 列表：按时期分组
+    railEl.innerHTML = periods
+      .map((p, k) => {
+        const items = steps
+          .map((s, i) => ({ s, i }))
+          .filter(({ i }) => stepPeriod[i] === k)
+          .map(
+            ({ s, i }) =>
+              `<li data-i="${i}"><button type="button" data-step="${i}"><span class="r-date">${shortDate(s.n.start!)}</span><span>${escapeHtml(s.n.title)}</span></button></li>`,
+          )
+          .join('');
+        if (!items) return '';
+        return `<li class="r-period" style="--pc:${p.color}"><i></i>${escapeHtml(p.title || '')}<span>${yearsLabel(p)}</span></li>${items}`;
+      })
+      .join('');
+    const railItems = [...railEl.querySelectorAll<HTMLElement>('li[data-i]')];
+
+    // 时间条：每个时期的宽度按其中的时间点数量分配（保证密集的近年也能点到），时期内按时间线性排列
+    const counts = periods.map((_, k) => stepPeriod.filter((x) => x === k).length);
+    const weights = counts.map((c) => Math.max(c, 1) + 1.5);
+    const total = weights.reduce((a, b) => a + b, 0);
+    const GAP = 0.4; // 时期之间的间隔（%）
+    const usable = 100 - GAP * (periods.length - 1);
+    let acc = 0;
+    const segs = periods.map((p, k) => {
+      const w = (weights[k] / total) * usable;
+      const seg = { left: acc, width: w };
+      acc += w + GAP;
+      return seg;
+    });
+    const posOf = (i: number) => {
+      const k = stepPeriod[i];
+      const p = periods[k];
+      const { left, width } = segs[k];
+      const t0 = toDate(String(p.from)).getTime();
+      const t1 = toDate(String(p.to + 1)).getTime();
+      const f = Math.min(Math.max((steps[i].t - t0) / (t1 - t0 || 1), 0), 1);
+      return left + 3 + f * (width - 6 > 0 ? width - 6 : 0);
+    };
+    trackEl.innerHTML =
+      segs
+        .map(
+          (sg, k) =>
+            `<div class="sc-seg" data-seg="${k}" style="left:${sg.left}%;width:${sg.width}%;--pc:${periods[k].color}" title="${escapeHtml(
+              `${periods[k].title} ${yearsLabel(periods[k])}`.trim(),
+            )}"><span>${escapeHtml(periods[k].title)}</span></div><span class="sc-year${k === 0 ? ' first' : ''}" style="left:${sg.left}%">${periods[k].from}</span>`,
+        )
+        .join('') +
+      steps.map((_, i) => `<i class="sc-tick" data-tick="${i}" style="left:${posOf(i)}%"></i>`).join('') +
+      `<span class="sc-cursor" data-cursor hidden></span>`;
+    trackEl.setAttribute('role', 'slider');
+    trackEl.setAttribute('tabindex', '0');
+    trackEl.setAttribute('aria-valuemin', '1');
+    trackEl.setAttribute('aria-valuemax', String(steps.length));
+    trackEl.setAttribute('aria-label', T.story);
+    const ticks = [...trackEl.querySelectorAll<HTMLElement>('.sc-tick')];
+    const segEls = [...trackEl.querySelectorAll<HTMLElement>('.sc-seg')];
+    const cursorEl = trackEl.querySelector<HTMLElement>('[data-cursor]')!;
+
+    let current = -1; // 当前时间点；-1 表示还没开始
+    let filtering = false; // 地图是否按当前时刻筛选
+    let timer: number | undefined;
+    let speed = 1;
+
+    const renderPeriodCard = () => {
+      if (current < 0) {
+        periodCard.innerHTML = `<p>${escapeHtml(fill(T.storyIntro, { n: steps.length, p: periods.length }))}</p>`;
+        return;
+      }
+      const p = periods[stepPeriod[current]];
+      periodCard.style.setProperty('--pc', p.color);
+      periodCard.innerHTML = `<div class="pc-head"><i class="pc-dot"></i><b>${escapeHtml(p.title)}</b><span class="pc-years">${yearsLabel(
+        p,
+      )}</span><span class="pc-step">${fill(T.stepOf, { i: current + 1, n: steps.length })}</span></div>`;
+    };
+
+    const renderEvCard = (n: GraphNode) => {
+      evCard.style.setProperty('--kind', KIND_COLORS[n.kind]);
+      evCard.innerHTML = `<button type="button" class="ec-close" data-close aria-label="${T.close}" title="${T.close}">×</button>
+        ${n.start ? `<div class="ec-date">${formatRange(n.start, n.end)}</div>` : ''}
+        <h4>${escapeHtml(n.title)}</h4>
+        ${n.location ? `<div class="ec-loc">${escapeHtml(n.location.name)}</div>` : ''}
+        <p>${escapeHtml(n.summary)}</p>
+        <a href="${localePath(lang, `/node/${n.id}/`)}">${T.nodeDetail}</a>`;
+      evCard.hidden = false;
+    };
+    evCard.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('[data-close]')) evCard.hidden = true;
+    });
+
+    const setFiltering = (on: boolean) => {
+      filtering = on;
+      allBtn.classList.toggle('on', !on);
+      allBtn.setAttribute('aria-pressed', String(!on));
+      const t = on && current >= 0 ? steps[current].t : undefined;
+      for (const fn of cursorListeners) fn(t);
+      ticks.forEach((el, i) => el.classList.toggle('past', current >= 0 && i <= current));
+      railItems.forEach((el) => el.classList.toggle('future', on && current >= 0 && Number(el.dataset.i) > current));
+    };
+
+    // 同步到当前时间点（由任何视图的选择触发）
+    const sync = (i: number) => {
+      current = i;
+      cursorEl.hidden = false;
+      cursorEl.style.left = `${posOf(i)}%`;
+      trackEl.setAttribute('aria-valuenow', String(i + 1));
+      trackEl.setAttribute('aria-valuetext', `${steps[i].n.title} ${steps[i].n.start}`);
+      segEls.forEach((el, k) => el.classList.toggle('active', k === stepPeriod[i]));
+      railItems.forEach((el) => el.classList.toggle('current', Number(el.dataset.i) === i));
+      const li = railItems.find((el) => Number(el.dataset.i) === i);
+      if (li) {
+        // 只滚动列表本身，不带动整个页面
+        const top = li.offsetTop - railEl.clientHeight / 2 + li.clientHeight / 2;
+        railEl.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+      }
+      renderPeriodCard();
+      setFiltering(filtering);
+    };
+
+    const go = (i: number) => {
+      if (i < 0 || i >= steps.length) return;
+      if (!filtering) setFiltering(true);
+      if (steps[i].n.id === selected) sync(i);
+      else select(steps[i].n.id, 'story');
+    };
+
+    const stop = () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+      playBtn.textContent = '▶';
+      playBtn.setAttribute('aria-label', T.play);
+      playBtn.title = T.play;
+    };
+    const tick = () => {
+      if (current >= steps.length - 1) return stop();
+      go(current + 1);
+      timer = window.setTimeout(tick, 4200 / speed);
+    };
+    const play = () => {
+      playBtn.textContent = '❚❚';
+      playBtn.setAttribute('aria-label', T.pause);
+      playBtn.title = T.pause;
+      if (current >= steps.length - 1 || current < 0) go(0);
+      else go(current + 1);
+      timer = window.setTimeout(tick, 4200 / speed);
+    };
+    playBtn.addEventListener('click', () => (timer === undefined ? play() : stop()));
+    root.querySelector('[data-prev]')!.addEventListener('click', () => {
+      stop();
+      go(current <= 0 ? 0 : current - 1);
+    });
+    root.querySelector('[data-next]')!.addEventListener('click', () => {
+      stop();
+      go(current + 1);
+    });
+    speedBtn.addEventListener('click', () => {
+      speed = speed === 1 ? 2 : speed === 2 ? 0.5 : 1;
+      speedBtn.textContent = `${speed === 0.5 ? '½' : speed}×`;
+    });
+    allBtn.addEventListener('click', () => setFiltering(!filtering));
+    railEl.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-step]');
+      if (!b) return;
+      stop();
+      go(Number(b.dataset.step));
+    });
+    // 点击时间条：跳到最近的时间点
+    trackEl.addEventListener('click', (ev) => {
+      const r = trackEl.getBoundingClientRect();
+      const x = ((ev.clientX - r.left) / r.width) * 100;
+      let best = 0;
+      steps.forEach((_, i) => {
+        if (Math.abs(posOf(i) - x) < Math.abs(posOf(best) - x)) best = i;
+      });
+      stop();
+      go(best);
+    });
+    trackEl.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Home') go(0);
+      else if (ev.key === 'End') go(steps.length - 1);
+      else return;
+      ev.preventDefault();
+      stop();
+    });
+    panel.addEventListener('keydown', (ev) => {
+      const tag = (ev.target as HTMLElement).tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        stop();
+        go(ev.key === 'ArrowRight' ? current + 1 : Math.max(current - 1, 0));
+      }
+    });
+
+    // 任何视图里选中节点：时间条和列表跟着走；不是播放器自己触发的选择会暂停播放
+    listeners.push((id, origin) => {
+      if (origin !== 'story' && origin !== 'init') stop();
+      const n = byId.get(id)!;
+      const i = stepIndex.get(id);
+      if (i !== undefined) sync(i);
+      else {
+        railItems.forEach((el) => el.classList.remove('current'));
+      }
+      if (origin !== 'init') renderEvCard(n);
+    });
+    pathListeners.push(() => {
+      stop();
+      evCard.hidden = true;
+    });
+
+    renderPeriodCard();
+    allBtn.classList.add('on');
+  }
 
   document.addEventListener('hv:path', (ev) => {
     const { ids, title } = (ev as CustomEvent<PathRequest>).detail;
