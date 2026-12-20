@@ -13,10 +13,12 @@ interface Props {
   description?: string;
   /** 其他语言版本的地址；null 表示该语言没有对应页面（切换时去该语言首页） */
   alternates?: Partial<Record<Lang, string | null>>;
+  /** 不让搜索引擎收录（仍然跟踪页面上的链接） */
+  noindex?: boolean;
 }
 const { path: basePath, lang } = splitLocale(Astro.url.pathname);
 const t = UI[lang];
-const { title, description = t.siteDescription, alternates = {} } = Astro.props;
+const { title, description = t.siteDescription, alternates = {}, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${t.siteName}` : `${t.siteName} · History Visualizer`;
 const path = Astro.url.pathname;
 const nav = [
@@ -47,6 +49,7 @@ const others = LANGS.filter((l) => l !== lang);
     <link rel="manifest" href="/site.webmanifest" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

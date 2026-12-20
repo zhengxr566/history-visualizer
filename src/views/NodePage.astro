@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import TripleView from '../components/TripleView.astro';
 import { getGraph, neighborhood, nodeText, KIND_COLORS, type GraphEdge } from '../lib/graph';
 import { getWeeklies } from '../lib/weekly';
+import { isThinNode } from '../lib/thin-nodes.mjs';
 import { UI, labels, localePath, formatIssue, formatLag, formatPublishDate, formatRange, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -15,6 +16,7 @@ const t = UI[lang];
 const L = labels(lang);
 const href = (p: string) => localePath(lang, p);
 const d = entry.data;
+const thinPage = isThinNode(d);
 const text = await nodeText(entry, lang);
 const full = await getGraph(lang);
 const graph = neighborhood(full, entry.id);
@@ -34,7 +36,7 @@ const relGroups = [
 ].filter((g) => g.edges.length);
 ---
 
-<Base title={text.title} description={text.summary}>
+<Base title={text.title} description={text.summary} noindex={thinPage}>
   <header class="node-head" style={`--kind:${color}`}>
     <p class="eyebrow">
       <span class="kind-pill">{L.kind[d.kind]}</span>

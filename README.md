@@ -50,6 +50,8 @@ src/
 | `wikidata` | | Wikidata QID（如 `Q362`），用于去重；不确定就留空 |
 | `sources` | ✅ | 至少一个 `{ title, url }` |
 
+没有 `significance` 和 `background` 的节点视为内容不足：页面照常生成，但带 `noindex`，也不进 sitemap（见 `src/lib/thin-nodes.mjs`）。
+
 **id 命名**：小写英文 + 连字符，如 `suez-crisis`、`ferdinand-de-lesseps`。新增前先搜索 `src/content/nodes/` 是否已有同一事件，**优先复用已有节点**，网络才能越织越密。
 
 ### 关系 `src/content/relations/<专题>.yaml`

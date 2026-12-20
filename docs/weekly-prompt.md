@@ -15,6 +15,7 @@
   - `significance`：一句话说明它为什么重要，写判断而非复述经过；
   - `background`：2–3 段背景叙述，段落之间空一行；
   - `keyFacts`：3–4 条可核查的关键事实。
+- 既没有 `significance` 也没有 `background` 的节点页会加 noindex、不进 sitemap（规则见 `src/lib/thin-nodes.mjs`）。希望被搜索引擎收录的节点，至少要写其中一项。
 - 不确定的数字不要写；写概数（"约半年""一到两周"）时要有来源支撑。
 
 ## 3. 关系（`src/content/relations/<专题名>.yaml`）
