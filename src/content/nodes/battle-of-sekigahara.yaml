@@ -1,0 +1,9 @@
+kind: event
+title: { zh: 关原之战, en: Battle of Sekigahara }
+start: "1600-10-21"
+location: { name: 关原, lat: 35.37, lng: 136.46 }
+summary: >-
+  丰臣秀吉死后，德川家康率领的东军与石田三成等人组织的西军在美浓国关原决战。西军的小早川秀秋等人临阵倒戈，东军在一天之内获胜。德川家康由此成为全国最有实力的人物，并借机重新分配大名领地。
+tags: [日本, 战国时代, 德川家康, 内战]
+sources:
+  - { title: "Wikipedia: Battle of Sekigahara", url: "https://en.wikipedia.org/wiki/Battle_of_Sekigahara" }

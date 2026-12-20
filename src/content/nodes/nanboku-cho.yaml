@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 南北朝, en: Nanboku-chō period }
+start: "1336"
+end: "1392"
+location: { name: 吉野, lat: 34.37, lng: 135.86 }
+summary: >-
+  足利尊氏在京都另立天皇（北朝），后醍醐天皇逃往吉野，坚持自己才是正统（南朝），两个朝廷并立近六十年。1392 年，在第三代将军足利义满主持下，南朝天皇把皇位让给北朝，两朝合一。
+tags: [日本, 南北朝, 室町时代, 皇统]
+sources:
+  - { title: "Wikipedia: Nanboku-chō period", url: "https://en.wikipedia.org/wiki/Nanboku-ch%C5%8D_period" }

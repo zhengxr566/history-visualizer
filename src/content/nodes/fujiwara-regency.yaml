@@ -1,0 +1,26 @@
+kind: event
+title: { zh: 摄关政治, en: Fujiwara regency (sekkan politics) }
+start: "0858"
+end: "1068"
+location: { name: 平安京（京都）, lat: 35.02, lng: 135.75 }
+summary: >-
+  平安时代中期，藤原北家通过把女儿嫁给天皇、以外祖父身份担任摄政或关白，长期掌握朝政，史称摄关政治。
+  本节点以 858 年藤原良房在外孙清和天皇年幼即位后实际摄政为起点，到 1068 年与藤原氏没有外戚关系的后三条天皇即位为止。
+significance: >-
+  摄关政治确立了"天皇在位、他人执政"的模式：权臣不取代天皇，而是借天皇的名义统治，这成为此后院政和幕府的先例。
+background: |-
+  藤原氏出自大化改新功臣中臣镰足。到 9 世纪，藤原北家通过联姻成为天皇的外戚，并在政争中排挤其他贵族。858 年，年幼的清和天皇即位，外祖父藤原良房实际代行政务；866 年应天门之变后，他正式受命摄政，是第一位非皇族出身的摄政。这里取 858 年为起点，是因为实际执政从这时开始；也有人以 866 年的正式任命为起点。
+
+  此后，天皇年幼时由摄政代行，成年后由关白辅佐，两种职位合称"摄关"。藤原基经是第一位关白。10 世纪后期起，摄关之位基本由藤原北家独占，在藤原道长和其子赖通时达到顶峰。
+
+  摄关的权力依赖外戚身份。赖通的女儿没有生下皇子，1068 年即位的后三条天皇母亲不是藤原氏，摄关家对朝政的控制由此减弱。摄关职位本身一直保留到明治初年，但已不再是权力中心。
+keyFacts:
+  - 858 年藤原良房实际摄政，866 年正式受命摄政
+  - 藤原基经是第一位关白
+  - 藤原道长、赖通父子时期是摄关政治的顶峰
+  - 1068 年后三条天皇即位，摄关家失去外戚地位
+tags: [日本, 平安时代, 藤原氏, 摄政, 外戚]
+sources:
+  - { title: "Wikipedia: Fujiwara regents", url: "https://en.wikipedia.org/wiki/Fujiwara_regents" }
+  - { title: "Wikipedia: Fujiwara no Yoshifusa", url: "https://en.wikipedia.org/wiki/Fujiwara_no_Yoshifusa" }
+  - { title: "Wikipedia: Fujiwara no Michinaga", url: "https://en.wikipedia.org/wiki/Fujiwara_no_Michinaga" }

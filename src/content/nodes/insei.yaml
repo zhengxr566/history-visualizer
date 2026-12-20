@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 院政, en: Cloistered rule (insei) }
+start: "1086"
+location: { name: 平安京（京都）, lat: 35.02, lng: 135.75 }
+summary: >-
+  1086 年，白河天皇让位给年幼的儿子堀河天皇，自己以上皇身份继续掌握朝政，开创了院政。退位的上皇以父亲或祖父的身份压过在位天皇和摄关，
+  白河、鸟羽、后白河三位上皇先后主政约一个世纪；上皇与天皇、摄关家之间的矛盾，也为武士介入朝政打开了大门。
+tags: [日本, 平安时代, 院政, 上皇]
+sources:
+  - { title: "Wikipedia: Cloistered rule", url: "https://en.wikipedia.org/wiki/Cloistered_rule" }
+  - { title: "Wikipedia: Emperor Shirakawa", url: "https://en.wikipedia.org/wiki/Emperor_Shirakawa" }

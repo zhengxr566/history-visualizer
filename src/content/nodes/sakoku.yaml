@@ -1,0 +1,9 @@
+kind: concept
+title: { zh: 锁国, en: Sakoku }
+start: "1639"
+location: { name: 长崎出岛, lat: 32.74, lng: 129.87 }
+summary: >-
+  江户幕府在 1630 年代陆续发布禁令，禁止日本人出海和归国、禁止天主教，1639 年驱逐葡萄牙人。此后对外交往限定在长崎（荷兰、中国）、对马（朝鲜）、萨摩（琉球）、松前（阿伊努）等渠道。"锁国"一词出现于 19 世纪初，许多历史学家认为日本并未真正封闭，更倾向于称之为"海禁"或受控的对外关系。
+tags: [日本, 江户时代, 对外关系, 天主教]
+sources:
+  - { title: "Wikipedia: Sakoku", url: "https://en.wikipedia.org/wiki/Sakoku" }

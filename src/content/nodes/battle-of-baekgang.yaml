@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 白村江之战, en: Battle of Baekgang }
+start: "0663"
+location: { name: 白村江（今锦江入海口一带）, lat: 36.0, lng: 126.7 }
+summary: >-
+  660 年百济被唐和新罗联军所灭后，倭国（大和朝廷）出兵支持百济遗民复国。663 年，倭与百济复国军在白村江被唐和新罗联军击败，复国失败。
+  双方兵力和船只的数字在各种史料中差别很大，不宜确指。
+significance: 这次惨败让大和朝廷感到唐的威胁，加快了修筑防御和建设中央集权国家的步伐。
+tags: [日本, 朝鲜半岛, 唐朝, 百济, 新罗, 战争]
+sources:
+  - { title: "Wikipedia: Battle of Baekgang", url: "https://en.wikipedia.org/wiki/Battle_of_Baekgang" }

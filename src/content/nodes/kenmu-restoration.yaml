@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 建武新政, en: Kenmu Restoration }
+start: "1333"
+end: "1336"
+location: { name: 京都, lat: 35.01, lng: 135.77 }
+summary: >-
+  1333 年，后醍醐天皇联合足利尊氏、新田义贞等武士推翻镰仓幕府，恢复天皇亲政。但新政在论功行赏上偏向朝廷公家，武士不满。1335 年足利尊氏起兵反叛，次年攻入京都，新政失败。
+tags: [日本, 天皇亲政, 后醍醐天皇, 足利尊氏]
+sources:
+  - { title: "Wikipedia: Kenmu Restoration", url: "https://en.wikipedia.org/wiki/Kenmu_Restoration" }
+  - { title: "Wikipedia: Emperor Go-Daigo", url: "https://en.wikipedia.org/wiki/Emperor_Go-Daigo" }

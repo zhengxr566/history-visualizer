@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 迁都平城京, en: Move of the capital to Heijō-kyō }
+start: "0710"
+end: "0784"
+location: { name: 平城京（奈良）, lat: 34.69, lng: 135.79 }
+summary: >-
+  710 年，元明天皇把都城从藤原京迁到平城京（今奈良市）。平城京仿照唐长安城规划，棋盘式街道，北部中央设宫城。
+  此后到 784 年迁都长冈京为止的时期称为奈良时代。
+tags: [日本, 奈良时代, 都城, 唐朝影响]
+sources:
+  - { title: "Wikipedia: Heijō-kyō", url: "https://en.wikipedia.org/wiki/Heij%C5%8D-ky%C5%8D" }
+  - { title: "Wikipedia: Nara period", url: "https://en.wikipedia.org/wiki/Nara_period" }

@@ -1,0 +1,25 @@
+kind: event
+title: { zh: 迁都平安京, en: Move of the capital to Heian-kyō }
+start: "0794"
+location: { name: 平安京（京都）, lat: 35.02, lng: 135.75 }
+summary: >-
+  794 年，桓武天皇把都城迁到平安京（今京都市）。此后直到明治初年迁往东京，京都一直是天皇和朝廷所在地。
+  从迁都到 12 世纪末镰仓幕府建立的约四百年，称为平安时代。
+significance: >-
+  平安京是此后一千多年天皇所在的都城；后来幕府把政治中心移到镰仓或江户，京都仍是名义上的权威所在，"天皇在京都、实权在别处"的格局由此成形。
+background: |-
+  奈良时代后期，平城京的大寺院势力和皇位继承纷争困扰朝廷。桓武天皇即位后，先在 784 年迁都长冈京，但营建期间主持者藤原种继被暗杀，又接连发生灾异，长冈京很快被放弃。
+
+  794 年，桓武天皇迁都平安京。新都同样仿照长安规划，但没有把奈良的大寺院迁入城内。桓武天皇还对东北的虾夷用兵，并整顿地方行政。
+
+  平安时代前期，律令体制仍在运作；之后，班田制逐渐松弛，私人庄园增加，朝廷实权先后转入藤原氏摄关和退位的上皇手中，地方武士则逐渐兴起。
+keyFacts:
+  - 794 年桓武天皇迁都平安京
+  - 之前的长冈京（784 年）仅使用约十年即被放弃
+  - 京都作为天皇所在地，一直延续到明治初年迁往东京
+  - 平安时代通常定为 794 年至 1185 年前后
+tags: [日本, 平安时代, 都城, 京都]
+sources:
+  - { title: "Wikipedia: Heian-kyō", url: "https://en.wikipedia.org/wiki/Heian-ky%C5%8D" }
+  - { title: "Wikipedia: Heian period", url: "https://en.wikipedia.org/wiki/Heian_period" }
+  - { title: "Wikipedia: Emperor Kanmu", url: "https://en.wikipedia.org/wiki/Emperor_Kanmu" }

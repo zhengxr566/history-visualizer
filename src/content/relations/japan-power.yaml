@@ -1,0 +1,220 @@
+# 专题：日本政权更替——天皇、贵族与幕府
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。mechanisms: political economic military ideological legal geographic technological social
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 大和与律令国家 ──
+  - from: yamato-kingship
+    to: seventeen-article-constitution
+    type: context
+    strength: background
+    mechanisms: [political, ideological]
+    note: 大和王权在豪族联合的基础上，开始尝试以佛教和儒家理念确立以大王为中心的秩序
+  - from: seventeen-article-constitution
+    to: taika-reform
+    type: precedent
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 以君主为中心、官僚奉公的理念，为大化改新的中央集权改革提供了思想先例
+  - from: founding-of-tang
+    to: taika-reform
+    type: context
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 隋唐的律令和官僚制度是改革的主要模板，留学生和遣唐使把这些制度带回日本
+    analysis: >-
+      6 世纪末到 7 世纪，大和朝廷多次派遣使者和留学生前往隋唐。这些人回国后参与了大化改新，
+      公地公民、户籍和班田收授等设想都参照了隋唐的均田制、户籍制和律令。改革的推进并不顺利，
+      但"以中国式律令建立中央集权国家"这一方向由此确立。
+  - from: taika-reform
+    to: taiho-code
+    type: led_to
+    strength: direct
+    mechanisms: [political, legal]
+    note: 大化改新提出的集权方针，经过半个多世纪的推进，最终以大宝律令确立为完整的法制
+  - from: battle-of-baekgang
+    to: taiho-code
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 白村江战败后，朝廷担心唐和新罗来攻，加紧修筑防御和整备国家体制，促进了律令国家的形成
+    analysis: >-
+      663 年大和与百济遗民的联军在白村江被唐和新罗击败，朝廷随即在九州和濑户内海沿岸修筑山城、设置防人和烽火。
+      许多研究认为，这种外部危机感推动了户籍编制和兵制整备，使中央集权改革从设想变成了必须。
+  - from: taiho-code
+    to: heijo-kyo
+    type: led_to
+    strength: contributing
+    mechanisms: [political]
+    note: 律令国家需要一个与之相称的固定都城，平城京仿照唐长安的格局建造
+  - from: heijo-kyo
+    to: heian-kyo
+    type: led_to
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 桓武天皇迁都，一般认为是为了摆脱奈良寺院势力的影响、确立新的皇统
+  # ── 平安：从天皇到贵族、上皇 ──
+  - from: heian-kyo
+    to: fujiwara-regency
+    type: context
+    strength: background
+    mechanisms: [political, social]
+    note: 平安京的宫廷政治中，藤原氏通过把女儿嫁给天皇、以外祖父身份担任摄政关白掌握实权
+  - from: japanese-emperor-system
+    to: fujiwara-regency
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 天皇的权威不可替代，但实际政务可以由他人代行，这让藤原氏能"借天皇之名"执政而不必取而代之
+    analysis: >-
+      在日本，掌握实权的人几乎从不废除天皇或自立为帝，而是通过控制天皇来行使权力：先是藤原氏的摄关，
+      然后是上皇的院政，再后来是幕府将军。天皇作为正当性的来源被保留，实际统治权却一再转移。
+      这与中国以改朝换代实现权力更替的方式形成鲜明对比。
+  - from: fujiwara-regency
+    to: insei
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 与藤原氏没有外戚关系的后三条天皇亲政后，白河天皇退位以上皇身份执政，开始院政
+  - from: insei
+    to: genpei-war
+    type: context
+    strength: contributing
+    mechanisms: [political, military]
+    note: 院政时期皇室和贵族的内部争斗（保元、平治之乱）借助武士的武力解决，平氏由此崛起，源平对立随之加深
+  # ── 镰仓：武家政权的确立 ──
+  - from: genpei-war
+    to: kamakura-shogunate
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 源赖朝击败平氏后，在镰仓建立了以御家人为基础的武家政权
+  - from: kamakura-shogunate
+    to: jokyu-war
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 后鸟羽上皇试图推翻幕府，反被击败，幕府的权力从东国扩展到全国，并设立六波罗探题监视朝廷
+  - from: kublai-khan
+    to: mongol-invasions-of-japan
+    type: involved
+    mechanisms: [military, political]
+  - from: mongol-invasions-of-japan
+    to: kenmu-restoration
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [economic, military, political]
+    note: 抵御元军耗费巨大，却没有新的土地可以奖赏御家人，武士对幕府的不满加深
+    analysis: >-
+      镰仓幕府以"御恩与奉公"维系与御家人的关系：武士出战，幕府以土地作为奖赏。两次抵御元军都是防御战，
+      没有获得可以分配的土地，许多御家人负债累累。传统说法认为这是幕府衰落的重要原因；
+      也有研究强调北条氏专权、分割继承导致的武士贫困等长期因素，蒙古来袭只是加速了这些问题。
+  # ── 室町与战国 ──
+  - from: japanese-emperor-system
+    to: kenmu-restoration
+    type: context
+    strength: background
+    mechanisms: [ideological, political]
+    note: 后醍醐天皇以恢复天皇亲政为目标推翻镰仓幕府，是天皇试图重新掌握实权的少数尝试之一
+  - from: kenmu-restoration
+    to: muromachi-shogunate
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 新政偏重公家、赏罚不公，足利尊氏起兵与天皇决裂，拥立另一位天皇并开设幕府
+  - from: kenmu-restoration
+    to: nanboku-cho
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 后醍醐天皇逃往吉野另立朝廷，形成南北两个朝廷并立
+  - from: muromachi-shogunate
+    to: nanboku-cho
+    type: involved
+    mechanisms: [political, military]
+  - from: muromachi-shogunate
+    to: onin-war
+    type: context
+    strength: contributing
+    mechanisms: [political, military]
+    note: 室町幕府依赖各地守护大名的支持，将军权力有限；将军家和管领家的继承之争最终引发全国性的内战
+  - from: onin-war
+    to: oda-nobunaga
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 应仁之乱后幕府失去控制力，各地大名互相兼并，进入战国时代，织田信长从尾张崛起
+  # ── 统一与江户 ──
+  - from: oda-nobunaga
+    to: toyotomi-unification
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 信长在本能寺之变中身亡后，部将羽柴（丰臣）秀吉继承了他的事业并完成统一
+  - from: toyotomi-unification
+    to: japanese-invasions-of-korea
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 统一后秀吉两次出兵朝鲜，目标指向明朝，战争在他死后结束
+  - from: japanese-invasions-of-korea
+    to: battle-of-sekigahara
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [military, political]
+    note: 出兵朝鲜消耗了西国大名的实力，也加深了丰臣家臣之间的对立
+  - from: toyotomi-unification
+    to: battle-of-sekigahara
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 秀吉死时继承人秀赖年幼，五大老之首德川家康与石田三成等人的对立演变为全国规模的决战
+  - from: battle-of-sekigahara
+    to: tokugawa-shogunate
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 家康在关原获胜，1603 年受封征夷大将军，开设江户幕府
+  - from: tokugawa-shogunate
+    to: satsuma-invasion-of-ryukyu
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 萨摩藩在幕府许可下出兵琉球，此后琉球在继续向中国朝贡的同时受萨摩控制
+  - from: tokugawa-shogunate
+    to: sakoku
+    type: led_to
+    strength: direct
+    mechanisms: [political, economic, ideological]
+    note: 幕府为禁止天主教、垄断对外贸易，逐步限制海外往来，只在长崎等少数窗口与外界接触
+  # ── 开国与维新 ──
+  - from: sakoku
+    to: perry-expedition
+    type: context
+    strength: background
+    mechanisms: [political, economic]
+    note: 美国希望日本为捕鲸船和商船开放港口，以武力威慑要求幕府放弃限制通商的体制
+  - from: first-opium-war
+    to: perry-expedition
+    type: context
+    strength: background
+    mechanisms: [military, ideological]
+    note: 清朝在鸦片战争中战败，让日本朝野认识到西方的军事优势，幕府在佩里来航时选择了妥协
+  - from: perry-expedition
+    to: meiji-restoration
+    type: led_to
+    strength: contributing
+    mechanisms: [political, ideological, military]
+    note: 被迫开国和不平等条约削弱了幕府的威信，"尊王攘夷"运动兴起，萨摩、长州等藩最终推翻幕府
+    analysis: >-
+      幕府在没有获得天皇同意的情况下签订通商条约，反对者便以"尊王"为旗号批评幕府。
+      萨摩、长州在与西方的冲突中认识到攘夷不可行，转而联合倒幕。1867 年将军德川庆喜奉还大政，
+      次年朝廷宣布"王政复古"，戊辰战争后幕府体制彻底结束。
+  - from: japanese-emperor-system
+    to: meiji-restoration
+    type: context
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 倒幕派以恢复天皇统治为名义，明治政府随后把天皇置于近代国家的中心

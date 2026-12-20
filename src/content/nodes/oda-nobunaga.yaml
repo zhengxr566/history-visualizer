@@ -1,0 +1,11 @@
+kind: person
+title: { zh: 织田信长, en: Oda Nobunaga }
+start: "1534"
+end: "1582"
+location: { name: 安土城, lat: 35.16, lng: 136.14 }
+summary: >-
+  尾张国的战国大名。1560 年在桶狭间击败今川义元，1568 年拥立足利义昭进入京都，1573 年又将其逐出，室町幕府实际结束。他控制了近畿及周边大片地区，1582 年在京都本能寺遭家臣明智光秀袭击身亡。
+tags: [日本, 战国时代, 统一, 战国大名]
+sources:
+  - { title: "Wikipedia: Oda Nobunaga", url: "https://en.wikipedia.org/wiki/Oda_Nobunaga" }
+  - { title: "Wikipedia: Honnō-ji incident", url: "https://en.wikipedia.org/wiki/Honn%C5%8D-ji_incident" }

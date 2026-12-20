@@ -21,8 +21,6 @@ export interface PathRequest {
 type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init' | 'story';
 
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
-/** 疆域图层的初始视野（目前只有中国朝代专题使用） */
-const TERRITORY_VIEW: maplibregl.LngLatBoundsLike = [[78, 17], [132, 50]];
 /** 政权并立图在时间条中的位置（px） */
 const BAND_TOP = 56;
 const BAND_LANE = 13;
@@ -316,8 +314,8 @@ function init(root: HTMLElement) {
           'text-opacity': ['case', ['boolean', ['feature-state', 'future'], false], 0.2, 1],
         },
       });
-      // 有疆域图层时以整个疆域范围为视野，播放时不再放大到单个事件
-      map.fitBounds(territoryUrl ? TERRITORY_VIEW : bounds, { padding: 50, maxZoom: 6, duration: 0 });
+      // 有疆域图层时，疆域数据加载后改用其中的 view 作为视野，播放时也不再放大到单个事件
+      map.fitBounds(bounds, { padding: 50, maxZoom: 6, duration: 0 });
 
       map.on('click', 'nodes', (ev) => {
         const id = ev.features?.[0]?.properties?.id;
@@ -416,8 +414,9 @@ function init(root: HTMLElement) {
       });
       fetch(territoryUrl!)
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then((data: GeoJSON.FeatureCollection) => {
+        .then((data: GeoJSON.FeatureCollection & { view?: maplibregl.LngLatBoundsLike }) => {
           (map.getSource('territories') as maplibregl.GeoJSONSource).setData(data);
+          if (data.view) map.fitBounds(data.view, { padding: 30, duration: 0 });
           const pieces = data.features
             .filter((f) => f.properties?.role === 'label')
             .map((f) => ({ name: String(f.properties![nameKey]), color: String(f.properties!.color), from: Number(f.properties!.from), to: Number(f.properties!.to) }))

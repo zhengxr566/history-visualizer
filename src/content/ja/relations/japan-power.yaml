@@ -1,0 +1,117 @@
+# src/content/relations/japan-power.yaml の日本語訳（from + to で原文と対応）
+relations:
+  # ── ヤマト王権と律令国家 ──
+  - from: yamato-kingship
+    to: seventeen-article-constitution
+    note: ヤマト王権は豪族の連合を基盤としながら、仏教と儒教の理念によって大王を中心とする秩序を打ち立てようとし始めた
+  - from: seventeen-article-constitution
+    to: taika-reform
+    note: 君主を中心とし官人が公に仕えるという理念は、大化の改新による中央集権化の思想的な先例となった
+  - from: founding-of-tang
+    to: taika-reform
+    note: 隋唐の律令と官僚制度が改革の主な手本となり、留学生や遣唐使がこれらの制度を日本に持ち帰った
+    analysis: >-
+      6世紀末から7世紀にかけて、ヤマト王権はたびたび使者と留学生を隋唐に送った。彼らは帰国後に大化の改新に加わり、
+      公地公民、戸籍、班田収授といった構想はいずれも隋唐の均田制、戸籍制度、律令を参考にしていた。改革の進展は順調ではなかったが、
+      「中国式の律令によって中央集権国家を築く」という方向はここで定まった。
+  - from: taika-reform
+    to: taiho-code
+    note: 大化の改新が打ち出した集権化の方針は、半世紀あまりの歩みを経て、最終的に大宝律令という完成した法制として確立した
+  - from: battle-of-baekgang
+    to: taiho-code
+    note: 白村江の敗戦後、朝廷は唐と新羅の来襲を恐れて防備と国家体制の整備を急ぎ、律令国家の形成が促された
+    analysis: >-
+      663年、倭と百済遺民の連合軍は白村江で唐と新羅に敗れ、朝廷はただちに九州や瀬戸内海沿岸に山城を築き、防人と烽を置いた。
+      多くの研究は、こうした対外的な危機感が戸籍の作成や兵制の整備を後押しし、中央集権化の改革を構想から必須の課題へと変えたと考えている。
+  - from: taiho-code
+    to: heijo-kyo
+    note: 律令国家にはそれにふさわしい恒久的な都が必要であり、平城京は唐の長安にならった配置で造営された
+  - from: heijo-kyo
+    to: heian-kyo
+    note: 桓武天皇の遷都は、一般に奈良の寺院勢力の影響から離れ、新しい皇統を確立するためだったと考えられている
+  # ── 平安時代：天皇から貴族、上皇へ ──
+  - from: heian-kyo
+    to: fujiwara-regency
+    note: 平安京の宮廷政治のなかで、藤原氏は娘を天皇に嫁がせ、外祖父として摂政・関白に就いて実権を握った
+  - from: japanese-emperor-system
+    to: fujiwara-regency
+    note: 天皇の権威は替えがきかないが、実際の政務は他の者が代行できた。このため藤原氏は天皇に取って代わることなく「天皇の名を借りて」政治を執ることができた
+    analysis: >-
+      日本では、実権を握った者が天皇を廃したり自ら帝位に就いたりすることはほとんどなく、天皇を掌握することで権力を行使した。まず藤原氏の摂関、
+      次に上皇の院政、さらにその後は幕府の将軍である。天皇は正統性の源泉として残され、実際の統治権は何度も移っていった。
+      これは中国で王朝交代によって権力の交代が行われたのとは対照的である。
+  - from: fujiwara-regency
+    to: insei
+    note: 藤原氏と外戚関係のない後三条天皇が親政を行ったのち、白河天皇が退位して上皇として政治を執り、院政が始まった
+  - from: insei
+    to: genpei-war
+    note: 院政期の皇室と貴族の内部抗争（保元・平治の乱）は武士の武力によって決着がつけられ、これを機に平氏が台頭し、源平の対立も深まった
+  # ── 鎌倉時代：武家政権の確立 ──
+  - from: genpei-war
+    to: kamakura-shogunate
+    note: 源頼朝は平氏を破ったのち、鎌倉に御家人を基盤とする武家政権を築いた
+  - from: kamakura-shogunate
+    to: jokyu-war
+    note: 後鳥羽上皇は幕府を倒そうとしたが逆に敗れ、幕府の権力は東国から全国へ広がって、朝廷を監視する六波羅探題が置かれた
+  - from: mongol-invasions-of-japan
+    to: kenmu-restoration
+    note: 元軍の撃退には莫大な費用がかかったが、御家人に恩賞として与える新しい土地はなく、武士の幕府への不満が深まった
+    analysis: >-
+      鎌倉幕府は「御恩と奉公」によって御家人との関係を保っていた。武士が出陣し、幕府は土地を恩賞として与える。二度の元寇はいずれも防衛戦で、
+      分配できる土地は得られず、多くの御家人が借財を重ねた。従来の説ではこれが幕府衰退の重要な原因とされてきた。
+      一方で、北条氏の専制や分割相続による武士の窮乏といった長期的な要因を強調し、元寇はそれらの問題を加速させたにすぎないとする研究もある。
+  # ── 室町時代と戦国時代 ──
+  - from: japanese-emperor-system
+    to: kenmu-restoration
+    note: 後醍醐天皇が天皇親政の復活を目指して鎌倉幕府を倒したのは、天皇が実権を取り戻そうとした数少ない試みの一つである
+  - from: kenmu-restoration
+    to: muromachi-shogunate
+    note: 新政は公家に偏り、恩賞も公平でなかった。足利尊氏は兵を挙げて天皇と決別し、別の天皇を擁立して幕府を開いた
+  - from: kenmu-restoration
+    to: nanboku-cho
+    note: 後醍醐天皇は吉野に逃れて別の朝廷を立て、南北二つの朝廷が並び立つことになった
+  - from: muromachi-shogunate
+    to: onin-war
+    note: 室町幕府は各地の守護大名の支持に頼っており、将軍の権力は限られていた。将軍家と管領家の後継争いが、ついに全国規模の内乱を引き起こした
+  - from: onin-war
+    to: oda-nobunaga
+    note: 応仁の乱の後、幕府は統制力を失い、各地の大名が互いに争って併合を進める戦国時代に入った。織田信長は尾張から台頭した
+  # ── 統一と江戸時代 ──
+  - from: oda-nobunaga
+    to: toyotomi-unification
+    note: 信長が本能寺の変で倒れた後、家臣の羽柴（豊臣）秀吉がその事業を受け継いで統一を成し遂げた
+  - from: toyotomi-unification
+    to: japanese-invasions-of-korea
+    note: 統一後、秀吉は明を目標に二度朝鮮へ出兵し、戦争は秀吉の死後に終わった
+  - from: japanese-invasions-of-korea
+    to: battle-of-sekigahara
+    note: 朝鮮出兵は西国大名の力を消耗させ、豊臣家臣の間の対立も深めた
+  - from: toyotomi-unification
+    to: battle-of-sekigahara
+    note: 秀吉が死んだとき後継者の秀頼は幼く、五大老筆頭の徳川家康と石田三成らの対立が全国規模の決戦へと発展した
+  - from: battle-of-sekigahara
+    to: tokugawa-shogunate
+    note: 家康は関ヶ原で勝利し、1603年に征夷大将軍に任じられて江戸幕府を開いた
+  - from: tokugawa-shogunate
+    to: satsuma-invasion-of-ryukyu
+    note: 薩摩藩は幕府の許可を得て琉球に出兵した。以後、琉球は中国への朝貢を続けながら薩摩の支配を受けた
+  - from: tokugawa-shogunate
+    to: sakoku
+    note: 幕府はキリスト教を禁じ対外貿易を独占するため、しだいに海外との往来を制限し、長崎など少数の窓口でのみ外部と接触した
+  # ── 開国と維新 ──
+  - from: sakoku
+    to: perry-expedition
+    note: アメリカは捕鯨船と商船のために日本が港を開くことを望み、武力による威圧で幕府に通商制限の体制を捨てるよう求めた
+  - from: first-opium-war
+    to: perry-expedition
+    note: 清がアヘン戦争に敗れたことで、日本の朝野は西洋の軍事的優位を認識し、幕府はペリー来航に際して妥協を選んだ
+  - from: perry-expedition
+    to: meiji-restoration
+    note: 強いられた開国と不平等条約は幕府の威信を損ない、「尊王攘夷」運動が起こって、薩摩・長州などの藩が最終的に幕府を倒した
+    analysis: >-
+      幕府が天皇の勅許を得ないまま通商条約を結ぶと、反対派は「尊王」を旗印に幕府を批判した。
+      薩摩と長州は西洋との衝突を通じて攘夷が不可能であることを悟り、手を結んで倒幕へと転じた。1867年に将軍徳川慶喜が大政奉還を行い、
+      翌年朝廷が「王政復古」を宣言して、戊辰戦争を経て幕府の体制は完全に終わった。
+  - from: japanese-emperor-system
+    to: meiji-restoration
+    note: 倒幕派は天皇による統治の回復を大義名分とし、明治政府はその後、天皇を近代国家の中心に据えた

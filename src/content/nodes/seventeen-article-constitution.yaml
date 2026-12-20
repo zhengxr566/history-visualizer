@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 十七条宪法, en: Seventeen-article constitution }
+start: "0604"
+location: { name: 飞鸟, lat: 34.47, lng: 135.82 }
+summary: >-
+  据《日本书纪》记载，604 年圣德太子制定了十七条宪法。它不是现代意义上的法律，而是对官员的道德训诫，强调"以和为贵"、崇敬佛法、服从君主。
+  它是否真出自圣德太子，学界一直有争论，有人认为是后世编撰时的追记或改写。
+tags: [日本, 飞鸟时代, 圣德太子, 儒学, 佛教]
+sources:
+  - { title: "Wikipedia: Seventeen-article constitution", url: "https://en.wikipedia.org/wiki/Seventeen-article_constitution" }
+  - { title: "Wikipedia: Prince Shōtoku", url: "https://en.wikipedia.org/wiki/Prince_Sh%C5%8Dtoku" }

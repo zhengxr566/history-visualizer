@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 壬辰战争（文禄·庆长之役）, en: Japanese invasions of Korea (1592–1598) }
+start: "1592"
+end: "1598"
+location: { name: 釜山, lat: 35.10, lng: 129.04 }
+summary: >-
+  丰臣秀吉统一日本后，两次派兵进攻朝鲜，意图经朝鲜进攻明朝。朝鲜在明朝援军支持下抵抗，朝鲜水军在李舜臣指挥下切断日军海上补给。1598 年秀吉去世后日军撤回，战争给朝鲜半岛造成严重破坏。
+tags: [日本, 朝鲜, 明朝, 战国时代, 丰臣秀吉]
+sources:
+  - { title: "Wikipedia: Japanese invasions of Korea (1592–1598)", url: "https://en.wikipedia.org/wiki/Japanese_invasions_of_Korea_(1592%E2%80%931598)" }

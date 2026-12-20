@@ -1,0 +1,25 @@
+kind: organization
+title: { zh: 室町幕府, en: Ashikaga (Muromachi) shogunate }
+start: "1338"
+end: "1573"
+location: { name: 京都室町, lat: 35.03, lng: 135.76 }
+summary: >-
+  1338 年足利尊氏被北朝任命为征夷大将军，开创第二个武家政权。幕府设在京都，后来因第三代将军足利义满在室町建造"花之御所"而得名。1573 年末代将军足利义昭被织田信长逐出京都，幕府实际结束。
+significance: >-
+  室町幕府把武家政权搬到京都，与朝廷同城，但它依靠各地守护大名维持统治，中央权力始终有限；这种松散结构在应仁之乱中崩解，导致战国时代。
+background: |-
+  足利尊氏背离建武新政后，在京都拥立北朝天皇，1338 年获封征夷大将军。幕府成立初期正值南北朝对立，内部也有分裂，直到第三代将军足利义满时才稳定下来，并在 1392 年促成南北朝合一。
+
+  足利义满时期是幕府的鼎盛期。他接受明朝册封为"日本国王"，开展勘合贸易，以朝贡形式与明朝通商。这一做法在当时和后世都有争议。
+
+  幕府的统治依靠守护大名。守护在各自领国掌握军事、征税和司法，势力越来越大，将军需要与有力守护协商才能施政。15 世纪中期，将军继承和守护家族内部的纷争交织在一起，最终引发应仁之乱，幕府权威一落千丈。
+keyFacts:
+  - 1338 年足利尊氏被北朝任命为征夷大将军
+  - 1392 年足利义满促成南北朝合一
+  - 足利义满受明朝册封为"日本国王"，开展勘合贸易
+  - 1573 年足利义昭被织田信长逐出京都
+tags: [日本, 幕府, 室町时代, 足利氏]
+sources:
+  - { title: "Wikipedia: Ashikaga shogunate", url: "https://en.wikipedia.org/wiki/Ashikaga_shogunate" }
+  - { title: "Wikipedia: Ashikaga Takauji", url: "https://en.wikipedia.org/wiki/Ashikaga_Takauji" }
+  - { title: "Wikipedia: Muromachi period", url: "https://en.wikipedia.org/wiki/Muromachi_period" }

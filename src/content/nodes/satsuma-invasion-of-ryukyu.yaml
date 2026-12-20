@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 萨摩入侵琉球, en: Invasion of Ryukyu }
+start: "1609"
+location: { name: 首里, lat: 26.22, lng: 127.72 }
+summary: >-
+  1609 年，萨摩藩岛津氏在德川幕府许可下出兵琉球王国，攻占首里，把国王尚宁带到萨摩。此后琉球向萨摩缴纳贡赋，受其控制，同时继续作为明朝（后为清朝）的朝贡国接受册封，形成对中日双方的"两属"状态，萨摩对清朝方面隐瞒了这层控制关系。
+tags: [琉球, 日本, 萨摩藩, 朝贡体系, 江户时代]
+sources:
+  - { title: "Wikipedia: Invasion of Ryukyu", url: "https://en.wikipedia.org/wiki/Invasion_of_Ryukyu" }
+  - { title: "Wikipedia: Ryukyu Kingdom", url: "https://en.wikipedia.org/wiki/Ryukyu_Kingdom" }
