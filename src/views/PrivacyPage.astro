@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { UI, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = UI[lang].privacy;
+type Section = (typeof p.sections)[number];
+---
+
+<Base title={p.title}>
+  <article class="prose privacy">
+    <p class="eyebrow">Privacy</p>
+    <h1>{p.title}</h1>
+    <p class="updated">{p.updated}</p>
+    <p>{p.intro}</p>
+    {p.sections.map((s: Section) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.ps.map((x) => <p>{x}</p>)}
+        {s.links.length > 0 && <ul>{s.links.map((l) => <li><a href={l.href} rel="noopener">{l.label}</a></li>)}</ul>}
+      </>
+    ))}
+    <h2>{p.table.h}</h2>
+    <p>{p.table.intro}</p>
+    <div class="tbl">
+      <table>
+        <thead><tr>{p.table.head.map((h) => <th>{h}</th>)}</tr></thead>
+        <tbody>{p.table.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    {p.sections2.map((s: Section) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.ps.map((x) => <p>{x}</p>)}
+        {s.links.length > 0 && <ul>{s.links.map((l) => <li><a href={l.href} rel="noopener">{l.label}</a></li>)}</ul>}
+      </>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .updated { color: var(--muted); font-size: 0.85rem; }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--paper-2); }
+</style>

@@ -137,7 +137,7 @@ const others = LANGS.filter((l) => l !== lang);
           <p>{t.footNoteText}</p>
         </div>
       </div>
-      <div class="wrap fine">© {new Date().getFullYear()} historyvisualizer.com</div>
+      <div class="wrap fine">© {new Date().getFullYear()} historyvisualizer.com · <a href={localePath(lang, '/privacy/')}>{t.privacyLink}</a></div>
     </footer>
   </body>
 </html>

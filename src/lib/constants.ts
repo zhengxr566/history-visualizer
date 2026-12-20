@@ -80,6 +80,9 @@ export function yearOf(d: string): number {
 /** Google Analytics 4 衡量 ID（G-XXXXXXXXXX）。留空则不加载统计代码；只在正式构建中加载。 */
 export const GA_MEASUREMENT_ID = 'G-KJ9LN9XRDR';
 
+/** Google AdSense 发布商 ID（pub-XXXXXXXXXXXXXXXX）。AdSense 账户开通后填写，/ads.txt 会自动加上授权记录。 */
+export const ADSENSE_PUB_ID = '';
+
 /** 疆域数据的来源与许可（地图署名和关于页共用） */
 export const TERRITORY_SOURCE = 'https://github.com/aourednik/historical-basemaps';
 export const GPL_URL = 'https://www.gnu.org/licenses/gpl-3.0.html';

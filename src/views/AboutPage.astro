@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { UI, labels, type Lang } from '../lib/i18n';
+import { UI, labels, localePath, type Lang } from '../lib/i18n';
 import { GPL_URL, REPO_URL, TERRITORY_SOURCE } from '../lib/constants';
 
 interface Props {
@@ -34,6 +34,6 @@ const L = labels(lang);
       <li><a href={`${REPO_URL}/blob/main/scripts/build-territories.mjs`} rel="noopener">{t.aboutMapsLinks.script}</a></li>
     </ul>
     <h2>{t.aboutPrivacy}</h2>
-    <p>{t.aboutPrivacyText} <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics Opt-out</a></p>
+    <p>{t.aboutPrivacyText}<a href={localePath(lang, '/privacy/')}>{t.privacyLink}</a>{t.privacyLinkAfter}</p>
   </article>
 </Base>

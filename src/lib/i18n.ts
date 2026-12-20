@@ -169,8 +169,80 @@ const zh = {
     '专题中的历史疆域改编自 André Ourednik 等人维护的开源项目 historical-basemaps（GPL-3.0 许可）。中国部分修正了原数据的若干错误，手绘了三国、宋金、西夏等并立政权的分界；日本部分原数据只有大致的海岸线，各时期由谁掌权、南北朝和战国的分割、虾夷等地区的范围都是本站手绘的。所有疆域都做了简化。修订后的疆域文件同样以 GPL-3.0 许可发布，任何人都可以下载、修改和再发布；生成它的脚本公开在本站的代码仓库中。疆域只是近似示意，并非精确边界。',
   aboutMapsLinks: { original: '原始数据', license: 'GPL-3.0 许可全文', file: '本站修订的疆域文件', script: '生成脚本' },
   aboutPrivacy: '隐私',
-  aboutPrivacyText:
-    '本站使用 Google Analytics 统计访问量（页面浏览、来源、设备类型等），数据经 Google 处理，不用于广告，也不与其他数据关联。你可以使用浏览器的隐私设置或 Google 提供的停用插件拒绝统计。',
+  aboutPrivacyText: '本站使用 Google Analytics 统计流量，地图图块从 OpenFreeMap 加载。会处理哪些信息、怎样拒绝，详见',
+  privacyLink: '隐私政策',
+  privacyLinkAfter: '。',
+
+  // 隐私政策
+  privacy: {
+    title: '隐私政策',
+    updated: '最后更新：2026年12月20日',
+    intro:
+      '本政策说明 historyvisualizer.com（以下简称"本站"）在你浏览网站时会处理哪些信息、为什么处理，以及你可以怎样拒绝。本站由个人经营，没有会员注册、留言或表单，不会直接向你收集姓名、电子邮件等可以识别个人身份的信息。',
+    sections: [
+      {
+        h: '本站会处理的信息',
+        ps: [
+          '流量统计：本站使用 Google Analytics 4 统计浏览情况，包括浏览的页面、来源网站、大致地区、设备类型、浏览器和语言等。这些信息以 Cookie 等技术收集，由 Google 处理。本站只查看汇总后的统计报表，用来了解哪些内容有人阅读、改进网站，不会尝试识别具体的访客。根据 Google 的说明，Google Analytics 4 不会记录或保存 IP 地址。',
+          '服务器日志：本站托管在 Cloudflare Pages。为了传送网页和防范攻击，Cloudflare 会处理连线请求中的 IP 地址、浏览器信息等技术数据。',
+          '地图图块：地图的底图从 OpenFreeMap 加载。加载时你的浏览器会直接向 OpenFreeMap 的服务器发出请求，对方因此会收到你的 IP 地址和浏览器信息。',
+          '本站不会在你的浏览器中另行保存个人信息。',
+        ],
+        links: [],
+      },
+      {
+        h: '广告',
+        ps: [
+          '本站将来可能以 Google AdSense 展示广告。届时，Google 等第三方供应商会使用 Cookie，根据你过去浏览本站或其他网站的情况展示广告。Google 使用广告 Cookie，使它和它的合作伙伴能够根据你对本站和互联网上其他网站的浏览情况展示广告。',
+          '你可以在 Google 的广告设置中停用个性化广告，也可以在 aboutads.info 停用其他第三方供应商的个性化广告 Cookie。',
+        ],
+        links: [
+          { label: 'Google 广告设置', href: 'https://adssettings.google.com/' },
+          { label: 'Google 如何使用合作伙伴网站的信息', href: 'https://policies.google.com/technologies/partner-sites' },
+          { label: 'aboutads.info', href: 'https://www.aboutads.info/choices/' },
+        ],
+      },
+    ],
+    table: {
+      h: '传送到外部的信息',
+      intro: '浏览本站时，以下信息会从你的浏览器传送到外部服务：',
+      head: ['服务（提供者）', '传送的信息', '用途'],
+      rows: [
+        ['Google Analytics（Google LLC）', '浏览的页面、来源网站、设备和浏览器信息、Cookie ID', '流量统计'],
+        ['Cloudflare Pages（Cloudflare, Inc.）', 'IP 地址、浏览器信息、请求的网址', '网站托管与安全防护'],
+        ['OpenFreeMap', 'IP 地址、浏览器信息、请求的地图范围', '显示地图'],
+        ['Google AdSense（Google LLC，开始展示广告后）', '浏览的页面、设备信息、Cookie ID', '展示广告与衡量效果'],
+      ],
+    },
+    sections2: [
+      {
+        h: '如何拒绝 Cookie 和统计',
+        ps: ['你可以在浏览器设置中拒绝或删除 Cookie，也可以安装 Google 提供的停用插件拒绝 Google Analytics 统计。拒绝 Cookie 不会影响你阅读本站的内容。'],
+        links: [{ label: 'Google Analytics 停用插件', href: 'https://tools.google.com/dlpage/gaoptout' }],
+      },
+      {
+        h: '第三方提供与跨境传输',
+        ps: [
+          '上述服务的提供者位于美国等地，信息可能在你所在地以外的国家或地区处理和保存。本站不会出售任何信息；除法律要求外，也不会把信息提供给上述服务以外的第三方。各服务如何处理信息，请参阅它们的隐私政策。',
+        ],
+        links: [
+          { label: 'Google 隐私权政策', href: 'https://policies.google.com/privacy' },
+          { label: 'Cloudflare 隐私政策', href: 'https://www.cloudflare.com/privacypolicy/' },
+          { label: 'OpenFreeMap', href: 'https://openfreemap.org/' },
+        ],
+      },
+      {
+        h: '政策的修改',
+        ps: ['本站可能根据服务的变化或法律要求修改本政策。修改后的内容会在本页公布，并更新上方的日期。'],
+        links: [],
+      },
+      {
+        h: '联系方式',
+        ps: ['对本政策或本站内容有疑问，或发现错误，可以在本站代码仓库的 GitHub Issues 中提出。Issues 是公开的，请不要在其中填写个人信息。'],
+        links: [{ label: 'GitHub Issues', href: 'https://github.com/zhengxr566/history-visualizer/issues' }],
+      },
+    ],
+  },
 
   // 三视图（浏览器端）
   tv: {
@@ -334,8 +406,79 @@ const ja: Dict = {
     '特集に表示する歴史上の領域は、André Ourednik らが管理するオープンソースのプロジェクト historical-basemaps（GPL-3.0 ライセンス）をもとにしています。中国については元データの誤りをいくつか修正し、三国、宋と金、西夏など並立した政権の境界を手作業で描きました。日本については元データにおおまかな海岸線しかないため、各時代の支配勢力、南北朝や戦国の分裂、蝦夷などの範囲は当サイトが手作業で描いたものです。いずれも形を簡略化しています。修正した領域ファイルも GPL-3.0 ライセンスで公開しており、誰でもダウンロード、改変、再配布できます。生成に使ったスクリプトは当サイトのコードリポジトリで公開しています。領域はおおよその目安で、正確な境界ではありません。',
   aboutMapsLinks: { original: '元のデータ', license: 'GPL-3.0 ライセンス全文', file: '当サイトで修正した領域ファイル', script: '生成スクリプト' },
   aboutPrivacy: 'プライバシー',
-  aboutPrivacyText:
-    '当サイトはアクセス解析のために Google アナリティクスを使用しています（閲覧ページ、参照元、端末の種類など）。データは Google によって処理され、広告には使用せず、他のデータとも結び付けません。ブラウザのプライバシー設定や Google が提供するオプトアウト アドオンで計測を拒否できます。',
+  aboutPrivacyText: '当サイトはアクセス解析に Google アナリティクスを使用し、地図タイルを OpenFreeMap から読み込んでいます。取り扱う情報と拒否の方法については',
+  privacyLink: 'プライバシーポリシー',
+  privacyLinkAfter: 'をご覧ください。',
+
+  privacy: {
+    title: 'プライバシーポリシー',
+    updated: '最終更新日：2026年12月20日',
+    intro:
+      '本ポリシーは、historyvisualizer.com（以下「当サイト」）をご覧いただく際に、どのような情報をどのような目的で取り扱うか、またそれを拒否する方法について説明するものです。当サイトは個人が運営しており、会員登録、コメント、お問い合わせフォームはありません。氏名やメールアドレスなど、個人を特定できる情報を直接お預かりすることはありません。',
+    sections: [
+      {
+        h: '取り扱う情報',
+        ps: [
+          'アクセス解析：当サイトは Google アナリティクス 4 を使用して、閲覧ページ、参照元サイト、おおよその地域、端末の種類、ブラウザ、言語などを計測しています。これらの情報は Cookie などの技術で収集され、Google によって処理されます。当サイトが確認するのは集計された統計レポートのみで、閲覧状況の把握とサイトの改善に利用し、個々の訪問者を特定することはありません。Google によれば、Google アナリティクス 4 は IP アドレスを記録・保存しません。',
+          'サーバーログ：当サイトは Cloudflare Pages でホスティングしています。ページの配信と攻撃の防止のため、Cloudflare はアクセス時の IP アドレスやブラウザ情報などの技術的なデータを処理します。',
+          '地図タイル：地図の背景は OpenFreeMap から読み込んでいます。読み込みの際、お使いのブラウザから OpenFreeMap のサーバーに直接リクエストが送られるため、IP アドレスとブラウザ情報が同サーバーに送信されます。',
+          '当サイトがお使いのブラウザに個人情報を別途保存することはありません。',
+        ],
+        links: [],
+      },
+      {
+        h: '広告について',
+        ps: [
+          '当サイトでは、今後 Google AdSense による広告を掲載する場合があります。その際、Google などの第三者配信事業者は Cookie を使用して、当サイトや他のサイトへの過去のアクセス情報に基づいて広告を配信します。Google が広告 Cookie を使用することにより、Google やそのパートナーは当サイトやインターネット上の他のサイトへのアクセス情報に基づいて広告を配信できます。',
+          'パーソナライズ広告は Google の広告設定で無効にできます。また、aboutads.info では、他の第三者配信事業者によるパーソナライズ広告用の Cookie を無効にできます。',
+        ],
+        links: [
+          { label: 'Google 広告設定', href: 'https://adssettings.google.com/' },
+          { label: 'Google によるパートナーサイトの情報の使用', href: 'https://policies.google.com/technologies/partner-sites?hl=ja' },
+          { label: 'aboutads.info', href: 'https://www.aboutads.info/choices/' },
+        ],
+      },
+    ],
+    table: {
+      h: '外部に送信される情報',
+      intro: '当サイトの閲覧時に、お使いのブラウザから次の外部サービスへ情報が送信されます。',
+      head: ['送信先（提供者）', '送信される情報', '利用目的'],
+      rows: [
+        ['Google アナリティクス（Google LLC）', '閲覧ページ、参照元、端末・ブラウザ情報、Cookie 識別子', 'アクセス解析'],
+        ['Cloudflare Pages（Cloudflare, Inc.）', 'IP アドレス、ブラウザ情報、リクエストされた URL', 'サイトのホスティングとセキュリティ'],
+        ['OpenFreeMap', 'IP アドレス、ブラウザ情報、リクエストされた地図の範囲', '地図の表示'],
+        ['Google AdSense（Google LLC、広告掲載開始後）', '閲覧ページ、端末情報、Cookie 識別子', '広告の配信と効果測定'],
+      ],
+    },
+    sections2: [
+      {
+        h: 'Cookie とアクセス解析を拒否する方法',
+        ps: ['ブラウザの設定で Cookie を拒否または削除できます。また、Google が提供するオプトアウト アドオンを使うと、Google アナリティクスによる計測を拒否できます。Cookie を拒否しても、当サイトの内容は通常どおりご覧いただけます。'],
+        links: [{ label: 'Google アナリティクス オプトアウト アドオン', href: 'https://tools.google.com/dlpage/gaoptout?hl=ja' }],
+      },
+      {
+        h: '第三者提供と外国への移転',
+        ps: [
+          '上記サービスの提供者は米国などに所在しており、情報は日本国外で処理・保存される場合があります。当サイトが情報を販売することはなく、法令に基づく場合を除き、上記サービス以外の第三者に提供することもありません。各サービスにおける情報の取り扱いについては、それぞれのプライバシーポリシーをご確認ください。',
+        ],
+        links: [
+          { label: 'Google プライバシー ポリシー', href: 'https://policies.google.com/privacy?hl=ja' },
+          { label: 'Cloudflare プライバシーポリシー', href: 'https://www.cloudflare.com/ja-jp/privacypolicy/' },
+          { label: 'OpenFreeMap', href: 'https://openfreemap.org/' },
+        ],
+      },
+      {
+        h: '本ポリシーの変更',
+        ps: ['サービスの変更や法令の改正に応じて、本ポリシーを変更することがあります。変更後の内容は本ページに掲載し、上記の日付を更新します。'],
+        links: [],
+      },
+      {
+        h: 'お問い合わせ',
+        ps: ['本ポリシーや当サイトの内容に関するご質問、誤りのご指摘は、当サイトのコードリポジトリの GitHub Issues でお受けしています。Issues は公開されるため、個人情報は記入しないでください。'],
+        links: [{ label: 'GitHub Issues', href: 'https://github.com/zhengxr566/history-visualizer/issues' }],
+      },
+    ],
+  },
 
   tv: {
     map: '地図',
