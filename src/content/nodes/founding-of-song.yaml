@@ -1,0 +1,24 @@
+kind: event
+title: { zh: 宋朝建立, en: Founding of the Song dynasty }
+start: "0960"
+location: { name: 开封, lat: 34.80, lng: 114.31 }
+summary: >-
+  960 年后周禁军将领赵匡胤在陈桥驿被部下拥立为帝，回师开封建立宋朝，即宋太祖。宋此后陆续消灭南方各国和北汉，结束了五代十国的分裂。
+significance: >-
+  宋朝把收夺武将兵权、以文官治国作为立国原则，从根本上终结了唐中期以来的藩镇割据，但也被认为造成了长期的军事弱势。
+background: |-
+  赵匡胤原为后周殿前都点检，掌握禁军。960 年正月，借口北方边警出兵，行至陈桥驿时被部下以黄袍加身拥立为帝，随即回师开封，后周恭帝禅位。宋以开封为东京，此后用约二十年时间先南后北，至 979 年灭北汉。
+
+  据传统记载，宋太祖在 961 年的一次宴会上劝石守信等禁军将领交出兵权，史称"杯酒释兵权"。这一故事见于宋代笔记和后世史书，现代史家对其具体情节多有质疑，但宋初逐步收夺武将兵权是确定的事实。
+
+  宋朝以文臣主持军政，由枢密院掌兵、将领轮换，并把精兵集中于中央禁军。这套做法防止了武将割据，但也被认为削弱了对外作战能力；宋始终未能收复五代时割让给契丹的燕云十六州。
+keyFacts:
+  - 960 年陈桥兵变，赵匡胤建立宋朝，定都开封
+  - 关于"杯酒释兵权"的传统记载，具体情节有争议
+  - 979 年宋灭北汉，结束五代十国分裂
+  - 宋未能收复燕云十六州
+tags: [宋朝, 统一, 开封, 重文轻武]
+sources:
+  - { title: "Wikipedia: Chenqiao mutiny", url: "https://en.wikipedia.org/wiki/Chenqiao_mutiny" }
+  - { title: "Wikipedia: Emperor Taizu of Song", url: "https://en.wikipedia.org/wiki/Emperor_Taizu_of_Song" }
+  - { title: "Wikipedia: Song dynasty", url: "https://en.wikipedia.org/wiki/Song_dynasty" }

@@ -159,6 +159,11 @@ const zh = {
   aboutSources: '来源与更正',
   aboutSourcesText: '每个节点都列出了参考来源。历史因果往往有多种解释，我们尽量呈现主流观点并标注争议。如发现错误，欢迎来信指正。',
   aboutTranslation: '',
+  aboutMaps: '地图数据',
+  aboutMapsBase: '底图来自 OpenFreeMap，地图数据 © OpenStreetMap 贡献者，以 ODbL 许可提供。',
+  aboutMapsTerritory:
+    '专题中的历史疆域改编自 André Ourednik 等人维护的开源项目 historical-basemaps（GPL-3.0 许可）。本站修正了其中与中国有关的若干错误，手绘了三国、宋金、西夏等并立政权的分界，并做了简化。修订后的疆域文件同样以 GPL-3.0 许可发布，任何人都可以下载、修改和再发布；生成它的脚本公开在本站的代码仓库中。疆域只是近似示意，并非精确边界。',
+  aboutMapsLinks: { original: '原始数据', license: 'GPL-3.0 许可全文', file: '本站修订的疆域文件', script: '生成脚本' },
   aboutPrivacy: '隐私',
   aboutPrivacyText:
     '本站使用 Google Analytics 统计访问量（页面浏览、来源、设备类型等），数据经 Google 处理，不用于广告，也不与其他数据关联。你可以使用浏览器的隐私设置或 Google 提供的停用插件拒绝统计。',
@@ -194,6 +199,13 @@ const zh = {
     storyIntro: '本期共 {n} 个时间点，分为 {p} 个时期。按 ▶ 从最早的事件开始播放。',
     close: '关闭',
     stepOf: '{i} / {n}',
+    bce: '前',
+    territoryNote: '疆域为近似示意，并非精确边界',
+    territoryCredit: '疆域：{src}（{lic}），本站修订',
+    regimeNew: '新',
+    regimeGone: '与上一个时间点相比已结束',
+    regimeBandCap: '并立政权 · 按实际年代比例',
+    regimeBand: '下方色带为同一时期并立的政权，点击可跳到该政权存续期间的事件',
   },
 };
 
@@ -309,6 +321,11 @@ const ja: Dict = {
   aboutSourcesText:
     '各ノードには参考文献を記載しています。歴史の因果関係には多くの解釈があり、主流の見解を示しつつ議論のある点を明記するよう努めています。誤りにお気づきの際はご連絡ください。',
   aboutTranslation: '日本語版は中国語版をもとに翻訳しています。翻訳が未完了の項目は中国語で表示されます。',
+  aboutMaps: '地図データ',
+  aboutMapsBase: '背景地図は OpenFreeMap を使用しています。地図データ © OpenStreetMap 貢献者（ODbL ライセンス）。',
+  aboutMapsTerritory:
+    '特集に表示する歴史上の領域は、André Ourednik らが管理するオープンソースのプロジェクト historical-basemaps（GPL-3.0 ライセンス）をもとにしています。当サイトでは中国に関する誤りをいくつか修正し、三国、宋と金、西夏など並立した政権の境界を手作業で描き、形を簡略化しました。修正した領域ファイルも GPL-3.0 ライセンスで公開しており、誰でもダウンロード、改変、再配布できます。生成に使ったスクリプトは当サイトのコードリポジトリで公開しています。領域はおおよその目安で、正確な境界ではありません。',
+  aboutMapsLinks: { original: '元のデータ', license: 'GPL-3.0 ライセンス全文', file: '当サイトで修正した領域ファイル', script: '生成スクリプト' },
   aboutPrivacy: 'プライバシー',
   aboutPrivacyText:
     '当サイトはアクセス解析のために Google アナリティクスを使用しています（閲覧ページ、参照元、端末の種類など）。データは Google によって処理され、広告には使用せず、他のデータとも結び付けません。ブラウザのプライバシー設定や Google が提供するオプトアウト アドオンで計測を拒否できます。',
@@ -343,6 +360,13 @@ const ja: Dict = {
     storyIntro: 'この特集には {n} の時点があり、{p} つの時期に分かれています。▶ で最も古い出来事から再生します。',
     close: '閉じる',
     stepOf: '{i} / {n}',
+    bce: '前',
+    territoryNote: '領域はおおよその目安で、正確な境界ではありません',
+    territoryCredit: '領域：{src}（{lic}）、本サイトで修正',
+    regimeNew: '新',
+    regimeGone: '前の時点から終わった政権',
+    regimeBandCap: '並立した政権・実際の年代比',
+    regimeBand: '下の帯は同時期に並立した政権。クリックするとその政権の時期の出来事に移動します',
   },
 };
 

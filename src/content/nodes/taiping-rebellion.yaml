@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 太平天国, en: Taiping Rebellion }
+start: "1850"
+end: "1864"
+location: { name: 天京（今南京）, lat: 32.06, lng: 118.78 }
+summary: >-
+  洪秀全以拜上帝会为号召在广西起事，1851 年建号"太平天国"，1853 年攻占南京并定都，改称天京。战争波及华南和长江流域多个省份，
+  1864 年湘军攻陷天京。死亡人数的估计差异很大，但普遍认为是 19 世纪死伤最惨重的战争之一。
+significance: 清朝依靠曾国藩等汉族官员自行组建的地方军队才平定太平天国，中央权力由此向地方督抚转移，为清末的分权和民初的军阀割据埋下伏笔。
+tags: [清朝, 内战, 太平天国]
+sources:
+  - { title: "Wikipedia: Taiping Rebellion", url: "https://en.wikipedia.org/wiki/Taiping_Rebellion" }

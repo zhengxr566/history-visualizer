@@ -1,0 +1,11 @@
+kind: person
+title: { zh: 秦始皇, en: Qin Shi Huang }
+start: "-0259"
+end: "-0210"
+location: { name: 咸阳, lat: 34.38, lng: 108.72 }
+summary: >-
+  名嬴政，公元前 246 年即秦王位，前 221 年统一六国后自称"始皇帝"。他推行郡县制，统一文字和度量衡，修筑长城和驰道。前 210 年在出巡途中去世。
+significance: 中国第一位皇帝；他建立的集权帝制被后世王朝沿用，但他身后秦朝迅速崩溃，也让"暴秦"成为后人反复引用的教训。
+tags: [秦, 皇帝]
+sources:
+  - { title: "Wikipedia: Qin Shi Huang", url: "https://en.wikipedia.org/wiki/Qin_Shi_Huang" }

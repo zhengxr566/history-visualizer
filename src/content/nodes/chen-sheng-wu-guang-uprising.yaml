@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 陈胜吴广起义, en: Dazexiang uprising }
+start: "-0209"
+location: { name: 大泽乡（今安徽宿州）, lat: 33.64, lng: 116.98 }
+summary: >-
+  公元前 209 年，被征发戍边的陈胜、吴广因大雨误期，按秦法当斩，遂在大泽乡起兵反秦，建号"张楚"。起义本身数月内即被镇压，
+  但各地旧贵族和豪杰随之纷纷起兵，秦朝在几年内灭亡。
+significance: 中国历史上第一次大规模民众起事；它表明统一帝国可以从底层迅速瓦解，"揭竿而起"也成为后世王朝末年反复出现的模式。
+tags: [秦, 起义, 秦末]
+sources:
+  - { title: "Wikipedia: Dazexiang uprising", url: "https://en.wikipedia.org/wiki/Dazexiang_uprising" }

@@ -1,0 +1,25 @@
+kind: event
+title: { zh: 永嘉之乱, en: Disaster of Yongjia }
+start: "0311"
+location: { name: 洛阳, lat: 34.68, lng: 112.45 }
+summary: >-
+  公元 311 年（晋怀帝永嘉五年），匈奴人建立的汉国（后称前赵）军队攻破西晋都城洛阳，俘虏晋怀帝。
+  316 年长安失守，西晋灭亡；晋朝宗室司马睿随后在建康（今南京）即位，建立东晋，大批北方士族和民众南迁。
+significance: >-
+  统一格局崩溃为南北对峙的转折点：此后近三百年间，北方由多个政权更替统治，南方由以建康为都的王朝延续，直到 589 年隋灭陈才重新统一。
+background: |-
+  西晋在 280 年统一全国后不久便陷入宗室内斗。291 年至 306 年间的八王之乱中，诸王为争夺朝政互相攻伐，并大量借用内迁的匈奴、鲜卑等部族武装，中央军力和财力严重消耗。
+
+  304 年，匈奴贵族刘渊在并州起兵，建立汉国。其后继者刘聪派刘曜、石勒、王弥等进攻中原，311 年攻陷洛阳，俘晋怀帝，城中官民大量死亡。316 年刘曜攻破长安，晋愍帝出降，西晋灭亡。
+
+  317 年至 318 年，坐镇建康的琅琊王司马睿先称晋王、后称帝，建立东晋。北方士族和民众大规模南渡，史称"衣冠南渡"。政治和经济重心开始南移，北方则进入史称"五胡十六国"的多政权并立时期。
+keyFacts:
+  - 291–306 年八王之乱，西晋中央力量严重削弱
+  - 311 年洛阳陷落，晋怀帝被俘
+  - 316 年长安失守，晋愍帝出降，西晋灭亡
+  - 司马睿在建康建立东晋，北方士族大规模南迁
+tags: [西晋, 分裂, 南迁, 建康]
+sources:
+  - { title: "Wikipedia: Disaster of Yongjia", url: "https://en.wikipedia.org/wiki/Disaster_of_Yongjia" }
+  - { title: "Wikipedia: Jin dynasty (266–420)", url: "https://en.wikipedia.org/wiki/Jin_dynasty_(266%E2%80%93420)" }
+  - { title: "Wikipedia: Uprising of the Five Barbarians", url: "https://en.wikipedia.org/wiki/Uprising_of_the_Five_Barbarians" }

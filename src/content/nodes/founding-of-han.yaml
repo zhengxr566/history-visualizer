@@ -1,0 +1,25 @@
+kind: event
+title: { zh: 西汉建立, en: Founding of the Han dynasty }
+start: "-0202"
+location: { name: 长安, lat: 34.31, lng: 108.88 }
+summary: >-
+  秦亡后，刘邦与项羽争夺天下（楚汉之争）。公元前 202 年刘邦在垓下击败项羽，随即称帝，国号汉，后定都长安。
+  汉朝沿用秦的郡县制，同时分封诸侯王，形成郡国并行的体制。
+significance: >-
+  汉朝把秦的统一体制稳定下来，延续约四百年；"汉"后来成为主体民族的名称，说明这次重建对"统一"观念影响之深。
+background: |-
+  秦末大乱中，各路反秦力量并起。公元前 206 年秦王子婴向刘邦投降，秦亡。此后项羽分封诸侯，自立为西楚霸王，刘邦被封为汉王；双方随即爆发长达数年的楚汉之争。前 202 年垓下之战后项羽自尽，刘邦称帝，即汉高祖。
+
+  汉初吸取秦速亡的教训，减轻赋役，与民休息。制度上在关中等地设郡县，在东方封同姓诸侯王。诸侯国势力坐大后，朝廷逐步削藩，前 154 年平定七国之乱，此后王国权力被大幅削弱，郡县制重新成为主导。
+
+  汉武帝时期，朝廷独尊儒术，并向北、西、南大规模扩张。西汉以长安为都，到公元 9 年王莽代汉为止，延续两百余年。
+keyFacts:
+  - 公元前 206 年秦王子婴降刘邦，秦亡
+  - 公元前 202 年垓下之战后刘邦称帝，后定都长安
+  - 公元前 154 年平定七国之乱，诸侯王权力被削弱
+  - 西汉至公元 9 年王莽建立新朝为止
+tags: [汉, 统一, 长安]
+sources:
+  - { title: "Wikipedia: Han dynasty", url: "https://en.wikipedia.org/wiki/Han_dynasty" }
+  - { title: "Wikipedia: Chu–Han Contention", url: "https://en.wikipedia.org/wiki/Chu%E2%80%93Han_Contention" }
+  - { title: "Wikipedia: Emperor Gaozu of Han", url: "https://en.wikipedia.org/wiki/Emperor_Gaozu_of_Han" }

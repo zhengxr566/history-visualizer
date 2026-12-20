@@ -79,3 +79,8 @@ export function yearOf(d: string): number {
 
 /** Google Analytics 4 衡量 ID（G-XXXXXXXXXX）。留空则不加载统计代码；只在正式构建中加载。 */
 export const GA_MEASUREMENT_ID = 'G-KJ9LN9XRDR';
+
+/** 疆域数据的来源与许可（地图署名和关于页共用） */
+export const TERRITORY_SOURCE = 'https://github.com/aourednik/historical-basemaps';
+export const GPL_URL = 'https://www.gnu.org/licenses/gpl-3.0.html';
+export const REPO_URL = 'https://github.com/zhengxr566/history-visualizer';

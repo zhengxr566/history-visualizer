@@ -8,8 +8,10 @@ interface Props {
   lang: Lang;
   /** 传入时启用"时间地图"：地图放大，配事件列表和按时期分段的时间条，可以按时间顺序播放 */
   periods?: Period[];
+  /** 疆域图层名称（public/territories/<名称>.geojson），随时间条切换 */
+  territories?: string;
 }
-const { graph, focus, lang, periods } = Astro.props;
+const { graph, focus, lang, periods, territories } = Astro.props;
 const story = Boolean(periods);
 const periodsJson = JSON.stringify(periods ?? []).replace(/</g, '\\u003c');
 const t = UI[lang].tv;
@@ -21,7 +23,13 @@ const i18nJson = JSON.stringify({ ui: UI[lang], labels: L }).replace(/</g, '\\u0
 const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind === k));
 ---
 
-<section class:list={['tv', { story }]} data-triple-view data-focus={focus} data-lang={lang}>
+<section
+  class:list={['tv', { story }]}
+  data-triple-view
+  data-focus={focus}
+  data-lang={lang}
+  data-territories={story && territories ? `/territories/${territories}.geojson` : undefined}
+>
   <script type="application/json" data-graph set:html={json} />
   <script type="application/json" data-i18n set:html={i18nJson} />
   {story && <script type="application/json" data-periods set:html={periodsJson} />}
@@ -272,6 +280,9 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
   .tv .period-card .pc-step { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
   .tv .period-card .pc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--pc); }
   .tv .period-card p { margin: 0; }
+  .tv .period-card .pc-regimes { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.8rem; color: var(--ink); }
+  .tv .period-card .pc-regimes i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; background: var(--rc); opacity: 0.75; }
+  .tv .period-card .pc-note { margin-top: 3px; font-size: 0.7rem; color: var(--muted); }
   .tv .ev-card { top: 12px; width: min(340px, calc(100% - 70px)); padding: 12px 14px 12px; border-top: 3px solid var(--kind, var(--accent)); }
   .tv .ev-card[hidden] { display: none; }
   .tv .ev-card .ec-date { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
@@ -303,6 +314,20 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
   .tv .sc-year.first { transform: none; }
   .tv .sc-cursor { position: absolute; top: 23px; height: 15px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 2px #fff; pointer-events: none; transition: left 0.35s ease; }
   .tv .sc-cursor[hidden] { display: none; }
+  /* 政权并立图 */
+  .tv .sc-band-sep { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line); pointer-events: none; }
+  .tv .sc-band-tick { position: absolute; font-family: var(--mono); font-size: 0.58rem; color: var(--muted); transform: translateX(-50%); pointer-events: none; }
+  .tv .sc-band-cap { position: absolute; right: 0; font-size: 0.6rem; color: var(--muted); pointer-events: none; }
+  .tv .sc-band-cursor { position: absolute; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; transition: left 0.35s ease; }
+  .tv .sc-band-cursor[hidden] { display: none; }
+  .tv .sc-reg { position: absolute; height: 11px; border-radius: 3px; background: color-mix(in srgb, var(--rc) 45%, #fff); border-left: 2px solid var(--rc); box-sizing: border-box; overflow: hidden; white-space: nowrap; font-size: 0.58rem; line-height: 11px; padding-left: 3px; color: rgba(20, 20, 22, 0.8); cursor: pointer; }
+  .tv .sc-reg:hover { background: color-mix(in srgb, var(--rc) 70%, #fff); }
+  .tv .period-card .pc-regimes .rg-new { font-style: normal; font-size: 0.62rem; margin-left: 3px; padding: 0 3px; border-radius: 3px; background: var(--accent); color: #fff; vertical-align: 1px; }
+  .tv .period-card .pc-regimes .rg-gone { color: var(--muted); text-decoration: line-through; }
+  .tv .period-card .pc-regimes .rg-gone i { background: none; border: 1px dashed var(--muted); box-sizing: border-box; }
+  :global(.terr-popup .maplibregl-popup-content) { padding: 7px 10px; font-size: 0.82rem; display: grid; gap: 1px; }
+  :global(.terr-popup .maplibregl-popup-content span) { font-family: var(--mono); font-size: 0.72rem; color: #555; }
+  :global(.terr-popup .maplibregl-popup-content small) { font-size: 0.66rem; color: #888; }
 
   @media (max-width: 1100px) {
     .tv, .tv.story { grid-template-columns: minmax(0, 1fr); grid-template-rows: 380px 440px auto auto; }
@@ -312,6 +337,8 @@ const kindsPresent = NODE_KINDS.filter((k) => graph.nodes.some((n) => n.kind ===
     .tv.story .map-panel, .tv.story .network-panel, .tv.story .timeline-panel, .tv.story .detail-panel { grid-column: 1; grid-row: auto; }
   }
   @media (max-width: 760px) {
+    .tv .sc-band-cap { display: none; }
+    .tv .sc-reg { font-size: 0; }
     .tv .story-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 400px 200px; height: auto; }
     .tv .story-rail { border-left: none; border-top: 1px solid var(--line); }
     .tv .scrubber { flex-wrap: wrap; }

@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 黄巾起义, en: Yellow Turban Rebellion }
+start: "0184"
+location: { name: 巨鹿, lat: 37.22, lng: 115.04 }
+summary: >-
+  公元 184 年，巨鹿人张角以"太平道"组织信众，在多个州同时起事，起义者头裹黄巾。朝廷主力在当年内击败了起义军主力，
+  但为镇压起义而授予地方的兵权从此难以收回。
+significance: 东汉由盛转衰的分水岭：起义本身被平定，但由此崛起的地方军阀架空了朝廷，直接导向三国分立。
+tags: [东汉, 起义, 军阀]
+sources:
+  - { title: "Wikipedia: Yellow Turban Rebellion", url: "https://en.wikipedia.org/wiki/Yellow_Turban_Rebellion" }

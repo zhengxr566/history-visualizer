@@ -7,7 +7,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import { Timeline, DataSet } from 'vis-timeline/standalone';
 import 'vis-timeline/styles/vis-timeline-graph2d.min.css';
 import cytoscape from 'cytoscape';
-import { KIND_COLORS, PERIOD_COLORS, type Graph, type GraphEdge, type GraphNode, type Period } from '../lib/constants';
+import { GPL_URL, KIND_COLORS, PERIOD_COLORS, TERRITORY_SOURCE, type Graph, type GraphEdge, type GraphNode, type Period } from '../lib/constants';
 import { UI, labels, localePath, formatLag as fmtLag, formatRange as fmtRange, type Lang } from '../lib/i18n';
 
 type Dict = (typeof UI)[Lang];
@@ -21,6 +21,11 @@ export interface PathRequest {
 type Origin = 'map' | 'timeline' | 'network' | 'detail' | 'init' | 'story';
 
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+/** 疆域图层的初始视野（目前只有中国朝代专题使用） */
+const TERRITORY_VIEW: maplibregl.LngLatBoundsLike = [[78, 17], [132, 50]];
+/** 政权并立图在时间条中的位置（px） */
+const BAND_TOP = 56;
+const BAND_LANE = 13;
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 /** "1869-11-17" / "1869" / "-0221" → Date（支持公元 100 年以前和公元前） */
@@ -31,6 +36,13 @@ function toDate(s: string): Date {
   date.setFullYear(bc ? -Number(y) : Number(y), Number(m) - 1, Number(d));
   date.setHours(0, 0, 0, 0);
   return date;
+}
+
+/** 疆域数据的署名：链接到原项目和许可证（GPL-3.0 要求注明来源和许可） */
+function territoryCredit(tpl: string): string {
+  return tpl
+    .replace('{src}', `<a href="${TERRITORY_SOURCE}" target="_blank" rel="noopener">historical-basemaps</a>`)
+    .replace('{lic}', `<a href="${GPL_URL}" target="_blank" rel="noopener">GPL-3.0</a>`);
 }
 
 function escapeHtml(s: string): string {
@@ -66,8 +78,21 @@ function init(root: HTMLElement) {
   const listeners: Array<(id: string, origin: Origin) => void> = [];
   const pathListeners: Array<(ids: string[]) => void> = [];
   /** 时间地图的"当前时刻"：之后的节点在地图上变淡；undefined 表示不按时间筛选 */
-  const cursorListeners: Array<(t: number | undefined) => void> = [];
+  /** t：当前时刻（之后的事件变淡）；t0：可选的起点（之前的事件也变淡） */
+  const cursorListeners: Array<(t: number | undefined, t0?: number) => void> = [];
   const startTime = (n?: GraphNode) => (n?.start ? toDate(n.start).getTime() : undefined);
+  /** 疆域图层：当前显示的年份，以及该年存在的政权（供时期卡片显示） */
+  const territoryUrl = root.dataset.territories;
+  /** y：当前年份；prev：上一个时间点的年份（用来显示与上一步相比的变化） */
+  const yearListeners: Array<(y: number, prev?: number) => void> = [];
+  const regimeListeners: Array<() => void> = [];
+  /** 按名称合并后的政权（同名、相邻的几段疆域算一个），用于时间条下的"并立图"和点击说明 */
+  interface Regime { name: string; color: string; from: number; to: number }
+  const territory: { regimes?: Regime[]; regimesAt?: (y: number) => Regime[] } = {};
+  const yr = (y: number) => (y < 0 ? `${T.bce}${-y}` : `${y}`);
+  /** 政权存续年份：to 是"不含"的结束年 */
+  const regimeYears = (r: Regime) => `${yr(r.from)}–${yr(r.to - 1)}`;
+  const nameKey = lang === 'ja' ? 'ja' : lang === 'zh-hant' ? 'hant' : 'zh';
   const clearPathFns: Array<() => void> = [];
   let pathActive = false;
 
@@ -180,7 +205,7 @@ function init(root: HTMLElement) {
       style: MAP_STYLE,
       center: [located[0].location.lng, located[0].location.lat],
       zoom: 2,
-      attributionControl: { compact: true },
+      attributionControl: { compact: true, ...(territoryUrl ? { customAttribution: territoryCredit(T.territoryCredit) } : {}) },
       localIdeographFontFamily: cjkFont,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -201,7 +226,7 @@ function init(root: HTMLElement) {
       }
       map.setFeatureState({ source: 'nodes', id }, { selected: true });
       prevSelected = id;
-      if (fly) map.flyTo({ center: [n.location.lng, n.location.lat], zoom: Math.max(map.getZoom(), 4), speed: 1.4 });
+      if (fly) map.flyTo({ center: [n.location.lng, n.location.lat], zoom: territoryUrl ? map.getZoom() : Math.max(map.getZoom(), 4), speed: 1.4 });
     };
 
     map.on('load', () => {
@@ -237,10 +262,13 @@ function init(root: HTMLElement) {
           }),
         },
       });
+      if (territoryUrl) addTerritories();
       map.addLayer({
         id: 'edges',
         type: 'line',
         source: 'edges',
+        // 有疆域图层时，节点之间的连线会让地图过于杂乱
+        ...(territoryUrl ? { layout: { visibility: 'none' as const } } : {}),
         paint: {
           'line-color': '#e0492f',
           'line-opacity': ['case', ['boolean', ['feature-state', 'future'], false], 0.06, 0.4],
@@ -288,7 +316,8 @@ function init(root: HTMLElement) {
           'text-opacity': ['case', ['boolean', ['feature-state', 'future'], false], 0.2, 1],
         },
       });
-      map.fitBounds(bounds, { padding: 50, maxZoom: 6, duration: 0 });
+      // 有疆域图层时以整个疆域范围为视野，播放时不再放大到单个事件
+      map.fitBounds(territoryUrl ? TERRITORY_VIEW : bounds, { padding: 50, maxZoom: 6, duration: 0 });
 
       map.on('click', 'nodes', (ev) => {
         const id = ev.features?.[0]?.properties?.id;
@@ -298,17 +327,20 @@ function init(root: HTMLElement) {
       map.on('mouseleave', 'nodes', () => (map.getCanvas().style.cursor = ''));
 
       ready = true;
-      if (pendingCursor !== null) applyCursor(pendingCursor);
+      if (territoryUrl) bindTerritoryClicks();
+      if (territoryYear !== undefined) applyYear(territoryYear, territoryPrev);
+      if (pendingCursor !== null) applyCursor(...pendingCursor);
       if (pendingPath) drawPath(pendingPath);
       else if (pending) highlight(pending, true);
     });
 
     // 时间筛选：晚于当前时刻的节点和连线变淡
-    let pendingCursor: number | undefined | null = null;
-    const applyCursor = (t: number | undefined) => {
+    let pendingCursor: [number | undefined, number | undefined] | null = null;
+    const applyCursor = (t: number | undefined, t0?: number) => {
       for (const n of located) {
         const s = startTime(n);
-        map.setFeatureState({ source: 'nodes', id: n.id }, { future: t !== undefined && s !== undefined && s > t });
+        const out = t !== undefined && s !== undefined && (s > t || (t0 !== undefined && s < t0));
+        map.setFeatureState({ source: 'nodes', id: n.id }, { future: out });
       }
       for (const e of graph.edges) {
         if (!byId.get(e.from)?.location || !byId.get(e.to)?.location) continue;
@@ -316,10 +348,119 @@ function init(root: HTMLElement) {
         map.setFeatureState({ source: 'edges', id: e.id }, { future: t !== undefined && s > t });
       }
     };
-    cursorListeners.push((t) => {
-      if (!ready) pendingCursor = t;
-      else applyCursor(t);
+    cursorListeners.push((t, t0) => {
+      if (!ready) pendingCursor = [t, t0];
+      else applyCursor(t, t0);
     });
+
+    // ---------- 疆域（随时间条切换） ----------
+    let territoryYear: number | undefined;
+    const yearFilter = (role: string, y: number): maplibregl.FilterSpecification => [
+      'all',
+      ['==', ['get', 'role'], role],
+      ['<=', ['get', 'from'], y],
+      ['>', ['get', 'to'], y],
+    ];
+    let territoryPrev: number | undefined;
+    const applyYear = (y: number, prev?: number) => {
+      if (!map.getLayer('terr-fill')) return;
+      map.setFilter('terr-fill', yearFilter('area', y));
+      map.setFilter('terr-line', yearFilter('area', y));
+      map.setFilter('terr-label', yearFilter('label', y));
+      // 上一步的疆域中，这一步已经改变或消失的部分：以虚线保留轮廓
+      map.setFilter(
+        'terr-ghost',
+        prev === undefined
+          ? ['==', ['get', 'role'], '__none__']
+          : ['all', yearFilter('area', prev), ['any', ['>', ['get', 'from'], y], ['<=', ['get', 'to'], y]]],
+      );
+    };
+    function addTerritories() {
+      // 先加空图层，数据异步加载，失败时地图照常可用
+      map.addSource('territories', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      const y0 = territoryYear ?? -9999;
+      map.addLayer({
+        id: 'terr-fill',
+        type: 'fill',
+        source: 'territories',
+        filter: yearFilter('area', y0),
+        paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.26 },
+      });
+      map.addLayer({
+        id: 'terr-line',
+        type: 'line',
+        source: 'territories',
+        filter: yearFilter('area', y0),
+        paint: { 'line-color': ['get', 'color'], 'line-width': 1.2, 'line-opacity': 0.8 },
+      });
+      map.addLayer({
+        id: 'terr-ghost',
+        type: 'line',
+        source: 'territories',
+        filter: ['==', ['get', 'role'], '__none__'],
+        paint: { 'line-color': '#55565c', 'line-width': 1.4, 'line-dasharray': [2, 2], 'line-opacity': 0.75 },
+      });
+      map.addLayer({
+        id: 'terr-label',
+        type: 'symbol',
+        source: 'territories',
+        filter: yearFilter('label', y0),
+        layout: {
+          'text-field': ['get', nameKey],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 20,
+          'text-letter-spacing': 0.3,
+          'text-allow-overlap': true,
+        },
+        paint: { 'text-color': ['get', 'color'], 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.5, 'text-opacity': 0.9 },
+      });
+      fetch(territoryUrl!)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((data: GeoJSON.FeatureCollection) => {
+          (map.getSource('territories') as maplibregl.GeoJSONSource).setData(data);
+          const pieces = data.features
+            .filter((f) => f.properties?.role === 'label')
+            .map((f) => ({ name: String(f.properties![nameKey]), color: String(f.properties!.color), from: Number(f.properties!.from), to: Number(f.properties!.to) }))
+            .sort((a, b) => a.from - b.from);
+          // 同名且首尾相接的几段合并为一个政权
+          const merged: Regime[] = [];
+          for (const p of pieces) {
+            const m = merged.find((r) => r.name === p.name && p.from <= r.to && p.to >= r.from);
+            if (m) (m.from = Math.min(m.from, p.from)), (m.to = Math.max(m.to, p.to));
+            else merged.push({ ...p });
+          }
+          territory.regimes = merged;
+          territory.regimesAt = (y) => merged.filter((r) => r.from <= y && r.to > y);
+          for (const fn of regimeListeners) fn();
+        })
+        .catch((err) => console.warn('territories', err));
+    }
+    yearListeners.push((y, prev) => {
+      territoryYear = y;
+      territoryPrev = prev;
+      if (ready) applyYear(y, prev);
+    });
+    // 点击疆域：显示政权名称和存续年份（点在事件上时让给事件）
+    const regimePopup = new maplibregl.Popup({ closeButton: false, className: 'terr-popup', maxWidth: '240px' });
+    function bindTerritoryClicks() {
+      map.on('click', 'terr-fill', (ev) => {
+        if (map.queryRenderedFeatures(ev.point, { layers: ['nodes'] }).length) return;
+        const f = ev.features?.[0];
+        if (!f) return;
+        const name = String(f.properties[nameKey]);
+        const r = territory.regimes?.find((x) => x.name === name && x.from <= f.properties.from && x.to >= f.properties.to);
+        regimePopup
+          .setLngLat(ev.lngLat)
+          .setHTML(`<b style="color:${f.properties.color}">${escapeHtml(name)}</b>${r ? `<span>${regimeYears(r)}</span>` : ''}<small>${escapeHtml(T.territoryNote)}</small>`)
+          .addTo(map);
+      });
+      map.on('mouseenter', 'terr-fill', () => {
+        if (!map.getCanvas().style.cursor) map.getCanvas().style.cursor = 'help';
+      });
+      map.on('mouseleave', 'terr-fill', () => {
+        if (map.getCanvas().style.cursor === 'help') map.getCanvas().style.cursor = '';
+      });
+    }
 
     let pendingPath: string[] | undefined;
     let pathIds: string[] = [];
@@ -626,10 +767,10 @@ function init(root: HTMLElement) {
     };
     const stepPeriod = steps.map((s) => periodOf(s.y));
     const stepIndex = new Map(steps.map((s, i) => [s.n.id, i]));
-    const yearsLabel = (p: (typeof periods)[number]) => (p.from === p.to ? `${p.from}` : `${p.from}–${p.to}`);
+    const yearsLabel = (p: (typeof periods)[number]) => (p.from === p.to ? yr(p.from) : `${yr(p.from)}–${yr(p.to)}`);
     const shortDate = (d: string) => {
       const [y, m] = (d.startsWith('-') ? d.slice(1) : d).split('-');
-      return (d.startsWith('-') ? '-' : '') + (m ? `${y}.${m}` : y);
+      return (d.startsWith('-') ? T.bce : '') + (m ? `${Number(y)}.${m}` : Number(y));
     };
 
     // 列表：按时期分组
@@ -677,7 +818,7 @@ function init(root: HTMLElement) {
           (sg, k) =>
             `<div class="sc-seg" data-seg="${k}" style="left:${sg.left}%;width:${sg.width}%;--pc:${periods[k].color}" title="${escapeHtml(
               `${periods[k].title} ${yearsLabel(periods[k])}`.trim(),
-            )}"><span>${escapeHtml(periods[k].title)}</span></div><span class="sc-year${k === 0 ? ' first' : ''}" style="left:${sg.left}%">${periods[k].from}</span>`,
+            )}"><span>${escapeHtml(periods[k].title)}</span></div><span class="sc-year${k === 0 ? ' first' : ''}" style="left:${sg.left}%">${yr(periods[k].from)}</span>`,
         )
         .join('') +
       steps.map((_, i) => `<i class="sc-tick" data-tick="${i}" style="left:${posOf(i)}%"></i>`).join('') +
@@ -705,8 +846,78 @@ function init(root: HTMLElement) {
       periodCard.style.setProperty('--pc', p.color);
       periodCard.innerHTML = `<div class="pc-head"><i class="pc-dot"></i><b>${escapeHtml(p.title)}</b><span class="pc-years">${yearsLabel(
         p,
-      )}</span><span class="pc-step">${fill(T.stepOf, { i: current + 1, n: steps.length })}</span></div>`;
+      )}</span><span class="pc-step">${fill(T.stepOf, { i: current + 1, n: steps.length })}</span></div>${regimesHtml(steps[current].y)}`;
     };
+    // 当前年份存在的政权，并标出与上一个时间点相比新出现和已经结束的政权
+    const regimesHtml = (y: number) => {
+      if (!territoryUrl) return '';
+      const now = territory.regimesAt?.(y) ?? [];
+      const prevY = current > 0 ? steps[current - 1].y : undefined;
+      const before = prevY === undefined ? [] : territory.regimesAt?.(prevY) ?? [];
+      const items = [
+        ...now.map(
+          (r) =>
+            `<span style="--rc:${r.color}"><i></i>${escapeHtml(r.name)}${
+              prevY !== undefined && !before.includes(r) ? `<em class="rg-new">${T.regimeNew}</em>` : ''
+            }</span>`,
+        ),
+        ...before.filter((r) => !now.includes(r)).map((r) => `<span class="rg-gone" title="${escapeHtml(T.regimeGone)}"><i></i>${escapeHtml(r.name)}</span>`),
+      ].join('');
+      return `${items ? `<div class="pc-regimes">${items}</div>` : ''}<div class="pc-note">${T.territoryNote}</div>`;
+    };
+
+    // 时间条下方的"政权并立图"：每个政权一条色带，同一时刻有几条，就有几个政权并立。
+    // 上面的时间条按事件数量分配宽度，这里则按实际年代等比例排列，色带长短可以直接比较
+    const bandFrom = periods[0].from;
+    const bandTo = periods[periods.length - 1].to + 1;
+    const xOfYear = (y: number) => (Math.min(Math.max((y - bandFrom) / (bandTo - bandFrom), 0), 1) * 100);
+    let bandCursor: HTMLElement | null = null;
+    const moveBandCursor = () => {
+      if (bandCursor && current >= 0) {
+        bandCursor.hidden = false;
+        bandCursor.style.left = `${xOfYear(steps[current].y)}%`;
+      }
+    };
+    const renderBand = () => {
+      const rs = territory.regimes;
+      if (!rs?.length) return;
+      const clip = (r: Regime) => r.to > bandFrom && r.from < bandTo;
+      const lanes: number[] = []; // 每条泳道当前的结束年份
+      const bars = rs.filter(clip).map((r) => {
+        let lane = lanes.findIndex((end) => end <= r.from);
+        if (lane < 0) lane = lanes.push(0) - 1;
+        lanes[lane] = r.to;
+        const x0 = xOfYear(r.from);
+        const x1 = xOfYear(r.to - 1);
+        return `<span class="sc-reg" data-from="${r.from}" data-to="${r.to}" style="left:${x0}%;width:${Math.max(x1 - x0, 0.6)}%;top:${
+          BAND_TOP + lane * BAND_LANE
+        }px;--rc:${r.color}" title="${escapeHtml(`${r.name} ${regimeYears(r)}`)}">${escapeHtml(r.name)}</span>`;
+      });
+      // 刻度：每 500 年一个
+      const axisTop = BAND_TOP + lanes.length * BAND_LANE + 1;
+      const ticksHtml: string[] = [];
+      for (let y = Math.ceil(bandFrom / 500) * 500 || 500; y < bandTo; y += 500)
+        ticksHtml.push(`<span class="sc-band-tick" style="left:${xOfYear(y)}%;top:${axisTop}px">${yr(y)}</span>`);
+      trackEl.querySelectorAll('.sc-reg, .sc-band-tick, .sc-band-cap, .sc-band-cursor, .sc-band-sep').forEach((el) => el.remove());
+      trackEl.insertAdjacentHTML(
+        'beforeend',
+        bars.join('') +
+          ticksHtml.join('') +
+          `<span class="sc-band-sep" style="top:${BAND_TOP - 5}px"></span>` +
+          `<span class="sc-band-cap" style="top:${axisTop}px">${escapeHtml(T.regimeBandCap)}</span>` +
+          `<span class="sc-band-cursor" hidden style="top:${BAND_TOP - 3}px;height:${lanes.length * BAND_LANE + 3}px"></span>`,
+      );
+      bandCursor = trackEl.querySelector('.sc-band-cursor');
+      moveBandCursor();
+      trackEl.classList.add('has-band');
+      trackEl.style.height = `${axisTop + 13}px`;
+      trackEl.setAttribute('aria-description', T.regimeBand);
+    };
+    regimeListeners.push(() => {
+      renderBand();
+      renderPeriodCard();
+    });
+    if (territory.regimes) renderBand();
 
     const renderEvCard = (n: GraphNode) => {
       evCard.style.setProperty('--kind', KIND_COLORS[n.kind]);
@@ -727,7 +938,9 @@ function init(root: HTMLElement) {
       allBtn.classList.toggle('on', !on);
       allBtn.setAttribute('aria-pressed', String(!on));
       const t = on && current >= 0 ? steps[current].t : undefined;
-      for (const fn of cursorListeners) fn(t);
+      // 有疆域图层时只突出当前时期的事件，早期事件也变淡，避免两千年的事件堆在同一张地图上
+      const t0 = territoryUrl && t !== undefined ? toDate(String(periods[stepPeriod[current]].from)).getTime() : undefined;
+      for (const fn of cursorListeners) fn(t, t0);
       ticks.forEach((el, i) => el.classList.toggle('past', current >= 0 && i <= current));
       railItems.forEach((el) => el.classList.toggle('future', on && current >= 0 && Number(el.dataset.i) > current));
     };
@@ -747,6 +960,8 @@ function init(root: HTMLElement) {
         const top = li.offsetTop - railEl.clientHeight / 2 + li.clientHeight / 2;
         railEl.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
       }
+      for (const fn of yearListeners) fn(steps[i].y, i > 0 ? steps[i - 1].y : undefined);
+      moveBandCursor();
       renderPeriodCard();
       setFiltering(filtering);
     };
@@ -800,6 +1015,17 @@ function init(root: HTMLElement) {
     });
     // 点击时间条：跳到最近的时间点
     trackEl.addEventListener('click', (ev) => {
+      const bar = (ev.target as HTMLElement).closest<HTMLElement>('.sc-reg');
+      if (bar) {
+        // 点击政权色带：跳到这个政权存续期间的第一个时间点
+        const from = Number(bar.dataset.from), to = Number(bar.dataset.to);
+        const i = steps.findIndex((s) => s.y >= from && s.y < to);
+        if (i >= 0) {
+          stop();
+          go(i);
+          return;
+        }
+      }
       const r = trackEl.getBoundingClientRect();
       const x = ((ev.clientX - r.left) / r.width) * 100;
       let best = 0;
@@ -846,6 +1072,7 @@ function init(root: HTMLElement) {
 
     renderPeriodCard();
     allBtn.classList.add('on');
+    if (current < 0) for (const fn of yearListeners) fn(steps[0].y);
   }
 
   document.addEventListener('hv:path', (ev) => {

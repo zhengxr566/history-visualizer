@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 第一次鸦片战争, en: First Opium War }
+start: "1839-09"
+end: "1842-08"
+location: { name: 广州, lat: 23.13, lng: 113.26 }
+summary: >-
+  林则徐在广州禁烟后，中英冲突升级为战争。英军沿海北上，清军接连失利，1842 年 8 月双方签订《南京条约》：清朝割让香港岛，开放五口通商并支付赔款。
+significance: 这是清朝在西方军事和条约体系面前的第一次重大失败，开启了此后一系列不平等条约，削弱了清朝的财政和统治权威。
+tags: [清朝, 英国, 条约]
+sources:
+  - { title: "Wikipedia: First Opium War", url: "https://en.wikipedia.org/wiki/First_Opium_War" }
+  - { title: "Wikipedia: Treaty of Nanking", url: "https://en.wikipedia.org/wiki/Treaty_of_Nanking" }

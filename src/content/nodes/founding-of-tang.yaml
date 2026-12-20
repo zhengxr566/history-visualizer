@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 唐朝建立, en: Founding of the Tang dynasty }
+start: "0618"
+location: { name: 长安, lat: 34.26, lng: 108.94 }
+summary: >-
+  隋末大乱中，太原留守李渊起兵攻入长安，618 年称帝建立唐朝，即唐高祖。唐沿用隋的都城和制度，此后用数年时间平定各地割据势力。
+significance: 唐继承了隋的统一成果和制度框架，使统一得以延续近三百年，与"秦开路、汉守成"的关系相似。
+tags: [唐朝, 统一, 长安]
+sources:
+  - { title: "Wikipedia: Tang dynasty", url: "https://en.wikipedia.org/wiki/Tang_dynasty" }
+  - { title: "Wikipedia: Emperor Gaozu of Tang", url: "https://en.wikipedia.org/wiki/Emperor_Gaozu_of_Tang" }

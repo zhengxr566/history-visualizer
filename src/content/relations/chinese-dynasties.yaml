@@ -1,0 +1,273 @@
+# 专题：中国朝代更迭——两千年的分与合
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。mechanisms: political economic military ideological legal geographic technological social
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 秦汉：统一与第一次瓦解 ──
+  - from: qin-shi-huang
+    to: qin-unification
+    type: involved
+    mechanisms: [military, political]
+  - from: qin-unification
+    to: chen-sheng-wu-guang-uprising
+    type: caused
+    strength: direct
+    mechanisms: [political, social, legal]
+    note: 统一后大规模征发徭役和严苛的法令，让秦在始皇死后一年就爆发了全国性起义
+    analysis: >-
+      秦用一套为战争动员设计的制度治理刚刚统一的天下：修长城、驰道、陵墓都要大量征发民力，延误期限按律当斩。
+      陈胜、吴广正是因为误期无法免罪才起事。起义之所以迅速蔓延，是因为六国旧贵族和地方社会对新制度普遍抵触。
+  - from: chen-sheng-wu-guang-uprising
+    to: founding-of-han
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 起义瓦解了秦的统治，刘邦在随后的楚汉相争中胜出，建立汉朝
+  - from: qin-unification
+    to: founding-of-han
+    type: precedent
+    strength: contributing
+    mechanisms: [political, legal]
+    note: "\"汉承秦制\"：汉朝保留了秦的郡县、律令和官僚体制，只在执行上放宽"
+    analysis: >-
+      秦亡于速度和强度，而不是制度本身。汉初一面分封同姓诸侯王、减轻赋役，一面保留了秦的皇帝制度、郡县和律令。
+      经过七国之乱和汉武帝的削藩，郡县制最终压倒分封，秦开创的中央集权模式由汉朝稳定下来，成为此后历代的基本框架。
+  - from: mandate-of-heaven
+    to: founding-of-han
+    type: context
+    strength: background
+    mechanisms: [ideological]
+    note: 出身平民的刘邦称帝，需要用"天命"解释新王朝为何正当
+  - from: founding-of-han
+    to: wang-mang-xin
+    type: context
+    strength: contributing
+    mechanisms: [political, economic, social]
+    note: 西汉后期土地兼并加剧、外戚掌权，王莽借改制之名取得皇位
+  - from: mandate-of-heaven
+    to: wang-mang-xin
+    type: context
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 王莽以"禅让"和符命证明天命转移，开创了此后以禅让方式改朝换代的模式
+  - from: wang-mang-xin
+    to: founding-of-eastern-han
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 新朝改制失败、灾荒引发绿林赤眉起义，刘秀以汉室宗亲的身份重建汉朝，定都洛阳
+  - from: founding-of-eastern-han
+    to: yellow-turban-rebellion
+    type: context
+    strength: contributing
+    mechanisms: [political, social, economic]
+    note: 东汉后期外戚与宦官交替掌权，豪强占有大量土地，流民和疫病为太平道的传播提供了土壤
+  # ── 魏晋南北朝：漫长的分裂 ──
+  - from: yellow-turban-rebellion
+    to: three-kingdoms
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 朝廷为镇压起义让地方州牧和将领掌握兵权，起义平定后这些力量演变为割据的军阀
+    analysis: >-
+      黄巾起义本身不到一年就被镇压，但为了镇压，东汉把募兵和财政权力下放给州牧和地方豪强。
+      中央失去了对军队的控制，此后董卓入京、群雄混战，最终形成魏、蜀、吴三方并立。分裂的直接原因不是起义，而是平乱过程中权力的地方化。
+  - from: three-kingdoms
+    to: disaster-of-yongjia
+    type: led_to
+    strength: contributing
+    mechanisms: [political, military]
+    note: 西晋统一后大封宗室诸王并让他们掌兵，八王之乱耗尽了国力，北方各族政权乘虚而起
+    analysis: >-
+      西晋认为曹魏亡于宗室孱弱，于是反其道而行，让宗室诸王出镇各地、拥有军队。
+      武帝死后诸王争权，混战十余年，中央和地方军队都在内战中消耗殆尽。304 年起匈奴刘渊等势力起兵，311 年攻破洛阳，统一仅维持了约三十年。
+  - from: disaster-of-yongjia
+    to: southern-and-northern-dynasties
+    type: caused
+    strength: direct
+    mechanisms: [political, military, social]
+    note: 晋室南迁建康，北方进入十六国时期，南北对峙的格局由此形成
+    analysis: >-
+      洛阳陷落后，大批北方士族和民众随晋室南迁，长江流域第一次成为政权的核心区。
+      此后两个半世纪里，北方由各族建立的政权相继统治，南方由东晋和宋、齐、梁、陈相继统治，长江成为分界。
+      这次南迁也带动了江南的开发，是中国经济重心南移的开端之一。
+  - from: southern-and-northern-dynasties
+    to: sui-reunification
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 北周统一北方后，杨坚篡周建隋，589 年渡江灭陈
+    analysis: >-
+      统一来自北方：北朝在长期融合中形成了强大的军事贵族集团，北周灭北齐后掌握了整个北方的人力和物力。
+      杨坚建隋后先整顿内政，再以大军渡江，南朝的陈几乎没有抵抗就灭亡了。三百多年的分裂之所以能结束，关键在于北方先完成了内部统一。
+  # ── 隋唐：重建与新的裂痕 ──
+  - from: sui-reunification
+    to: imperial-examination
+    type: led_to
+    strength: direct
+    mechanisms: [political, social]
+    note: 隋朝以考试选官取代按门第推荐，削弱世家大族对仕途的垄断
+  - from: sui-reunification
+    to: founding-of-tang
+    type: led_to
+    strength: direct
+    mechanisms: [military, political, economic]
+    note: 隋炀帝修大运河、三征高句丽，民力耗尽引发各地起兵，李渊趁势攻入长安建立唐朝
+    analysis: >-
+      隋的工程和战争本身都有长远意义，大运河更连接了南北经济，但在十几年内集中征发，超出了社会能承受的程度。
+      与秦一样，隋亡于统一后的过度动员；而继起的唐朝，同样继承了前朝的制度，避免了重蹈覆辙的速度。
+  - from: founding-of-tang
+    to: an-lushan-rebellion
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 唐朝为防御边疆设立节度使，让他们同时掌握军队、财政和行政，安禄山一人身兼三镇
+    analysis: >-
+      府兵制瓦解后，唐朝改在边境设立常驻的节度使，并逐渐把募兵、财政和民政权都交给他们。
+      边镇兵力远远超过中央，安禄山身兼平卢、范阳、河东三镇节度使，起兵时朝廷几乎无兵可用。
+  - from: an-lushan-rebellion
+    to: huang-chao-rebellion
+    type: context
+    strength: contributing
+    mechanisms: [military, economic, political]
+    note: 叛乱平定后藩镇割据延续下来，中央依赖江南财赋和盐税，加重了民间负担
+  - from: huang-chao-rebellion
+    to: five-dynasties-ten-kingdoms
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 黄巢之乱让唐朝名存实亡，镇压起义的藩镇朱温最终篡唐，进入五代十国
+  - from: five-dynasties-ten-kingdoms
+    to: founding-of-song
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 后周禁军统帅赵匡胤发动陈桥兵变，建立宋朝，此后逐步消灭南方诸国
+  - from: an-lushan-rebellion
+    to: founding-of-song
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 宋朝重文轻武、收夺兵权的做法，是对唐后期两百年藩镇割据和武将篡位的回应
+    analysis: >-
+      从安史之乱到五代，武将拥兵自立、改朝换代反复发生，赵匡胤自己也是以禁军统帅的身份夺取政权。
+      宋朝因此把军权收归中央、让文官主持军政，成功防止了内部割据，但也被认为削弱了对辽、西夏和金的作战能力。
+  - from: imperial-examination
+    to: founding-of-song
+    type: context
+    strength: contributing
+    mechanisms: [political, social]
+    note: 宋朝大幅扩大科举取士，形成以科举出身的士大夫为主体的官僚体系
+  # ── 宋元：北方政权与新的统一 ──
+  - from: founding-of-song
+    to: jingkang-incident
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [military, political]
+    note: 宋朝军事上长期处于守势，联金灭辽后又被金军攻破开封
+    analysis: >-
+      北宋与辽长期以和约维持和平，1120 年代联合新兴的金夹击辽，结果暴露了自身的军事弱点，辽亡后金军随即南下。
+      传统史学多把北宋灭亡归咎于"重文轻武"和决策失误；也有学者认为，北宋的军事和财政能力并不弱，失败主要源于外交误判和金军的机动优势。
+  - from: jingkang-incident
+    to: founding-of-yuan
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 宋室南迁后，南宋与金、西夏长期并立，最终都被蒙古相继征服
+  - from: kublai-khan
+    to: founding-of-yuan
+    type: involved
+    mechanisms: [political, military]
+  - from: founding-of-yuan
+    to: founding-of-ming
+    type: led_to
+    strength: direct
+    mechanisms: [military, political, social]
+    note: 元末财政紊乱、黄河水患和红巾军起义，朱元璋在群雄中胜出，攻占大都，元廷北撤
+  # ── 明清：北京与帝制的终结 ──
+  - from: founding-of-ming
+    to: yongle-capital-beijing
+    type: led_to
+    strength: direct
+    mechanisms: [political, military, geographic]
+    note: 燕王朱棣夺位后把都城迁到自己的根据地北京，以便应对北方的蒙古
+    analysis: >-
+      明朝最大的军事威胁始终来自北方草原，都城设在南京离前线太远。朱棣以北平为根据地起兵夺位，即位后营建北京，1421 年正式迁都。
+      此后五百年，除民国一段时期外，北京一直是都城。迁都也让大运河成为供给京师的生命线。
+  - from: yongle-capital-beijing
+    to: qing-conquest-1644
+    type: context
+    strength: background
+    mechanisms: [geographic, military]
+    note: 都城靠近边境，北京一旦失守，整个北方门户都向关外的清军敞开
+  - from: qing-conquest-1644
+    to: first-opium-war
+    type: context
+    strength: background
+    mechanisms: [economic, political]
+    note: 清朝把对外贸易限制在广州一口，由行商垄断，这一体制在鸦片战争中被武力打破
+  - from: first-opium-war
+    to: taiping-rebellion
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [economic, social, political]
+    note: 战败赔款、白银外流和广东社会动荡，为太平天国在两广兴起提供了条件
+    analysis: >-
+      鸦片战争后，白银外流加剧了银贵钱贱，农民按银两纳税的负担加重；通商口岸转移也让两广大量依赖旧贸易路线的人失业。
+      学者对这些因素的权重看法不一：有人强调战争带来的经济冲击，也有人认为人口压力和地方社会矛盾才是太平天国兴起的根本原因。
+  - from: taiping-rebellion
+    to: xinhai-revolution
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 镇压太平天国依靠的是曾国藩、李鸿章等地方督抚的私人军队，军政权力从此向地方转移
+    analysis: >-
+      清朝的正规军无法击败太平天国，朝廷只得允许地方士绅组建湘军、淮军并自筹军饷。
+      战后这些督抚掌握了军队和财政，中央对地方的控制大不如前。辛亥革命爆发后，各省相继宣布独立，清廷已无力调动足够的力量镇压。
+  - from: first-opium-war
+    to: treaty-of-shimonoseki
+    type: context
+    strength: background
+    mechanisms: [military, political]
+    note: 从鸦片战争到甲午战争，清朝在一系列对外战争中失利，《马关条约》是其中最沉重的一次
+  - from: treaty-of-shimonoseki
+    to: xinhai-revolution
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 败于日本让朝野震动，维新和革命思潮兴起，孙中山在甲午战争期间成立兴中会
+  - from: xinhai-revolution
+    to: abdication-of-qing
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 各省独立、南京临时政府成立，袁世凯与革命党谈判，促成清帝退位
+  - from: mandate-of-heaven
+    to: abdication-of-qing
+    type: context
+    strength: background
+    mechanisms: [ideological, political]
+    note: 退位诏书仍沿用"天命"的说法，宣布将统治权交给全国，以近似禅让的方式结束帝制
+  # ── 解释模式 ──
+  - from: dynastic-cycle
+    to: yellow-turban-rebellion
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [ideological]
+    note: 王朝末年的大规模民变常被用作"王朝循环"的典型例证，但这种解释容易把复杂的原因简化为道德衰败
+  - from: dynastic-cycle
+    to: huang-chao-rebellion
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [ideological]
+    note: 唐末的情况同样符合"循环"叙事，但藩镇割据等制度因素在其中更为关键
+  - from: mandate-of-heaven
+    to: dynastic-cycle
+    type: context
+    strength: background
+    mechanisms: [ideological]
+    note: "\"天命\"转移的观念为王朝循环论提供了道德解释：失德则失天命"

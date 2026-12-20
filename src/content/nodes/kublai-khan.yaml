@@ -1,0 +1,11 @@
+kind: person
+title: { zh: 忽必烈, en: Kublai Khan }
+start: "1215"
+end: "1294"
+location: { name: 大都（今北京）, lat: 39.93, lng: 116.40 }
+summary: >-
+  成吉思汗之孙，1260 年即蒙古大汗位，1271 年定国号"大元"，是元朝的建立者（元世祖）。他营建大都为都城，并于 1279 年灭南宋，统一中国。
+significance: 他把蒙古帝国的统治重心移入中原，采用中原王朝制度建立元朝，使北京开始成为全国的政治中心。
+tags: [元朝, 皇帝, 蒙古]
+sources:
+  - { title: "Wikipedia: Kublai Khan", url: "https://en.wikipedia.org/wiki/Kublai_Khan" }

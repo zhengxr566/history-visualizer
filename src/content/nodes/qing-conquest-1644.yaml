@@ -1,0 +1,25 @@
+kind: event
+title: { zh: 甲申之变与清军入关, en: Fall of the Ming and Qing Entry into Beijing (1644) }
+start: "1644"
+location: { name: 北京, lat: 39.92, lng: 116.39 }
+summary: >-
+  1644 年李自成率大顺军攻陷北京，崇祯帝自缢，明朝中央政权覆灭。驻守山海关的明将吴三桂引清军入关，在山海关之战中击败大顺军，
+  清军随即进入北京，同年顺治帝迁都北京。
+significance: >-
+  一年之内北京三易其主，清朝借明朝崩溃之机入主中原，开启了中国最后一个帝制王朝。
+background: |-
+  明朝晚期财政紧张，北方连年灾荒，陕西等地民变四起；同时东北的后金（1636 年改国号为清）不断进攻辽东。明朝两线作战，军饷和赋税负担进一步激化了内部矛盾。
+
+  1644 年李自成在西安建立大顺政权，随后东进，4 月攻破北京，崇祯帝在煤山自缢。驻守山海关的吴三桂没有归附大顺，而是与清摄政王多尔衮联合。山海关之战后李自成撤离北京，清军入城，并将都城从盛京迁到北京。
+
+  此后清朝用了约二十年时间，先后消灭大顺、大西和南明等政权，又在 1683 年攻取郑氏控制的台湾，结束了入关以来的一系列战争。
+keyFacts:
+  - 1644 年李自成攻陷北京，崇祯帝自缢
+  - 吴三桂引清军入关，山海关之战击败大顺军
+  - 同年清朝迁都北京，顺治帝在北京登基
+  - 南明政权此后在南方又抵抗了十余年
+tags: [明朝, 清朝, 王朝更替, 北京]
+sources:
+  - { title: "Wikipedia: Transition from Ming to Qing", url: "https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing" }
+  - { title: "Wikipedia: Battle of Shanhai Pass", url: "https://en.wikipedia.org/wiki/Battle_of_Shanhai_Pass" }
+  - { title: "Wikipedia: Chongzhen Emperor", url: "https://en.wikipedia.org/wiki/Chongzhen_Emperor" }

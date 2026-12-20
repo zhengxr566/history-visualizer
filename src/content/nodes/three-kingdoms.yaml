@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 三国鼎立, en: Three Kingdoms }
+start: "0220"
+end: "0280"
+location: { name: 洛阳, lat: 34.68, lng: 112.45 }
+summary: >-
+  公元 220 年曹丕接受汉献帝禅让，建立魏，定都洛阳；刘备随后在成都称帝（蜀汉），孙权后来在建业称帝（吴），形成三国并立。
+  263 年魏灭蜀，266 年司马炎代魏建立晋，280 年晋灭吴，重归统一。
+significance: 汉朝统一四百年后的第一次长期分裂；三方都自称正统，"谁是正统"的争论也由此成为后世史学的长期议题。
+tags: [三国, 分裂, 正统]
+sources:
+  - { title: "Wikipedia: Three Kingdoms", url: "https://en.wikipedia.org/wiki/Three_Kingdoms" }

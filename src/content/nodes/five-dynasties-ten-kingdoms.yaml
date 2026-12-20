@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 五代十国, en: Five Dynasties and Ten Kingdoms }
+start: "0907"
+end: "0979"
+location: { name: 开封, lat: 34.80, lng: 114.31 }
+summary: >-
+  907 年朱温灭唐建立后梁，此后中原相继出现后梁、后唐、后晋、后汉、后周五个短命王朝，南方和山西则有十余个割据政权并立。
+  979 年北宋灭北汉，分裂基本结束。
+significance: 这是藩镇割据的最终结果；中原政权的都城也从长安、洛阳东移到开封，靠近大运河的漕运线。
+tags: [五代十国, 分裂, 开封]
+sources:
+  - { title: "Wikipedia: Five Dynasties and Ten Kingdoms", url: "https://en.wikipedia.org/wiki/Five_Dynasties_and_Ten_Kingdoms" }

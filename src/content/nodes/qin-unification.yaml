@@ -1,0 +1,24 @@
+kind: event
+title: { zh: 秦统一六国, en: "Qin's wars of unification" }
+start: "-0221"
+location: { name: 咸阳, lat: 34.38, lng: 108.72 }
+summary: >-
+  公元前 230 年至前 221 年，秦王嬴政先后灭韩、赵、魏、楚、燕、齐，结束战国并立的局面。统一后他改称"皇帝"，以郡县制取代分封，
+  并统一文字、度量衡和货币。
+significance: >-
+  这是"合"的起点：皇帝称号和郡县制从此成为此后两千多年统一王朝的基本框架，后来每一次分裂之后的重建都以它为标准。
+background: |-
+  战国后期，秦经商鞅变法建立起以军功和郡县为基础的集权体制，国力逐渐超过东方六国。秦王嬴政亲政后，从公元前 230 年灭韩开始，用不到十年先后吞并六国，前 221 年灭齐，完成统一。
+
+  统一后，秦没有恢复周代的分封，而是把全国分为若干郡（初设三十六郡），郡下设县，长官由朝廷任免。文字、度量衡、货币和车轨也被统一，以便中央直接管理各地。
+
+  这套体制效率高，但负担也重。修长城、筑驰道、建陵墓和频繁征发徭役，使社会承受了很大压力；秦朝在统一后仅约十五年即告崩溃。
+keyFacts:
+  - 公元前 230 年秦灭韩，前 221 年灭齐，完成统一
+  - 嬴政改称"皇帝"，史称秦始皇
+  - 废分封、行郡县，初设三十六郡
+  - 统一文字、度量衡、货币和车轨
+tags: [秦, 统一, 帝制, 郡县制]
+sources:
+  - { title: "Wikipedia: Qin's wars of unification", url: "https://en.wikipedia.org/wiki/Qin%27s_wars_of_unification" }
+  - { title: "Wikipedia: Qin dynasty", url: "https://en.wikipedia.org/wiki/Qin_dynasty" }

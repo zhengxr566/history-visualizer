@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 永乐迁都北京, en: Yongle Emperor's Move of the Capital to Beijing }
+start: "1421"
+location: { name: 北京, lat: 39.92, lng: 116.39 }
+summary: >-
+  明成祖朱棣通过靖难之役夺取皇位后，在其原封地北平营建新都，修建紫禁城。1421 年明朝正式以北京为京师，南京改为留都。
+significance: 迁都把政治中心放到北方边防前线附近，确立了北京此后五百年作为都城的地位。
+tags: [明朝, 都城, 北京]
+sources:
+  - { title: "Wikipedia: Yongle Emperor", url: "https://en.wikipedia.org/wiki/Yongle_Emperor" }
+  - { title: "Wikipedia: Forbidden City", url: "https://en.wikipedia.org/wiki/Forbidden_City" }

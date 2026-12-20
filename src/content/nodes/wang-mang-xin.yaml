@@ -1,0 +1,13 @@
+kind: event
+title: { zh: 王莽代汉, en: Xin dynasty }
+start: "0009"
+end: "0023"
+location: { name: 长安, lat: 34.31, lng: 108.88 }
+summary: >-
+  外戚王莽在西汉末年掌握朝政，公元 9 年接受禅让称帝，建立新朝。他依据儒家经典推行土地、货币等改革，引发混乱；
+  加上黄河改道等灾害，各地爆发赤眉、绿林等起义。公元 23 年长安被攻破，王莽被杀。
+significance: 第一次以"禅让"名义完成的改朝换代；它开创了权臣借禅让取得合法性的模式，后来曹丕代汉、司马炎代魏都沿用这一形式。
+tags: [新朝, 禅让, 两汉之间]
+sources:
+  - { title: "Wikipedia: Xin dynasty", url: "https://en.wikipedia.org/wiki/Xin_dynasty" }
+  - { title: "Wikipedia: Wang Mang", url: "https://en.wikipedia.org/wiki/Wang_Mang" }

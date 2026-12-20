@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 黄巢起义, en: Huang Chao rebellion }
+start: "0875"
+end: "0884"
+location: { name: 长安, lat: 34.26, lng: 108.94 }
+summary: >-
+  唐末私盐贩黄巢响应王仙芝起兵，转战南北，攻入长安后称帝，国号齐。883 年被唐军和沙陀李克用部逐出长安，884 年兵败身死。
+significance: 起义虽被镇压，但唐朝中央已名存实亡，权力落入朱温等军阀手中，直接导致唐亡和五代分裂。
+tags: [唐朝, 起义, 长安]
+sources:
+  - { title: "Wikipedia: Huang Chao", url: "https://en.wikipedia.org/wiki/Huang_Chao" }

@@ -97,6 +97,8 @@ const weekly = defineCollection({
       .array(z.object({ title: z.string(), from: z.number().int() }))
       .default([])
       .refine((ps) => ps.every((p, i) => i === 0 || p.from > ps[i - 1].from), { message: 'periods 必须按 from 升序排列' }),
+    /** 时间地图的疆域图层：public/territories/<名称>.geojson（由 scripts/build-territories.mjs 生成） */
+    territories: z.string().regex(/^[a-z0-9-]+$/).optional(),
     /** 涉及中共敏感话题：不生成简体中文专题页，也不在简体首页和专题列表中出现（繁体、日语照常；节点页和知识网络不受影响） */
     hideSimplified: z.boolean().default(false),
     draft: z.boolean().default(false),

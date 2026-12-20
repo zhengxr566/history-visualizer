@@ -1,0 +1,24 @@
+kind: event
+title: { zh: 隋统一, en: Sui reunification of China }
+start: "0589"
+location: { name: 大兴城（长安）, lat: 34.26, lng: 108.94 }
+summary: >-
+  581 年杨坚代北周建立隋朝，589 年派军渡江灭陈，结束了近三百年的分裂局面。隋以新建的大兴城为都，但仅传两代，618 年即告灭亡。
+significance: >-
+  隋用不到四十年完成统一并建立起一套中央集权制度，又迅速崩溃，这一"短命统一王朝开路、长期王朝继承"的模式与秦汉之间的关系高度相似。
+background: |-
+  杨坚是北周外戚，581 年受禅称帝，即隋文帝。他在汉长安城东南营建大兴城作为新都，整顿户籍和赋役，推行三省六部制，并逐步以考试选拔官员。589 年隋军攻下建康，陈后主被俘，南北重归一统。
+
+  隋炀帝即位后营建东都洛阳，并开凿以洛阳为中心、北通涿郡、南达余杭的大运河，把江南的粮食与北方的政治和军事中心连接起来。大运河此后被唐宋等朝长期沿用。
+
+  大规模工程和三次征伐高句丽耗尽民力，各地起兵此起彼伏。618 年炀帝在江都被部下杀死，同年李渊在长安称帝，隋朝灭亡。
+keyFacts:
+  - 581 年杨坚建隋，589 年灭陈统一南北
+  - 大运河主要在隋炀帝时期开凿，以洛阳为中心连接南北
+  - 612–614 年三次征伐高句丽均告失败
+  - 618 年炀帝在江都被杀，隋亡
+tags: [隋朝, 统一, 大运河]
+sources:
+  - { title: "Wikipedia: Sui dynasty", url: "https://en.wikipedia.org/wiki/Sui_dynasty" }
+  - { title: "Wikipedia: Grand Canal (China)", url: "https://en.wikipedia.org/wiki/Grand_Canal_(China)" }
+  - { title: "Wikipedia: Emperor Wen of Sui", url: "https://en.wikipedia.org/wiki/Emperor_Wen_of_Sui" }

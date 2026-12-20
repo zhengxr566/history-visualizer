@@ -1,0 +1,10 @@
+kind: event
+title: { zh: 靖康之变, en: Jingkang incident }
+start: "1127"
+location: { name: 开封, lat: 34.80, lng: 114.31 }
+summary: >-
+  金军攻破北宋都城开封，1127 年将宋徽宗、宋钦宗及大批宗室掳往北方，北宋灭亡。同年赵构即位，重建宋朝，后定都临安，史称南宋。
+significance: 中国再次形成南北对峙，政治中心随之南移到临安，这是继东晋之后又一次王朝南迁。
+tags: [宋朝, 金朝, 南迁, 开封]
+sources:
+  - { title: "Wikipedia: Jingkang incident", url: "https://en.wikipedia.org/wiki/Jingkang_incident" }

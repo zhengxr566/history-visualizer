@@ -1,0 +1,11 @@
+kind: event
+title: { zh: 明朝建立, en: Founding of the Ming Dynasty }
+start: "1368"
+location: { name: 南京, lat: 32.06, lng: 118.78 }
+summary: >-
+  元末民变中崛起的朱元璋于 1368 年在南京称帝，国号"大明"，年号洪武。同年明军攻占大都，元廷退回蒙古高原，史称北元。
+significance: 明朝是少有的从南方起兵、统一全国的王朝，也让中国在元朝之后重新回到汉族王朝统治之下。
+tags: [明朝, 元朝, 王朝更替]
+sources:
+  - { title: "Wikipedia: Ming dynasty", url: "https://en.wikipedia.org/wiki/Ming_dynasty" }
+  - { title: "Wikipedia: Hongwu Emperor", url: "https://en.wikipedia.org/wiki/Hongwu_Emperor" }

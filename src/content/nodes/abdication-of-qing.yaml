@@ -1,0 +1,25 @@
+kind: event
+title: { zh: 清帝退位, en: Abdication of the Qing Emperor }
+start: "1912-02-12"
+location: { name: 北京, lat: 39.92, lng: 116.39 }
+summary: >-
+  1912 年 2 月 12 日，隆裕太后以宣统帝溥仪的名义颁布退位诏书，宣布将统治权交给全国、定为共和立宪国体。清朝统治结束，
+  中国两千多年的帝制随之终结。
+significance: >-
+  这是秦以来帝制的终点：此后再没有被普遍承认的皇帝，政权合法性从天命和血统转向共和与民意的论述。
+background: |-
+  武昌起义后，清廷依靠袁世凯的北洋军维持局面，但多数省份已经独立，财政枯竭。袁世凯在南北之间斡旋，南方承诺清帝退位后推举他为大总统，北洋将领也联名电请清廷实行共和。
+
+  退位诏书由隆裕太后代年幼的溥仪颁布，同时公布了《清室优待条件》：溥仪保留皇帝尊号，暂居紫禁城，由民国政府每年拨付经费。退位以谈判方式完成，避免了北京的大规模战事。
+
+  帝制在形式上结束后仍有反复：1915–1916 年袁世凯称帝，1917 年张勋拥溥仪复辟，均很快失败。1924 年溥仪被逐出紫禁城。
+keyFacts:
+  - 1912 年 2 月 12 日由隆裕太后以宣统帝名义颁布退位诏书
+  - 同时公布《清室优待条件》，溥仪暂居紫禁城
+  - 1915–1916 年袁世凯称帝、1917 年张勋复辟，均以失败告终
+  - 1924 年溥仪被逐出紫禁城
+tags: [清朝, 中华民国, 帝制终结]
+sources:
+  - { title: "Wikipedia: Imperial Edict of the Abdication of the Qing Emperor", url: "https://en.wikipedia.org/wiki/Imperial_Edict_of_the_Abdication_of_the_Qing_Emperor" }
+  - { title: "Wikipedia: Puyi", url: "https://en.wikipedia.org/wiki/Puyi" }
+  - { title: "Wikipedia: Yuan Shikai", url: "https://en.wikipedia.org/wiki/Yuan_Shikai" }

@@ -1,0 +1,12 @@
+kind: event
+title: { zh: 东汉建立, en: Founding of the Eastern Han }
+start: "0025"
+location: { name: 洛阳, lat: 34.68, lng: 112.45 }
+summary: >-
+  新朝末年的混战中，汉朝宗室刘秀于公元 25 年称帝，恢复汉的国号，定都洛阳，史称东汉，刘秀即光武帝。
+  此后十余年间，他陆续平定各地割据势力，重新统一全国。
+significance: 统一王朝第一次在崩溃后以原有国号重建；都城从长安东移到洛阳，也是此后都城在关中与中原之间摆动的开始。
+tags: [东汉, 统一, 洛阳]
+sources:
+  - { title: "Wikipedia: Emperor Guangwu of Han", url: "https://en.wikipedia.org/wiki/Emperor_Guangwu_of_Han" }
+  - { title: "Wikipedia: Eastern Han dynasty", url: "https://en.wikipedia.org/wiki/Eastern_Han_dynasty" }
