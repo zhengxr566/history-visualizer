@@ -12,7 +12,48 @@ const FIXES: [RegExp, string][] = [
   [/型別/g, '類型'], // “类型”被转成程序术语“型別”
   [/IP 地址/g, 'IP 位址'], // 台湾说“IP 位址”
   [/伙伴/g, '夥伴'],
+  [/朝鮮戰爭/g, '韓戰'], // 台湾通称“韓戰”
+  // 人名、地名的台湾译法
+  [/佩[裡里]/g, '培里'], // “里”还会被误转成“裡”
+  [/傑斐遜/g, '傑佛遜'],
+  [/特朗普/g, '川普'],
+  [/肯尼迪/g, '甘迺迪'],
+  [/得克薩斯/g, '德克薩斯'],
+  [/新奧爾良/g, '紐奧良'],
+  [/蒙特利爾/g, '蒙特婁'],
+  [/聖多明戈/g, '聖多明哥'],
+  [/瑪雅/g, '馬雅'],
+  [/裡格/g, '里格'], // 旧时长度单位 league
+  [/裡約熱內盧/g, '里約熱內盧'],
 ];
+
+/**
+ * OpenCC 的台湾词典偏重电脑用语，会把一般词汇误换成术语（“扩展”→“擴充套件”、“对象”→“物件”、“支持”→“支援”）。
+ * 转换前先把这些词换成占位符，转换后再填入正确的繁体，避免事后替换误伤（例如原文本来就写“支援”）。
+ * 按顺序匹配：较长的词放在前面，防止跨词误切（“安全局势”里含有“全局”）。
+ */
+const TERMS: [string, string][] = [
+  ['安全局势', '安全局勢'],
+  ['引导', '引導'],
+  ['通信使', '通信使'],
+  ['程序代码', '程式碼'],
+  ['扩展', '擴展'],
+  ['对象', '對象'],
+  ['支持', '支持'],
+  ['循环', '循環'],
+  ['设置', '設置'],
+  ['保存', '保存'],
+  ['连接', '連接'],
+  ['进程', '進程'],
+  ['程序', '程序'],
+  ['权限', '權限'],
+  ['全局', '全局'],
+  ['局部', '局部'],
+  ['默认', '默認'],
+];
+const TERM_RE = new RegExp(TERMS.map(([w]) => w).join('|'), 'g');
+const TERM_INDEX = new Map(TERMS.map(([w], i) => [w, i]));
+const PUA = 0xe000; // 私用区字符作占位符，OpenCC 不会改动
 
 /** 不转换的片段：<!--nohant-->…<!--/nohant-->（例如语言切换按钮上的“简体中文”） */
 const KEEP = /<!--nohant-->([\s\S]*?)<!--\/nohant-->/g;
@@ -29,7 +70,8 @@ export function toHant(text: string): string {
 
 function convertPart(s: string): string {
   if (!s) return s;
-  let r = convert(s);
+  let r = convert(s.replace(TERM_RE, (w) => String.fromCharCode(PUA + TERM_INDEX.get(w)!)));
+  r = r.replace(/[\ue000-\ue0ff]/g, (c) => TERMS[c.charCodeAt(0) - PUA]?.[1] ?? c);
   for (const [re, to] of FIXES) r = r.replace(re, to);
   return r;
 }
