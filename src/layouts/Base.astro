@@ -351,7 +351,14 @@ const others = LANGS.filter((l) => l !== lang);
     .lang-switch { padding: 4px 8px; font-size: 0.76rem; }
     .foot { grid-template-columns: 1fr; gap: 20px; }
   }
-  @media (max-width: 420px) {
-    .wordmark { display: none; }
+  /* 手机：品牌 + 语言一行，导航单独一行（一行放不下，会把页面撑宽）。
+     向下滚动时第一行移出屏幕，只留导航行，避免页眉占用太多高度 */
+  @media (max-width: 560px) {
+    .site-header { top: -46px; }
+    .bar { height: auto; flex-wrap: wrap; gap: 0 6px; padding-bottom: 6px; }
+    .brand { height: 46px; margin-right: auto; }
+    .bar-right { display: contents; }
+    .site-header nav { order: 1; width: 100%; }
+    .site-header nav a { flex: 1 1 auto; text-align: center; }
   }
 </style>
