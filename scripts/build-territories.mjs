@@ -1,4 +1,4 @@
-// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan）
+// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea）
 //
 // 数据来源：historical-basemaps（https://github.com/aourednik/historical-basemaps，GPL-3.0），
 // 固定在下面的提交版本。
@@ -6,6 +6,8 @@
 //   改正名称，并用手绘的分界线切分三国、宋金、西夏等并立政权。
 // - 日本：原数据基本只有一个随时间向北扩展的"日本"轮廓，这里只借用它的海岸线，
 //   各时期由谁掌权、南北朝和战国的分割、虾夷和奥州藤原氏的范围都是手绘的。
+// - 朝鲜半岛：借用海岸线和高句丽、渤海的轮廓；古朝鲜、汉郡县、三国与伽倻、唐的都督府、后三国、
+//   高丽的北界、元朝直辖地区和朝鲜王朝向鸭绿江、图们江的扩展都是手绘的。
 // 结果只是示意，不是精确疆域。
 //
 // 用法：node scripts/build-territories.mjs        （下载的快照缓存在 .cache/historical-basemaps/）
@@ -216,6 +218,118 @@ async function japanRegimes() {
   ];
 }
 
+// ---------- 朝鲜半岛 ----------
+const K = {
+  gojoseon: '#8c6d3f', samhan: '#b8a98a', han: '#c0504d', buyeo: '#7d8f5a', goguryeo: '#3f7cac',
+  baekje: '#d08a3c', silla: '#c9a227', gaya: '#9a6fb0', tamna: '#6fa8a0', tang: '#c0504d',
+  balhae: '#5b8f7b', hubaekje: '#d08a3c', taebong: '#7a6bb0', goryeo: '#4a90a4', yuan: '#9a8f7a',
+  joseon: '#4a7a5c', empire: '#a24a6a',
+};
+const kNorth = (lat) => poly([[115, lat], [140, lat], [140, 50], [115, 50]]);
+const kSouth = (lat) => poly([[115, 30], [140, 30], [140, lat], [115, lat]]);
+// 古朝鲜（晚期，约前 4–前 2 世纪）：辽东以东到大同江流域。中心和范围在学界有很大争议，这里只是示意
+const GOJOSEON = poly([[121.8, 40.0], [122.6, 41.6], [124.5, 42.4], [126.6, 41.7], [127.4, 40.2], [126.7, 38.9], [125.1, 37.8], [124.2, 38.4], [124.6, 39.8], [123.0, 39.5]]);
+// 乐浪郡等汉郡县（以今平壤一带为中心的通说；位置亦有异说）
+const LELANG = poly([[124.2, 37.6], [124.2, 40.0], [126.0, 40.2], [127.0, 39.3], [126.8, 37.8], [125.5, 37.6]]);
+// 夫余（松花江流域，近似）
+const BUYEO = poly([[123.5, 42.8], [123.5, 45.6], [127.5, 46.0], [128.8, 44.5], [127.8, 42.8]]);
+// 小白山脉一线以西（马韩—百济方向），以东为辰韩、弁韩—新罗、伽倻方向
+const WEST = poly([[123.5, 33.8], [127.55, 33.8], [127.55, 34.9], [127.7, 35.4], [127.9, 35.9], [128.0, 36.5], [127.9, 37.0], [127.6, 37.5], [127.4, 38.4], [123.5, 38.4]]);
+const BAEKJE_CORE = poly([[126.4, 37.0], [126.4, 37.8], [127.4, 37.8], [127.5, 37.0]]); // 汉江下游（汉城时期）
+const SILLA_CORE = poly([[128.8, 35.5], [128.8, 36.2], [129.6, 36.2], [129.6, 35.5]]); // 庆州一带
+const GAYA = poly([[127.6, 34.8], [127.6, 35.8], [128.3, 36.0], [128.8, 35.6], [129.0, 35.1], [128.6, 34.7]]); // 洛东江以西
+const JEJU_BOX = poly([[125.9, 33.0], [127.1, 33.0], [127.1, 33.7], [125.9, 33.7]]);
+// 统一新罗北界：大同江—元山湾一线（735 年唐承认大同江以南归新罗；此前大致在临津江一线，这里不细分）
+const USILLA_BOX = poly([[123.5, 33], [131.5, 33], [131.5, 39.0], [127.4, 39.15], [125.75, 39.0], [125.0, 38.7], [123.5, 38.7]]);
+// 高丽 993 年后的北界：取得鸭绿江下游以东（江东六州）后，大致沿日后千里长城一线，从鸭绿江口斜向东海岸
+const GOR_B = poly([[123.5, 30], [131.5, 30], [131.5, 39.7], [128.5, 39.75], [127.5, 39.85], [126.5, 40.1], [125.5, 40.4], [124.6, 40.5], [123.5, 40.6]]);
+// 元朝直辖：双城总管府（东北，1258–1356）、东宁府（西北，1270–1290）
+const SSANGSEONG = poly([[127.0, 38.9], [129.8, 38.9], [129.8, 40.2], [127.0, 40.2]]);
+const DONGNYEONG = poly([[123.5, 38.4], [127.0, 38.4], [127.0, 41], [123.5, 41]]);
+// 高丽末（1356 年收复双城后）与朝鲜初的北界；15 世纪 30–40 年代设四郡六镇后扩展到鸭绿江、图们江
+const LATE_N = poly([[123.5, 40.6], [126.5, 40.6], [127.5, 40.3], [129.0, 40.8], [131.5, 40.8], [131.5, 45], [123.5, 45]]);
+
+async function koreaRegimes() {
+  // 原始轮廓先做轻度简化：完整精度的海岸线在多次裁切时会触发 polygon-clipping 的浮点精度错误
+  const base = async (y, n) => simplify(await shape(y, n), 0.004, 0);
+  const pen = await base(1800, 'Korea'); // 半岛与济州岛的海岸线
+  const jeju = and(pen, JEJU_BOX);
+  const main = minus(pen, JEJU_BOX);
+  const kog300 = await base(300, 'Koguryo');
+  const kog600 = await base(600, 'Koguryo');
+  const bal900 = await base(900, 'Balhae');
+  const land = union(pen, kog600, bal900);
+  const kogAll = and(land, union(kog300, kog600));
+  const west = and(main, WEST);
+  const east = minus(main, WEST);
+  const bj4 = minus(west, kNorth(36.9)); // 553 年后的百济
+  const usilla = and(main, USILLA_BOX);
+  const se = minus(and(main, kSouth(36.6)), WEST); // 后三国时期的新罗
+  const hubaekje = and(west, kSouth(36.4));
+  const north936 = minus(usilla, hubaekje, se); // 泰封—高丽
+  const gorA = and(main, kSouth(39.7));
+  const gorB = and(main, GOR_B);
+  const ss = and(gorB, SSANGSEONG);
+  const dn = and(gorB, DONGNYEONG);
+  const gorLate = minus(pen, LATE_N);
+  const R = (id, zh, hant, ja, en, from, to, color, g) => [id, zh, hant, ja, en, from, to, color, g];
+  const goguryeo = (id, from, to, g) => R(id, '高句丽', '高句麗', '高句麗', 'Goguryeo', from, to, K.goguryeo, g);
+  const baekje = (id, from, to, g) => R(id, '百济', '百濟', '百済', 'Baekje', from, to, K.baekje, g);
+  const silla = (id, from, to, g) => R(id, '新罗', '新羅', '新羅', 'Silla', from, to, K.silla, g);
+  const goryeo = (id, from, to, g) => R(id, '高丽', '高麗', '高麗', 'Goryeo', from, to, K.goryeo, g);
+  return [
+    R('gojoseon', '古朝鲜（范围有争议）', '古朝鮮（範圍有爭議）', '古朝鮮（範囲に諸説）', 'Gojoseon (extent disputed)', -300, -108, K.gojoseon, and(land, GOJOSEON)),
+    R('samhan-0', '三韩', '三韓', '三韓', 'Samhan', -300, -57, K.samhan, and(main, kSouth(37.6))),
+    R('lelang', '乐浪郡等（汉郡县）', '樂浪郡等（漢郡縣）', '楽浪郡など（漢の郡県）', 'Lelang and other Han commanderies', -108, 313, K.han, and(land, LELANG)),
+    R('buyeo', '夫余', '夫餘', '夫余', 'Buyeo', -200, 494, K.buyeo, minus(BUYEO, kog300, kog600)),
+    R('mahan-1', '马韩', '馬韓', '馬韓', 'Mahan', -57, -18, K.samhan, and(west, kSouth(37.6))),
+    R('mahan-2', '马韩', '馬韓', '馬韓', 'Mahan', -18, 350, K.samhan, minus(and(west, kSouth(37.6)), BAEKJE_CORE)),
+    R('jinhan-1', '辰韩、弁韩', '辰韓、弁韓', '辰韓・弁韓', 'Jinhan and Byeonhan', -57, 42, K.samhan, minus(and(east, kSouth(37.0)), SILLA_CORE)),
+    R('jinhan-2', '辰韩、弁韩', '辰韓、弁韓', '辰韓・弁韓', 'Jinhan and Byeonhan', 42, 350, K.samhan, minus(and(east, kSouth(37.0)), SILLA_CORE, GAYA)),
+    goguryeo('goguryeo-1', -37, 313, minus(and(land, kog300), LELANG, kSouth(38.6))),
+    goguryeo('goguryeo-2', 313, 404, minus(union(and(land, kog300), and(land, LELANG)), kSouth(38.0))),
+    goguryeo('goguryeo-3', 404, 475, minus(kogAll, kSouth(38.0))),
+    goguryeo('goguryeo-4', 475, 551, minus(kogAll, kSouth(37.0))),
+    goguryeo('goguryeo-5', 551, 668, minus(kogAll, kSouth(37.9))),
+    baekje('baekje-1', -18, 350, and(main, BAEKJE_CORE)),
+    baekje('baekje-2', 350, 475, minus(west, kNorth(38.0))),
+    baekje('baekje-3', 475, 553, minus(west, kNorth(37.0))),
+    baekje('baekje-4', 553, 660, bj4),
+    silla('silla-1', -57, 350, and(main, SILLA_CORE)),
+    silla('silla-2', 350, 553, minus(and(east, kSouth(37.0)), GAYA)),
+    silla('silla-3', 553, 562, minus(and(main, kSouth(37.9)), bj4, GAYA)),
+    silla('silla-4', 562, 668, minus(and(main, kSouth(37.9)), bj4)),
+    R('gaya', '伽倻', '伽倻', '伽耶', 'Gaya confederacy', 42, 562, K.gaya, and(main, GAYA)),
+    R('tamna', '耽罗', '耽羅', '耽羅', 'Tamna', 400, 1105, K.tamna, jeju),
+    R('ungjin', '唐（熊津都督府）', '唐（熊津都督府）', '唐（熊津都督府）', 'Tang (Ungjin Commandery)', 660, 671, K.tang, bj4),
+    R('andong', '唐（安东都护府）', '唐（安東都護府）', '唐（安東都護府）', 'Tang (Protectorate General to Pacify the East)', 668, 698, K.tang, minus(kogAll, usilla)),
+    R('usilla-1', '新罗（统一新罗）', '新羅（統一新羅）', '新羅（統一新羅）', 'Unified Silla', 668, 671, K.silla, minus(usilla, bj4)),
+    R('usilla-2', '新罗（统一新罗）', '新羅（統一新羅）', '新羅（統一新羅）', 'Unified Silla', 671, 892, K.silla, usilla),
+    R('balhae', '渤海', '渤海', '渤海', 'Balhae', 698, 926, K.balhae, minus(bal900, usilla)),
+    R('hubaekje', '后百济', '後百濟', '後百済', 'Later Baekje', 892, 936, K.hubaekje, hubaekje),
+    silla('silla-late', 892, 935, se),
+    R('gungye-0', '豪族割据', '豪族割據', '豪族の割拠', 'Regional strongmen', 892, 901, K.samhan, north936),
+    R('taebong', '泰封（后高句丽）', '泰封（後高句麗）', '泰封（後高句麗）', 'Taebong (Later Goguryeo)', 901, 918, K.taebong, north936),
+    goryeo('goryeo-0', 918, 935, north936),
+    goryeo('goryeo-0b', 935, 936, union(north936, se)),
+    goryeo('goryeo-1', 936, 993, gorA),
+    goryeo('goryeo-2', 993, 1105, gorB),
+    goryeo('goryeo-3', 1105, 1258, union(gorB, jeju)),
+    goryeo('goryeo-4', 1258, 1270, minus(union(gorB, jeju), ss)),
+    goryeo('goryeo-5', 1270, 1273, minus(union(gorB, jeju), ss, dn)),
+    goryeo('goryeo-6', 1273, 1290, minus(gorB, ss, dn)),
+    goryeo('goryeo-7', 1290, 1294, minus(gorB, ss)),
+    goryeo('goryeo-8', 1294, 1356, minus(union(gorB, jeju), ss)),
+    goryeo('goryeo-9', 1356, 1392, gorLate),
+    R('ssangseong', '元（双城总管府）', '元（雙城總管府）', '元（双城総管府）', 'Yuan (Ssangseong Prefecture)', 1258, 1356, K.yuan, ss),
+    R('dongnyeong', '元（东宁府）', '元（東寧府）', '元（東寧府）', 'Yuan (Dongnyeong Prefecture)', 1270, 1290, K.yuan, dn),
+    R('tamna-yuan', '元（耽罗总管府）', '元（耽羅總管府）', '元（耽羅総管府）', 'Yuan (Tamna)', 1273, 1294, K.yuan, jeju),
+    R('joseon-1', '朝鲜王朝', '朝鮮王朝', '朝鮮王朝', 'Joseon', 1392, 1450, K.joseon, gorLate),
+    R('joseon-2', '朝鲜王朝', '朝鮮王朝', '朝鮮王朝', 'Joseon', 1450, 1897, K.joseon, pen),
+    R('empire', '大韩帝国', '大韓帝國', '大韓帝国', 'Korean Empire', 1897, 1910, K.empire, pen),
+  ];
+}
+
 // ---------- 简化与标注点 ----------
 function ringArea(r) {
   let a = 0;
@@ -303,6 +417,14 @@ const LAYERS = [
     minArea: 0.004,
     note: 'only coastlines taken from the source; who held power in each period, the Northern/Southern Courts, Sengoku, Emishi, Ezo and Northern Fujiwara areas drawn by hand',
   },
+  {
+    name: 'korea',
+    regimes: koreaRegimes,
+    view: [[119, 32.5], [134, 46.5]],
+    tol: 0.02,
+    minArea: 0.004,
+    note: 'coastline and Goguryeo/Balhae outlines taken from the source; Gojoseon, Han commanderies, Three Kingdoms, Gaya, Tang protectorates, Later Three Kingdoms, Goryeo frontiers, Yuan-held areas and Joseon expansion drawn by hand',
+  },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const layer of LAYERS) {
@@ -325,6 +447,10 @@ for (const layer of LAYERS) {
       'Generated by https://github.com/zhengxr566/history-visualizer/blob/main/scripts/build-territories.mjs',
     // 时间地图的初始视野
     view: layer.view,
+    // 可选：标注字号（范围大、政权多的地图用小字，并避免重叠）
+    ...(layer.labelSize ? { labelSize: layer.labelSize } : {}),
+    // 可选：政权并立图从哪一年画起
+    ...(layer.bandFrom ? { bandFrom: layer.bandFrom } : {}),
     features,
   };
   const file = path.join(OUT_DIR, `${layer.name}.geojson`);

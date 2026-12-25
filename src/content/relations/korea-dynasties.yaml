@@ -1,0 +1,226 @@
+# 专题：朝鲜半岛的王朝更替——从古朝鲜到大韩帝国
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。reaction_to 的 from 是回应的一方，to 是被回应的事件。
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 古朝鲜与汉郡县 ──
+  - from: gojoseon
+    to: han-conquest-of-gojoseon
+    type: context
+    strength: direct
+    mechanisms: [political, economic, military]
+    note: 卫满朝鲜控制了汉朝与半岛南部、东北各族之间的往来，与汉朝的关系恶化，成为汉武帝出兵的背景
+  - from: founding-of-han
+    to: han-conquest-of-gojoseon
+    type: led_to
+    strength: contributing
+    mechanisms: [military, political]
+    note: 汉武帝时期国力达到高峰，向北、向南、向东全面扩张，攻灭卫满朝鲜是其中一环
+  - from: han-conquest-of-gojoseon
+    to: goguryeo
+    type: context
+    strength: contributing
+    mechanisms: [political, military]
+    note: 汉朝在半岛北部设置郡县，周边各族在与郡县的交往和对抗中逐步形成国家，高句丽于 313 年攻取乐浪郡
+    analysis: >-
+      郡县的设置把汉朝的制度、文字和物产带到半岛北部，也成为周边各族争夺的对象。
+      高句丽在与玄菟、乐浪等郡的长期对抗中壮大，4 世纪初中原陷入战乱、郡县失去支援后，高句丽攻占乐浪，
+      这为它此后向南扩张、与百济和新罗争夺半岛打开了道路。
+  # ── 三国、伽倻与倭 ──
+  - from: goguryeo
+    to: gwanggaeto-stele
+    type: involved
+    mechanisms: [political, ideological]
+    note: 长寿王于 414 年在国内城为其父广开土王立碑，记述王的征战功绩
+  - from: gwanggaeto-stele
+    to: gaya
+    type: context
+    strength: background
+    confidence: debated
+    mechanisms: [military, political]
+    note: 碑文记载高句丽军南下救援新罗、追击倭军至任那加罗，是了解 4 世纪末半岛南部局势的重要史料，但解读存在争议
+    analysis: >-
+      碑文中关于"倭"的辛卯年条文，过去在日本被用来支持"任那日本府"统治半岛南部的说法，
+      在韩国则被认为夸大了倭的作用。后来一度出现日军篡改碑文的说法，经比对早期拓本后多数学者已不采信。
+      今天的研究大多把碑文视为高句丽为夸耀王的功绩而写的记录，对倭在半岛南部的实际角色仍有不同解释。
+  - from: gaya
+    to: baekje
+    type: context
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 伽倻诸国位于百济和新罗之间，铁器生产发达，与百济、倭关系密切，最终在 6 世纪被新罗吞并
+  - from: gaya
+    to: silla
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 新罗在 532 年和 562 年先后吞并金官伽倻和大伽倻，获得洛东江流域，国力大增
+  - from: baekje
+    to: battle-of-baekgang
+    type: involved
+    mechanisms: [military, political]
+    note: 百济灭亡后，遗民拥立王子扶余丰，请求倭国出兵复国
+  - from: battle-of-baekgang
+    to: silla-unification
+    type: part_of
+    mechanisms: [military]
+    note: 倭与百济遗民的联军在白村江败给唐与新罗的联军，百济复国运动随之失败
+  # ── 隋唐与统一 ──
+  - from: sui-reunification
+    to: goguryeo-sui-wars
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 统一后的隋朝要求高句丽称臣，高句丽与东突厥往来、进攻辽西，隋文帝和隋炀帝相继出兵
+  - from: goguryeo
+    to: goguryeo-sui-wars
+    type: involved
+    mechanisms: [military]
+  - from: goguryeo-sui-wars
+    to: silla-unification
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 隋唐的多次进攻消耗了高句丽的国力，唐朝最终选择与新罗结盟，从南北两面夹击
+    analysis: >-
+      隋朝三次远征失败，反而加速了自身的灭亡；唐太宗 645 年亲征也在安市城受阻。
+      屡次失败让唐朝改变策略：先与新罗联手灭百济，切断高句丽的南方盟友，再于 668 年攻陷平壤。
+      长期战争也加剧了高句丽内部的权力斗争，渊盖苏文死后诸子内讧，为唐军提供了机会。
+  - from: founding-of-tang
+    to: silla-unification
+    type: involved
+    mechanisms: [military, political]
+    note: 唐与新罗结盟，先后攻灭百济和高句丽，此后双方又为半岛的控制权发生战争
+  - from: silla
+    to: silla-unification
+    type: involved
+    mechanisms: [military, political]
+  - from: silla-unification
+    to: balhae
+    type: context
+    strength: contributing
+    mechanisms: [political, military]
+    note: 高句丽灭亡后，唐在旧地设安东都护府，但控制力有限；698 年大祚荣在东北建立渤海，与新罗形成南北并立
+  # ── 高丽与北方 ──
+  - from: balhae
+    to: goryeo
+    type: context
+    strength: background
+    mechanisms: [political, social]
+    note: 渤海被契丹灭亡后，大批遗民南下投奔高丽，高丽以继承高句丽自居，国号也由此而来
+  - from: silla
+    to: goryeo
+    type: led_to
+    strength: contributing
+    mechanisms: [political]
+    note: 9 世纪末新罗衰落，后百济、泰封相继兴起，王建建立高丽后，新罗于 935 年归附，936 年高丽统一后三国
+  - from: goryeo
+    to: khitan-goryeo-wars
+    type: involved
+    mechanisms: [military, political]
+  - from: goryeo
+    to: mongol-invasions-of-korea
+    type: involved
+    mechanisms: [military, political]
+  - from: khitan-goryeo-wars
+    to: mongol-invasions-of-korea
+    type: precedent
+    strength: background
+    mechanisms: [military, political]
+    note: 高丽一面与北方强国作战，一面以称臣朝贡换取和平，这种应对模式在蒙古来袭时再次出现，但这一次没能保住独立地位
+  - from: mongol-invasions-of-korea
+    to: mongol-invasions-of-japan
+    type: led_to
+    strength: direct
+    mechanisms: [military, economic]
+    note: 归附元朝后，高丽被迫为两次征日提供战船、粮食和兵员
+    analysis: >-
+      1270 年代高丽王室与元朝联姻，成为元的"驸马国"，也要承担元朝的军事动员。
+      两次征日所用的战船大多在高丽建造，高丽军队也随行出征。沉重的负担加剧了高丽社会的困境，
+      而日本方面则把这两次进攻记为"元寇"，这段经历也影响了此后日本对半岛和大陆的认识。
+  # ── 朝鲜王朝与朝贡秩序 ──
+  - from: founding-of-ming
+    to: founding-of-joseon
+    type: context
+    strength: direct
+    mechanisms: [political, military]
+    note: 1388 年高丽朝廷决定进攻明朝的辽东，李成桂在威化岛回军夺权，1392 年建立朝鲜王朝并奉明朝为宗主
+  - from: goryeo
+    to: founding-of-joseon
+    type: led_to
+    strength: direct
+    mechanisms: [political, ideological]
+    note: 高丽末年权门世族兼并土地、亲元与亲明势力对立，新兴儒臣与武将李成桂联手改朝换代
+  - from: founding-of-joseon
+    to: hangul
+    type: context
+    strength: background
+    mechanisms: [ideological, technological]
+    note: 朝鲜以儒家理念治国，世宗为了让百姓能读写、明白法令，主持创制了训民正音
+  - from: founding-of-joseon
+    to: east-asian-tributary-system
+    type: part_of
+    mechanisms: [political]
+    note: 朝鲜对明、清"事大"，对日本"交邻"，是东亚朝贡秩序中最典型的成员之一
+  - from: japanese-invasions-of-korea
+    to: joseon-tongsinsa
+    type: context
+    strength: direct
+    mechanisms: [political]
+    note: 战后德川政权希望恢复国交，经对马藩斡旋，1607 年朝鲜派出第一次使节，此后形成通信使制度
+    analysis: >-
+      丰臣秀吉的出兵让朝鲜和日本断交，战后双方都有恢复关系的需要：德川家康要确认自己的正统地位并恢复贸易，
+      朝鲜则要换回被掳人口、确保南方安全。对马藩在其中扮演中介角色，甚至伪造国书以促成交涉。
+      此后两百年间，通信使成为两国唯一的正式外交往来，也带动了学术和文化交流。
+  - from: joseon-tongsinsa
+    to: east-asian-tributary-system
+    type: part_of
+    mechanisms: [political]
+    note: 通信使体现了朝鲜对日本的"交邻"关系：双方以对等的国书往来，不同于对清朝的朝贡
+  - from: qing-conquest-1644
+    to: qing-invasions-of-joseon
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 后金—清在入关前两次进攻朝鲜，迫使朝鲜断绝与明朝的宗藩关系，以免攻明时腹背受敌
+  - from: qing-invasions-of-joseon
+    to: east-asian-tributary-system
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 朝鲜被迫改向清朝朝贡，但士大夫中长期流行尊明的"小中华"意识，形式上的事大与内心的认同出现分离
+  # ── 开港与亡国 ──
+  - from: east-asian-tributary-system
+    to: ganghwa-treaty
+    type: context
+    strength: direct
+    mechanisms: [legal, political]
+    note: 条约第一款称朝鲜为"自主之邦"，日本借此否定清朝的宗主地位，把朝鲜拉进近代条约体系
+    analysis: >-
+      在朝贡秩序下，朝鲜对清称臣，但内政外交基本自主；在近代国际法下，这种关系难以归类。
+      日本以条约确认朝鲜"自主"，目的在于排除清朝的干预，同时取得领事裁判权和开港等特权。
+      此后清朝反而加强了对朝鲜的控制，两种秩序在半岛上的冲突，最终在 1894 年演变为战争。
+  - from: ganghwa-treaty
+    to: donghak-peasant-revolution
+    type: context
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 开港后粮食外流、物价上涨，地方官吏的苛敛又加重了农民负担，东学农民在全罗道起事
+  - from: donghak-peasant-revolution
+    to: treaty-of-shimonoseki
+    type: context
+    strength: direct
+    mechanisms: [military, political]
+    note: 朝鲜请清军镇压农民军，日本随即出兵，两国在朝鲜爆发甲午战争，清朝战败后签订马关条约
+  - from: treaty-of-shimonoseki
+    to: korean-empire
+    type: context
+    strength: contributing
+    mechanisms: [legal, political]
+    note: 马关条约第一款规定清朝承认朝鲜为"完全无缺之独立自主国"，朝鲜脱离朝贡体系，1897 年改国号为大韩帝国
+  - from: korean-empire
+    to: japan-korea-annexation
+    type: led_to
+    strength: direct
+    mechanisms: [political, military, legal]
+    note: 日俄战争后日本先以 1905 年的乙巳条约把韩国变为保护国，1907 年迫使高宗退位，1910 年正式吞并

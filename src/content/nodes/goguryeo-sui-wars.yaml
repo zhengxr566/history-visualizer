@@ -1,0 +1,26 @@
+kind: event
+title: { zh: 高句丽与隋、唐的战争, en: Goguryeo–Sui and Goguryeo–Tang wars }
+start: "0598"
+end: "0614"
+location: { name: 萨水（通说为今清川江）, lat: 39.58, lng: 125.43 }
+summary: >-
+  598 年到 614 年，隋朝四次出兵进攻高句丽，均未能取胜，其中 612 年乙支文德在萨水大破隋军。连年征战耗尽隋朝国力，加速了隋的灭亡。645 年唐太宗亲征，在安市城受阻后撤军。
+significance: >-
+  高句丽接连挫败隋唐两大统一王朝的进攻，证明了它的军事实力；而隋因远征而崩溃的教训，也让唐朝转而寻求与新罗结盟、从南北两面夹击。
+background: |-
+  隋统一中国后，要求周边政权臣服，高句丽则在辽西一带与隋发生冲突。598 年隋文帝首次出兵，因洪水、疫病和海上风暴而失败。隋炀帝即位后，612 年发动规模空前的远征，史书记载动员兵力超过百万，但现代学者多认为古代史料中的兵力和伤亡数字有夸大，不宜照搬。
+
+  612 年，隋军主力久攻辽东城不下，另派一支部队直扑平壤。高句丽将领乙支文德诱敌深入，在隋军撤退渡过萨水（通说为今清川江）时发动攻击，隋军大败。613 年炀帝再次出征，因杨玄感在国内起兵而被迫撤回；614 年第四次出征，高句丽遣使请降，战事结束，但高句丽国王并未如约入朝。连年征发兵役和劳役激起各地民变，隋朝在 618 年灭亡。
+
+  唐朝建立后，唐太宗在 645 年亲征高句丽，攻下辽东城等多座城池，但在安市城久攻不下，入冬前撤军。此后唐朝多次小规模进攻，最终改为与新罗联手，在 668 年攻灭高句丽。
+keyFacts:
+  - 隋朝在 598、612、613、614 年四次出兵高句丽
+  - 612 年乙支文德在萨水击败隋军
+  - 史书中的兵力和伤亡数字普遍被认为有夸大
+  - 645 年唐太宗亲征，在安市城受阻后撤军
+tags: [高句丽, 隋朝, 唐朝, 朝鲜半岛, 战争]
+sources:
+  - { title: "Wikipedia: Goguryeo–Sui War", url: "https://en.wikipedia.org/wiki/Goguryeo%E2%80%93Sui_War" }
+  - { title: "Wikipedia: Battle of Salsu", url: "https://en.wikipedia.org/wiki/Battle_of_Salsu" }
+  - { title: "Wikipedia: Goguryeo–Tang War", url: "https://en.wikipedia.org/wiki/Goguryeo%E2%80%93Tang_War" }
+  - { title: "Wikipedia: Siege of Ansi", url: "https://en.wikipedia.org/wiki/Siege_of_Ansi" }

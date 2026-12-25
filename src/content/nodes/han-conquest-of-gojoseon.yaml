@@ -1,0 +1,25 @@
+kind: event
+title: { zh: 汉灭卫满朝鲜与汉四郡, en: Han conquest of Gojoseon and the Four Commanderies }
+start: "-0109"
+end: "-0108"
+location: { name: 王险城（通说在今平壤）, lat: 39.02, lng: 125.75 }
+summary: >-
+  公元前 109 年，汉武帝以卫满朝鲜阻断往来、杀害汉朝官员为由，从海陆两路出兵。次年王险城陷落，卫满朝鲜灭亡，汉朝在其故地设立乐浪、真番、临屯、玄菟四郡。
+significance: >-
+  汉四郡把中原的郡县制度、汉字和器物文化直接带进朝鲜半岛北部，其中乐浪郡存续四百多年，成为半岛诸国乃至倭国接触中国文化的重要窗口。
+background: |-
+  卫满朝鲜在卫满之孙右渠王时期日益强盛，控制着周边小国与汉朝之间的交通。据《史记·朝鲜列传》，汉使涉何在归途中杀死护送的朝鲜官员，后被任为辽东东部都尉，又遭朝鲜袭杀，汉武帝遂于公元前 109 年派楼船将军杨仆从海路、左将军荀彘从陆路进攻。
+
+  汉军初期作战不利，两位将领互相猜忌，围攻王险城久攻不下。公元前 108 年，朝鲜内部发生分裂，右渠王被部下杀死，王险城随即投降。汉朝在当地设置四郡，但真番、临屯两郡在公元前 82 年即被废并，玄菟郡也几度内迁，只有乐浪郡长期存续，直到 313 年被高句丽攻取。
+
+  乐浪郡的位置，主流学界根据平壤土城洞一带出土的封泥、印章和墓葬，认为郡治在今平壤附近。朝鲜民主主义人民共和国的史学则主张乐浪郡位于辽东，平壤一带的遗迹属于当地政权，这一说法在国际学界不被普遍接受。
+keyFacts:
+  - 公元前 109 年汉朝从海陆两路进攻卫满朝鲜
+  - 公元前 108 年右渠王被部下所杀，王险城投降
+  - 真番、临屯二郡在公元前 82 年被废
+  - 乐浪郡存续到 313 年，被高句丽攻取
+tags: [朝鲜半岛, 古朝鲜, 汉朝, 汉武帝, 乐浪郡, 战争]
+sources:
+  - { title: "Wikipedia: Han conquest of Old Chosŏn", url: "https://en.wikipedia.org/wiki/Han_conquest_of_Old_Chos%C5%8Fn" }
+  - { title: "Wikipedia: Four Commanderies of Han", url: "https://en.wikipedia.org/wiki/Four_Commanderies_of_Han" }
+  - { title: "Wikipedia: Lelang Commandery", url: "https://en.wikipedia.org/wiki/Lelang_Commandery" }

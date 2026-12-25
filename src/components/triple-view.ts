@@ -86,7 +86,7 @@ function init(root: HTMLElement) {
   const regimeListeners: Array<() => void> = [];
   /** 按名称合并后的政权（同名、相邻的几段疆域算一个），用于时间条下的"并立图"和点击说明 */
   interface Regime { name: string; color: string; from: number; to: number }
-  const territory: { regimes?: Regime[]; regimesAt?: (y: number) => Regime[] } = {};
+  const territory: { regimes?: Regime[]; regimesAt?: (y: number) => Regime[]; bandFrom?: number } = {};
   const yr = (y: number) => (y < 0 ? `${T.bce}${-y}` : `${y}`);
   /** 政权存续年份：to 是"不含"的结束年 */
   const regimeYears = (r: Regime) => `${yr(r.from)}–${yr(r.to - 1)}`;
@@ -214,6 +214,8 @@ function init(root: HTMLElement) {
     let ready = false;
     let pending: string | undefined;
     let prevSelected: string | undefined;
+    /** 疆域图层的视野范围；地点在范围之外的事件不移动过去，否则地图上会看不到疆域 */
+    let homeView: maplibregl.LngLatBounds | undefined;
 
     const highlight = (id: string, fly: boolean) => {
       if (prevSelected) map.setFeatureState({ source: 'nodes', id: prevSelected }, { selected: false });
@@ -224,6 +226,10 @@ function init(root: HTMLElement) {
       }
       map.setFeatureState({ source: 'nodes', id }, { selected: true });
       prevSelected = id;
+      if (fly && homeView && !homeView.contains([n.location.lng, n.location.lat])) {
+        map.fitBounds(homeView, { padding: 30, duration: 800 });
+        return;
+      }
       if (fly) map.flyTo({ center: [n.location.lng, n.location.lat], zoom: territoryUrl ? map.getZoom() : Math.max(map.getZoom(), 4), speed: 1.4 });
     };
 
@@ -414,9 +420,19 @@ function init(root: HTMLElement) {
       });
       fetch(territoryUrl!)
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then((data: GeoJSON.FeatureCollection & { view?: maplibregl.LngLatBoundsLike }) => {
+        .then((data: GeoJSON.FeatureCollection & { view?: maplibregl.LngLatBoundsLike; labelSize?: number; bandFrom?: number }) => {
           (map.getSource('territories') as maplibregl.GeoJSONSource).setData(data);
-          if (data.view) map.fitBounds(data.view, { padding: 30, duration: 0 });
+          if (data.view) {
+            homeView = maplibregl.LngLatBounds.convert(data.view);
+            map.fitBounds(homeView, { padding: 30, duration: 0 });
+          }
+          territory.bandFrom = data.bandFrom;
+          // 范围大、政权多的地图用较小的标注，并避免互相重叠
+          if (data.labelSize) {
+            map.setLayoutProperty('terr-label', 'text-size', data.labelSize);
+            map.setLayoutProperty('terr-label', 'text-letter-spacing', 0.05);
+            map.setLayoutProperty('terr-label', 'text-allow-overlap', false);
+          }
           const pieces = data.features
             .filter((f) => f.properties?.role === 'label')
             .map((f) => ({ name: String(f.properties![nameKey]), color: String(f.properties!.color), from: Number(f.properties!.from), to: Number(f.properties!.to) }))
@@ -853,21 +869,27 @@ function init(root: HTMLElement) {
       const now = territory.regimesAt?.(y) ?? [];
       const prevY = current > 0 ? steps[current - 1].y : undefined;
       const before = prevY === undefined ? [] : territory.regimesAt?.(prevY) ?? [];
+      // 并立的政权很多时只列出有变化的，否则图例会盖住地图；全部名称见地图标注和下方的政权并立图
+      const many = now.length > 8;
+      const listed = many ? now.filter((r) => prevY !== undefined && !before.includes(r)) : now;
+      const rest = now.length - listed.length;
       const items = [
-        ...now.map(
+        ...listed.map(
           (r) =>
             `<span style="--rc:${r.color}"><i></i>${escapeHtml(r.name)}${
               prevY !== undefined && !before.includes(r) ? `<em class="rg-new">${T.regimeNew}</em>` : ''
             }</span>`,
         ),
         ...before.filter((r) => !now.includes(r)).map((r) => `<span class="rg-gone" title="${escapeHtml(T.regimeGone)}"><i></i>${escapeHtml(r.name)}</span>`),
+        ...(rest ? [`<span class="rg-rest">${fill(T.regimeRest, { n: rest })}</span>`] : []),
       ].join('');
       return `${items ? `<div class="pc-regimes">${items}</div>` : ''}<div class="pc-note">${T.territoryNote}</div>`;
     };
 
     // 时间条下方的"政权并立图"：每个政权一条色带，同一时刻有几条，就有几个政权并立。
     // 上面的时间条按事件数量分配宽度，这里则按实际年代等比例排列，色带长短可以直接比较
-    const bandFrom = periods[0].from;
+    // 疆域图层可以指定从哪一年画起：早期漫长而政权很少时，避免后面的色带挤成一团
+    let bandFrom = periods[0].from;
     const bandTo = periods[periods.length - 1].to + 1;
     const xOfYear = (y: number) => (Math.min(Math.max((y - bandFrom) / (bandTo - bandFrom), 0), 1) * 100);
     let bandCursor: HTMLElement | null = null;
@@ -880,6 +902,7 @@ function init(root: HTMLElement) {
     const renderBand = () => {
       const rs = territory.regimes;
       if (!rs?.length) return;
+      bandFrom = Math.max(periods[0].from, territory.bandFrom ?? -Infinity);
       const clip = (r: Regime) => r.to > bandFrom && r.from < bandTo;
       const lanes: number[] = []; // 每条泳道当前的结束年份
       const bars = rs.filter(clip).map((r) => {
@@ -892,10 +915,12 @@ function init(root: HTMLElement) {
           BAND_TOP + lane * BAND_LANE
         }px;--rc:${r.color}" title="${escapeHtml(`${r.name} ${regimeYears(r)}`)}">${escapeHtml(r.name)}</span>`;
       });
-      // 刻度：每 500 年一个
+      // 刻度：每 500 年一个，跨度较短时每 100 年一个
+      const every = bandTo - bandFrom < 700 ? 100 : 500;
       const axisTop = BAND_TOP + lanes.length * BAND_LANE + 1;
       const ticksHtml: string[] = [];
-      for (let y = Math.ceil(bandFrom / 500) * 500 || 500; y < bandTo; y += 500)
+      for (let y = Math.ceil(bandFrom / every) * every || every; y < bandTo; y += every)
+        if (xOfYear(y) < 88) // 右端留给图注
         ticksHtml.push(`<span class="sc-band-tick" style="left:${xOfYear(y)}%;top:${axisTop}px">${yr(y)}</span>`);
       trackEl.querySelectorAll('.sc-reg, .sc-band-tick, .sc-band-cap, .sc-band-cursor, .sc-band-sep').forEach((el) => el.remove());
       trackEl.insertAdjacentHTML(
