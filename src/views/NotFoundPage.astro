@@ -1,0 +1,37 @@
+---
+// 404 页面。Cloudflare Pages 会从请求路径逐级向上找最近的 404.html，
+// 所以三种语言各有一份（/404.html、/zh-hant/404.html、/ja/404.html，见 astro.config.mjs）。
+import Base from '../layouts/Base.astro';
+import { HTML_LANG, LANGS, LANG_NAMES, UI, localePath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const n = UI[lang].notFound;
+const others = LANGS.filter((l) => l !== lang);
+---
+
+<Base title={n.title} alternates={{ zh: null, 'zh-hant': null, ja: null }} noindex canonical={false}>
+  <article class="prose">
+    <p class="eyebrow">404</p>
+    <h1>{n.title}</h1>
+    <p>{n.text}</p>
+    {lang === 'zh' && <p>{n.otherLangs}</p>}
+    <ul>
+      <li><a href={localePath(lang, '/')}>{n.home}</a></li>
+      <li><a href={localePath(lang, '/weekly/')}>{n.weekly}</a></li>
+      {others.map((l) => (
+        <li>
+          <a href={localePath(l, '/')} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]}>
+            <Fragment set:html={`<!--nohant-->${LANG_NAMES[l]}<!--/nohant-->`} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Base>
+
+<style>
+  ul a { text-decoration: underline; text-underline-offset: 3px; }
+</style>

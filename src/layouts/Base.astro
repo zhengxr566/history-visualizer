@@ -15,10 +15,12 @@ interface Props {
   alternates?: Partial<Record<Lang, string | null>>;
   /** 不让搜索引擎收录（仍然跟踪页面上的链接） */
   noindex?: boolean;
+  /** 是否输出 canonical；404 页面没有固定地址，不输出 */
+  canonical?: boolean;
 }
 const { path: basePath, lang } = splitLocale(Astro.url.pathname);
 const t = UI[lang];
-const { title, description = t.siteDescription, alternates = {}, noindex = false } = Astro.props;
+const { title, description = t.siteDescription, alternates = {}, noindex = false, canonical = true } = Astro.props;
 const fullTitle = title ? `${title} · ${t.siteName}` : `${t.siteName} · History Visualizer`;
 const path = Astro.url.pathname;
 const nav = [
@@ -53,7 +55,7 @@ const others = LANGS.filter((l) => l !== lang);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {canonical && <link rel="canonical" href={new URL(path, Astro.site)} />}
     {
       LANGS.filter((l) => alt[l]).map((l) => (
         <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(alt[l]!, Astro.site)} />

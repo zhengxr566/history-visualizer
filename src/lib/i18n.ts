@@ -173,6 +173,14 @@ const zh = {
   privacyLink: '隐私政策',
   privacyLinkAfter: '。',
 
+  notFound: {
+    title: '找不到这个页面',
+    text: '网址可能有误，或者页面已经移动。可以从下面的入口继续浏览。',
+    otherLangs: '部分专题只提供繁体中文版和日语版。',
+    home: '回到首页',
+    weekly: '浏览每周专题',
+  },
+
   // 隐私政策
   privacy: {
     title: '隐私政策',
@@ -409,6 +417,14 @@ const ja: Dict = {
   aboutPrivacyText: '当サイトはアクセス解析に Google アナリティクスを使用し、地図タイルを OpenFreeMap から読み込んでいます。取り扱う情報と拒否の方法については',
   privacyLink: 'プライバシーポリシー',
   privacyLinkAfter: 'をご覧ください。',
+
+  notFound: {
+    title: 'ページが見つかりません',
+    text: 'URL が間違っているか、ページが移動した可能性があります。以下のリンクからご覧ください。',
+    otherLangs: '一部の特集は繁体字中国語版と日本語版のみです。',
+    home: 'トップページへ戻る',
+    weekly: '毎週の特集を見る',
+  },
 
   privacy: {
     title: 'プライバシーポリシー',
