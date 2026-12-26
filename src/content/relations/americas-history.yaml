@@ -1,0 +1,244 @@
+# 专题：美洲的历史——从原住民的国家到巴拿马运河
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。reaction_to 的 from 是回应的一方，to 是被回应的事件。
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 原住民的国家与西班牙的征服 ──
+  - from: maya-civilization
+    to: aztec-empire
+    type: context
+    strength: background
+    mechanisms: [ideological, economic]
+    note: 玛雅与阿兹特克同属中部美洲文化圈，共享历法、球戏、玉米农业和长途贸易，但两者并非前后相承的政权
+  - from: columbus-1492
+    to: treaty-of-tordesillas
+    type: led_to
+    strength: direct
+    mechanisms: [legal, political]
+    note: 哥伦布返航后，西班牙与葡萄牙为新航线的权利交涉，1494 年以条约划定势力范围
+  - from: columbus-1492
+    to: columbian-exchange
+    type: led_to
+    strength: direct
+    mechanisms: [social, economic]
+    note: 两个半球恢复经常往来，作物、牲畜、人口和病原体随之大规模移动
+  - from: columbus-1492
+    to: conquest-of-aztec
+    type: led_to
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 西班牙先在加勒比海岛屿建立据点，再以古巴为跳板进入墨西哥
+  - from: aztec-empire
+    to: conquest-of-aztec
+    type: context
+    strength: direct
+    mechanisms: [political, military]
+    note: 阿兹特克以贡赋维系的统治树敌众多，特拉斯卡拉等城邦选择与西班牙人结盟，攻城军队的大多数是原住民盟军
+  - from: columbian-exchange
+    to: conquest-of-aztec
+    type: context
+    strength: contributing
+    mechanisms: [social]
+    note: 1520 年天花传入墨西哥中部，在围城前夕造成大量死亡，也夺去了继位君主的性命
+  - from: conquest-of-aztec
+    to: conquest-of-inca
+    type: precedent
+    strength: contributing
+    mechanisms: [military, political]
+    note: 科尔特斯的经验成为皮萨罗的参考：利用内部分裂、寻求当地盟友、扣押君主
+    analysis: >-
+      两次征服都不是少数欧洲人单独完成的。阿兹特克的敌对城邦、印加内战中的落败一方，以及许多不满帝国统治的族群，
+      出于各自的考虑与西班牙人合作。疫病也在其中起了作用，不过它在安第斯地区何时传入、影响多大，学者看法不一。
+      君主被俘之后，抵抗并没有立刻停止：印加的一支在比尔卡班巴维持到 1572 年。
+  - from: inca-empire
+    to: conquest-of-inca
+    type: context
+    strength: direct
+    mechanisms: [political, military]
+    note: 瓦斯卡尔与阿塔瓦尔帕争位的内战刚刚结束，帝国内部分裂，皮萨罗一行恰在此时抵达
+  # ── 白银与全球贸易 ──
+  - from: conquest-of-inca
+    to: potosi-silver
+    type: led_to
+    strength: direct
+    mechanisms: [economic, social]
+    note: 西班牙控制安第斯高地后，1545 年开始开采波托西银矿，并把印加的轮役制度"米塔"改造为强制的矿工征调
+  - from: potosi-silver
+    to: manila-galleon
+    type: led_to
+    strength: direct
+    mechanisms: [economic]
+    note: 美洲白银经由阿卡普尔科运往马尼拉，换取中国的丝绸和瓷器
+    analysis: >-
+      明朝以白银缴纳赋税，中国市场对白银的需求很大，银价相对黄金高于欧洲和美洲，运银到亚洲有利可图。
+      波托西和墨西哥的白银因此跨越太平洋，与日本白银一同流入中国。这条航线常被视为全球贸易成形的标志；
+      至于白银流入的规模和它对明朝财政的影响，经济史学者仍有争论。
+  - from: manila-galleon
+    to: spanish-formosa
+    type: context
+    strength: contributing
+    mechanisms: [economic, military]
+    note: 西班牙在 1626 年占领北台湾的鸡笼，目的之一是保护马尼拉与中国之间的贸易，并牵制占据台湾南部的荷兰人
+  # ── 种植园与奴隶制 ──
+  - from: treaty-of-tordesillas
+    to: portuguese-brazil
+    type: context
+    strength: direct
+    mechanisms: [legal, political]
+    note: 分界线以东归葡萄牙，南美洲东岸的突出部分落在葡萄牙一侧，成为葡萄牙主张巴西的依据
+  - from: portuguese-brazil
+    to: atlantic-slave-trade
+    type: involved
+    mechanisms: [economic, social]
+    note: 甘蔗种植园和后来的金矿依赖被奴役的非洲人，巴西是大西洋奴隶贸易中接收人数最多的目的地
+  - from: columbian-exchange
+    to: atlantic-slave-trade
+    type: context
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 原住民人口锐减，甘蔗等作物又需要大量劳力，殖民者转向从非洲输入被奴役者
+  - from: atlantic-slave-trade
+    to: haitian-revolution
+    type: context
+    strength: direct
+    mechanisms: [economic, social]
+    note: 圣多明戈是当时最富有的种植园殖民地，约九成居民是被奴役者，其中许多人在非洲出生
+  - from: haitian-revolution
+    to: louisiana-purchase
+    type: led_to
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 法军远征圣多明戈受挫，拿破仑难以在美洲重建帝国，又将与英国再战，于是出售路易斯安那
+    analysis: >-
+      拿破仑原本计划以圣多明戈的种植园为中心、以路易斯安那为粮食供应地，重建法国在美洲的势力。
+      1802 年派出的远征军在黄热病和海地人的抵抗下损失惨重，这个计划随之落空。
+      多数史家把海地革命视为购地的重要原因，但与英国开战的压力和财政需要究竟占多大比重，看法不一。
+  - from: haitian-revolution
+    to: latin-american-independence
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 海地曾收留并支援玻利瓦尔，条件是解放奴隶；另一方面，海地的先例也让许多克里奥尔精英畏惧社会革命
+  # ── 帝国战争与独立 ──
+  - from: british-french-colonies
+    to: seven-years-war-americas
+    type: led_to
+    strength: direct
+    mechanisms: [military, economic]
+    note: 英法殖民地争夺俄亥俄河谷的土地和毛皮贸易，1754 年爆发冲突，各原住民族依自身利益选择盟友
+  - from: seven-years-war-americas
+    to: american-revolution
+    type: led_to
+    strength: direct
+    mechanisms: [economic, political]
+    note: 英国为偿还战争债务向殖民地课税，又限制向阿巴拉契亚山脉以西移民，引发殖民地不满
+    analysis: >-
+      战争使法国退出北美大陆，殖民地对英国保护的依赖降低，英国却在此时加强管理：课征印花税等新税，
+      并以 1763 年的公告划定西部界线。殖民地居民以"无代表不纳税"反对，争执逐步升级为战争。
+      法国为报复战败而支援美国，付出的财政代价又成为法国大革命的背景之一。
+  - from: american-revolution
+    to: haitian-revolution
+    type: context
+    strength: background
+    mechanisms: [ideological]
+    note: 美国独立与法国大革命传播了自由和权利的观念，但海地革命者把它推进到废除奴隶制，这是美国革命没有做到的
+  - from: american-revolution
+    to: latin-american-independence
+    type: precedent
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 殖民地脱离母国并建立共和国的先例，为西属美洲的独立运动提供了参考
+  - from: american-revolution
+    to: louisiana-purchase
+    type: context
+    strength: background
+    mechanisms: [political, economic]
+    note: 新成立的美国向西扩张，密西西比河与新奥尔良的通航权成为其西部农民的命脉
+  - from: portuguese-brazil
+    to: brazil-independence
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 葡萄牙王室在 1808 年迁往里约热内卢，巴西地位上升；国王返国后，王子佩德罗在 1822 年宣布独立
+  - from: latin-american-independence
+    to: monroe-doctrine
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 西属美洲各国相继独立，美国担心欧洲列强协助西班牙恢复统治，1823 年宣布反对欧洲再殖民美洲
+  # ── 美国的扩张 ──
+  - from: louisiana-purchase
+    to: indian-removal
+    type: context
+    strength: contributing
+    mechanisms: [political, social]
+    note: 购地让美国有了密西西比河以西的土地主张，政府随后以此作为安置地，迫使东南部的原住民族西迁
+  - from: indian-removal
+    to: mexican-american-war
+    type: context
+    strength: background
+    mechanisms: [economic, ideological]
+    note: 腾出的东南部土地成为棉花种植带，奴隶制经济继续向西寻找土地，进入得克萨斯
+  - from: mexican-american-war
+    to: american-civil-war
+    type: led_to
+    strength: contributing
+    mechanisms: [political, social]
+    note: 新取得的土地是否允许奴隶制，成为南北争执的焦点，妥协一次次失败后走向内战
+    analysis: >-
+      战争使美国取得加利福尼亚和西南部的大片土地，国会随即为这些地区能否实行奴隶制而争执。
+      1850 年的妥协、1854 年的《堪萨斯—内布拉斯加法案》都未能平息冲突，反而使政党重组、立场对立。
+      内战的根本原因是奴隶制，而领土扩张让这个问题无法再被搁置。
+  - from: mexican-american-war
+    to: perry-expedition
+    type: context
+    strength: contributing
+    mechanisms: [economic, military]
+    note: 取得加利福尼亚后，美国成为太平洋国家，前往中国的航线和捕鲸船需要补给港，佩里在 1853 年率舰队到日本
+  - from: american-civil-war
+    to: abolition-in-brazil
+    type: context
+    strength: background
+    mechanisms: [ideological, political]
+    note: 美国废除奴隶制后，巴西和西班牙属下的古巴成为美洲最后保留奴隶制的地方，承受的内外压力增加
+  - from: atlantic-slave-trade
+    to: abolition-in-brazil
+    type: context
+    strength: direct
+    mechanisms: [economic, social]
+    note: 巴西在 1850 年才真正禁止奴隶输入，奴隶制本身延续到 1888 年
+  - from: brazil-independence
+    to: abolition-in-brazil
+    type: context
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 独立由王室和大地主主导，奴隶制得以保留；废奴之后帝国失去地主支持，次年被共和国取代
+  - from: monroe-doctrine
+    to: spanish-american-war
+    type: context
+    strength: background
+    mechanisms: [ideological, political]
+    note: 门罗主义原本反对欧洲干预，到 19 世纪末逐渐被用来说明美国在加勒比海的主导地位
+  - from: spanish-american-war
+    to: panama-canal
+    type: led_to
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 美国同时在加勒比海和太平洋拥有属地，军舰绕行南美洲耗时过长，兴建地峡运河的需要更加迫切
+  - from: monroe-doctrine
+    to: panama-canal
+    type: context
+    strength: background
+    mechanisms: [political]
+    note: 1904 年的罗斯福推论主张美国可以在西半球行使"国际警察权"，与运河区的取得属于同一时期的政策
+  - from: ferdinand-de-lesseps
+    to: panama-canal
+    type: involved
+    mechanisms: [economic, technological]
+    note: 雷赛布在 1880 年代主持法国公司开凿巴拿马运河，因疾病、工程困难和财务问题失败，美国后来接手
+  - from: suez-canal-construction
+    to: panama-canal
+    type: precedent
+    strength: contributing
+    mechanisms: [technological, economic]
+    note: 苏伊士运河的成功鼓舞了巴拿马计划，但平坦沙漠中的海平面运河经验，并不适用于多山多雨的地峡

@@ -1,4 +1,4 @@
-// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea）
+// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas）
 //
 // 数据来源：historical-basemaps（https://github.com/aourednik/historical-basemaps，GPL-3.0），
 // 固定在下面的提交版本。
@@ -8,6 +8,8 @@
 //   各时期由谁掌权、南北朝和战国的分割、虾夷和奥州藤原氏的范围都是手绘的。
 // - 朝鲜半岛：借用海岸线和高句丽、渤海的轮廓；古朝鲜、汉郡县、三国与伽倻、唐的都督府、后三国、
 //   高丽的北界、元朝直辖地区和朝鲜王朝向鸭绿江、图们江的扩展都是手绘的。
+// - 美洲：各国轮廓取自 1880/1900 年快照；新法兰西、路易斯安那、十三殖民地、美国的扩张步骤、
+//   易洛魁与科曼奇的范围是手绘的；殖民帝国的颜色表示主张的范围，远大于实际控制。
 // 结果只是示意，不是精确疆域。
 //
 // 用法：node scripts/build-territories.mjs        （下载的快照缓存在 .cache/historical-basemaps/）
@@ -330,6 +332,207 @@ async function koreaRegimes() {
   ];
 }
 
+// ---------- 美洲 ----------
+const A = {
+  maya: '#5b8f7b', aztec: '#b5803a', inca: '#a86a3d', andes: '#8d9a6a', native: '#6f8f4e',
+  spain: '#c9a227', portugal: '#4f9a6b', britain: '#b5513f', france: '#5b7fc7', dutch: '#d4793a', russia: '#7a7f8c',
+  usa: '#35589a', mexico: '#3f8f6a', canada: '#c0687a', brazil: '#4f9a6b', haiti: '#8a4fa0', colombia: '#d0a040',
+  peru: '#b0607a', bolivia: '#8a9a4b', chile: '#6f6fb0', plata: '#5fa8c7', paraguay: '#9a8f7a', uruguay: '#3e9bb3',
+  central: '#a3728c', venezuela: '#cf8f5a', ecuador: '#7fa64a', cuba: '#a24a6a',
+};
+// 密西西比河（自河口向北到源头一带），用来分开路易斯安那与东部
+const MISSISSIPPI = [[-89.2, 29.0], [-91.0, 30.2], [-91.5, 31.2], [-91.0, 33.0], [-90.0, 35.0], [-89.2, 37.0], [-90.2, 38.8], [-91.4, 40.4], [-90.3, 41.8], [-91.2, 43.5], [-92.8, 44.8], [-94.2, 46.4], [-95.2, 47.4], [-95.2, 49.6]];
+// 大陆分水岭（北纬 49 度到 42 度），路易斯安那与俄勒冈的分界
+const DIVIDE = [[-114.0, 49.6], [-113.0, 46.0], [-110.5, 44.4], [-109.0, 42.0]];
+// 路易斯安那购地：南界大致按 1819 年《亚当斯—奥尼斯条约》
+const LOUISIANA = poly([...MISSISSIPPI, ...DIVIDE, [-106.4, 40.0], [-106.0, 38.0], [-100.0, 37.9], [-100.0, 34.5], [-97.0, 33.8], [-94.5, 33.6], [-94.0, 33.0], [-93.9, 31.0], [-93.7, 29.0]]);
+const EAST = poly([...MISSISSIPPI, [-60, 49.6], [-60, 23], [-89.2, 23]]);
+const FLORIDA = poly([[-87.5, 31.0], [-85.0, 31.0], [-84.8, 30.7], [-82.0, 30.5], [-81.0, 30.8], [-79.0, 30.8], [-79.0, 24.0], [-87.5, 24.0]]);
+const TEXAS = poly([[-94.0, 33.6], [-97.0, 33.9], [-100.0, 34.5], [-100.0, 36.5], [-103.0, 36.5], [-103.0, 32.0], [-106.6, 32.0], [-106.6, 31.6], [-104.6, 29.3], [-103.1, 28.7], [-102.4, 29.6], [-101.3, 29.4], [-99.6, 27.4], [-99.1, 26.2], [-97.0, 25.6], [-93.5, 29.0]]);
+const OREGON = poly([[-126, 42.0], [-126, 49.6], ...DIVIDE]);
+// 十三殖民地：阿巴拉契亚山脉以东
+const COLONIES = poly([[-79.5, 30.8], [-82.0, 30.8], [-84.0, 34.6], [-82.0, 36.6], [-80.0, 38.6], [-78.8, 41.0], [-76.0, 42.4], [-74.2, 44.0], [-71.5, 45.0], [-70.3, 46.0], [-69.0, 47.6], [-66.5, 47.6], [-66.5, 43.0], [-75, 34]]);
+const VIRGINIA = poly([[-78.5, 36.6], [-78.0, 38.6], [-75.5, 39.4], [-74.8, 37.0], [-75.5, 36.4]]);
+const NEW_ENGLAND = poly([[-73.0, 41.0], [-72.8, 43.0], [-70.5, 43.8], [-69.3, 43.6], [-69.5, 41.0]]);
+const NEW_NETHERLAND = poly([[-75.6, 39.4], [-75.0, 41.5], [-74.6, 43.0], [-73.2, 43.0], [-73.0, 41.0], [-72.5, 40.4], [-74.2, 38.6]]);
+// 新法兰西核心：圣劳伦斯河与五大湖
+const ST_LAWRENCE = poly([[-79.5, 43.8], [-79.5, 47.5], [-72.0, 49.0], [-65.0, 51.0], [-60.0, 50.6], [-60.5, 48.5], [-64.8, 48.0], [-69.2, 47.3], [-71.5, 45.0], [-75.0, 44.8]]);
+const LAKES = poly([[-95.2, 48.0], [-95.0, 50.0], [-84.0, 50.0], [-78.0, 48.5], [-65.0, 52.0], [-57.0, 52.0], [-60.0, 48.3], [-64.5, 47.8], [-69.0, 47.6], [-71.5, 45.0], [-74.8, 44.8], [-79.2, 43.0], [-83.4, 41.5], [-88.0, 45.5]]);
+const ATLANTIC_CA = poly([[-69.0, 47.6], [-64.5, 47.8], [-60.0, 48.3], [-59.0, 52.0], [-52.0, 52.0], [-52.0, 46.0], [-60.0, 42.5], [-67.5, 43.5], [-68.5, 46.0]]);
+const HAUDENOSAUNEE = poly([[-79.0, 42.0], [-79.0, 43.4], [-76.2, 43.7], [-74.6, 43.2], [-74.8, 42.2], [-76.5, 41.8]]);
+const COMANCHERIA = poly([[-103.5, 37.8], [-99.0, 37.8], [-97.8, 34.5], [-98.3, 30.6], [-100.5, 30.2], [-103.0, 32.5]]);
+const INCA_CORE = poly([[-76.0, -11.0], [-70.0, -11.0], [-69.5, -16.5], [-76.0, -16.5]]);
+const PANAMA = poly([[-83.2, 6.8], [-83.2, 10.0], [-77.3, 10.0], [-77.3, 8.4], [-77.9, 7.2], [-78.5, 6.8]]);
+const BOX = (x0, y0, x1, y1) => poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+
+async function americasRegimes() {
+  // 先简化再运算：大陆轮廓点很多，直接运算既慢又容易出错
+  const base = async (y, n) => simplify(await shape(y, n), 0.04, 0.02);
+  const us = await base(1880, 'United States of America');
+  const usC = and(us, BOX(-126, 23, -60, 49.6));
+  const alaska = and(us, BOX(-172, 50, -128, 72));
+  const florida = and(usC, FLORIDA);
+  const louisiana = and(usC, LOUISIANA);
+  const texas = minus(and(usC, TEXAS), louisiana);
+  const oregon = minus(and(usC, OREGON), louisiana);
+  const east = minus(and(usC, EAST), florida, louisiana);
+  const cession = minus(usC, louisiana, texas, oregon, east, florida);
+  const canadaAll = and(await base(1880, 'Canada'), BOX(-142, 41, -50, 72));
+  const canadaS = and(canadaAll, BOX(-142, 41, -50, 60));
+  const atlanticCa = and(canadaAll, ATLANTIC_CA);
+  const lakes = minus(and(canadaAll, LAKES), atlanticCa);
+  const rupert = minus(and(canadaAll, await base(1715, "Rupert's Land")), lakes, atlanticCa);
+  const haud = and(usC, HAUDENOSAUNEE);
+  const com = and(usC, COMANCHERIA);
+  const colonies = minus(and(usC, COLONIES), haud);
+
+  const M = {};
+  for (const n of ['Mexico', 'Guatemala', 'Honduras', 'Nicaragua', 'Costa Rica', 'El Salvador', 'Colombia', 'Venezuela', 'Ecuador', 'Peru', 'Bolivia', 'Chile', 'Argentina', 'Paraguay', 'Uruguay', 'Dutch Guiana', 'British Guiana', 'French Guiana', 'Dominican Republic', 'Haiti', 'Spain']) M[n] = await base(1880, n);
+  const brazil = await base(1880, 'Kingdom of Brazil');
+  const cubaPr = and(M.Spain, BOX(-86, 17, -64, 24));
+  const cuba = and(cubaPr, BOX(-86, 19, -73.5, 24));
+  const pr = and(cubaPr, BOX(-68, 17, -64, 19));
+  const hisp = union(M['Dominican Republic'], M.Haiti);
+  const central = union(M.Guatemala, M.Honduras, M.Nicaragua, M['Costa Rica'], M['El Salvador']);
+  const gran = union(M.Colombia, M.Venezuela, M.Ecuador);
+  const mapuche = await base(1783, 'Mapuche');
+  const chile = minus(M.Chile, mapuche);
+  const arg = minus(M.Argentina, mapuche);
+  const guianas = union(M['Dutch Guiana'], M['British Guiana'], M['French Guiana']);
+  const cone = [mapuche, guianas];
+
+  const nsp1530 = await base(1530, 'Viceroyalty of New Spain');
+  const nsp1600 = await base(1600, 'Viceroyalty of New Spain');
+  const nsp1715 = minus(await base(1715, 'Viceroyalty of New Spain'), louisiana, com);
+  const peru1600 = minus(await base(1600, 'Viceroyalty of Peru'), ...cone);
+  const peru1715 = minus(await base(1715, 'Viceroyalty of Peru'), ...cone);
+  const brazil1600 = await base(1600, 'Portuguese Brazil');
+  const brazil1715 = minus(await base(1715, 'Viceroyalty of Brazil'), guianas);
+  const mexNorth = minus(union(cession, texas), com);
+  const spainSouth = union(gran, M.Peru, M.Bolivia, chile, arg, M.Paraguay, M.Uruguay);
+  const spainNorth = union(M.Mexico, central, mexNorth);
+  const dutchBrazil = await base(1650, 'Dutch Brazil');
+
+  const frLouisiana = minus(union(louisiana, minus(east, and(usC, COLONIES))), haud, com);
+  const out = [];
+  const R = (id, zh, hant, ja, en, from, to, color, g) => out.push([id, zh, hant, ja, en, from, to, color, g]);
+  // 原住民的国家
+  R('maya', '玛雅诸城邦', '馬雅諸城邦', 'マヤ諸都市', 'Maya city-states', 250, 900, A.maya, await base(500, 'Maya states'));
+  R('maya-post', '玛雅诸城邦', '馬雅諸城邦', 'マヤ諸都市', 'Maya city-states', 900, 1524, A.maya, await base(1400, 'Maya city-states'));
+  R('tiwanaku', '蒂瓦纳库', '蒂瓦納庫', 'ティワナク', 'Tiwanaku', 600, 1000, A.andes, await base(900, 'Tiahuanaco Empire'));
+  R('wari', '瓦里', '瓦里', 'ワリ', 'Wari', 600, 1000, A.inca, await base(900, 'Huari Empire'));
+  R('aztec', '阿兹特克', '阿茲特克', 'アステカ', 'Aztec Empire', 1428, 1521, A.aztec, await base(1500, 'Aztec Empire'));
+  const inca = await base(1500, 'Inca Empire');
+  R('inca-1', '印加', '印加', 'インカ', 'Inca Empire', 1438, 1471, A.inca, and(inca, INCA_CORE));
+  R('inca-2', '印加', '印加', 'インカ', 'Inca Empire', 1471, 1533, A.inca, inca);
+  R('haudenosaunee', '易洛魁联盟', '易洛魁聯盟', 'イロコイ連邦', 'Haudenosaunee (Iroquois)', 1600, 1779, A.native, haud);
+  R('comanche', '科曼奇', '科曼奇', 'コマンチ', 'Comanche', 1750, 1875, A.native, com);
+  R('mapuche', '马普切', '馬普切', 'マプチェ', 'Mapuche', 1598, 1883, A.native, mapuche);
+  // 西班牙
+  const S = (id, f, t, g) => R(id, '西班牙', '西班牙', 'スペイン', 'Spain', f, t, A.spain, g);
+  const islands = union(cubaPr, hisp);
+  S('spain-1', 1493, 1521, islands);
+  S('spain-2', 1521, 1533, union(islands, nsp1530));
+  S('spain-3', 1533, 1598, union(islands, nsp1530, peru1600, florida));
+  S('spain-4', 1598, 1697, union(islands, nsp1600, peru1600, florida));
+  S('spain-5', 1697, 1763, minus(union(cubaPr, M['Dominican Republic'], nsp1715, peru1715, florida), brazil1715));
+  const sp1763 = union(cubaPr, M['Dominican Republic'], spainNorth, spainSouth);
+  S('spain-6', 1763, 1783, union(sp1763, minus(louisiana, com)));
+  S('spain-7', 1783, 1803, union(sp1763, minus(louisiana, com), florida));
+  S('spain-8', 1803, 1811, union(sp1763, florida));
+  S('spain-9', 1811, 1816, minus(union(sp1763, florida), M.Paraguay));
+  S('spain-10', 1816, 1818, union(cubaPr, M['Dominican Republic'], spainNorth, florida, gran, M.Peru, M.Bolivia, chile));
+  S('spain-11', 1818, 1819, union(cubaPr, M['Dominican Republic'], spainNorth, florida, gran, M.Peru, M.Bolivia));
+  S('spain-12', 1819, 1821, union(cubaPr, M['Dominican Republic'], spainNorth, florida, M.Ecuador, M.Peru, M.Bolivia));
+  S('spain-13', 1821, 1825, union(cubaPr, M.Bolivia));
+  S('spain-14', 1825, 1898, cubaPr);
+  // 葡萄牙与巴西
+  const P = (id, f, t, g) => R(id, '葡萄牙', '葡萄牙', 'ポルトガル', 'Portugal', f, t, A.portugal, g);
+  P('portugal-1', 1532, 1630, brazil1600);
+  P('portugal-2', 1630, 1654, minus(brazil1600, dutchBrazil));
+  P('portugal-3', 1654, 1697, brazil1600);
+  P('portugal-4', 1697, 1763, brazil1715);
+  P('portugal-5', 1763, 1822, brazil);
+  R('brazil-1', '巴西帝国', '巴西帝國', 'ブラジル帝国', 'Empire of Brazil', 1822, 1828, A.brazil, union(brazil, M.Uruguay));
+  R('brazil-2', '巴西帝国', '巴西帝國', 'ブラジル帝国', 'Empire of Brazil', 1828, 1889, A.brazil, brazil);
+  R('brazil-3', '巴西', '巴西', 'ブラジル', 'Brazil', 1889, 1920, A.brazil, brazil);
+  // 荷兰
+  const D = (id, f, t, g) => R(id, '荷兰', '荷蘭', 'オランダ', 'Netherlands', f, t, A.dutch, g);
+  D('dutch-nn', 1624, 1664, and(usC, NEW_NETHERLAND));
+  D('dutch-brazil', 1630, 1654, dutchBrazil);
+  D('dutch-guiana-1', 1667, 1814, union(M['Dutch Guiana'], M['British Guiana']));
+  D('dutch-guiana-2', 1814, 1920, M['Dutch Guiana']);
+  // 法国
+  const F = (id, f, t, g) => R(id, '法国', '法國', 'フランス', 'France', f, t, A.france, g);
+  F('france-1', 1608, 1682, and(canadaAll, ST_LAWRENCE));
+  F('france-2', 1682, 1713, union(lakes, atlanticCa, frLouisiana));
+  F('france-3', 1713, 1763, union(lakes, frLouisiana));
+  F('france-sd', 1697, 1804, M.Haiti);
+  F('france-guiana', 1667, 1920, M['French Guiana']);
+  // 英国
+  const B = (id, f, t, g) => R(id, '英国', '英國', 'イギリス', 'Britain', f, t, A.britain, g);
+  B('britain-1', 1607, 1664, minus(union(and(usC, VIRGINIA), and(usC, NEW_ENGLAND)), NEW_NETHERLAND));
+  B('britain-2', 1664, 1713, union(colonies, rupert));
+  B('britain-3', 1713, 1763, union(colonies, rupert, atlanticCa));
+  B('britain-4', 1763, 1776, minus(union(east, florida, lakes, atlanticCa, rupert), haud));
+  B('britain-5', 1776, 1783, minus(union(minus(east, colonies), florida, lakes, atlanticCa, rupert), haud));
+  B('britain-6', 1783, 1821, union(lakes, atlanticCa, rupert));
+  B('britain-7', 1821, 1867, canadaS);
+  B('britain-8', 1867, 1871, minus(canadaS, lakes, atlanticCa));
+  B('britain-guiana', 1814, 1920, M['British Guiana']);
+  R('canada-1', '加拿大', '加拿大', 'カナダ', 'Canada', 1867, 1871, A.canada, union(lakes, atlanticCa));
+  R('canada-2', '加拿大', '加拿大', 'カナダ', 'Canada', 1871, 1920, A.canada, canadaAll);
+  R('russia', '俄国', '俄國', 'ロシア', 'Russia', 1799, 1867, A.russia, alaska);
+  // 美国
+  const U = (id, f, t, g) => R(id, '美国', '美國', 'アメリカ合衆国', 'United States', f, t, A.usa, g);
+  const u1803 = union(east, minus(louisiana, com));
+  const u1819 = union(u1803, florida);
+  const u1845 = union(u1819, minus(texas, com));
+  const u1846 = union(u1845, oregon);
+  U('usa-1', 1776, 1783, colonies);
+  U('usa-2', 1783, 1803, east);
+  U('usa-3', 1803, 1821, u1803);
+  U('usa-4', 1821, 1845, u1819);
+  U('usa-5', 1845, 1846, u1845);
+  U('usa-6', 1846, 1848, u1846);
+  U('usa-7', 1848, 1867, minus(usC, com));
+  U('usa-8', 1867, 1875, union(minus(usC, com), alaska));
+  U('usa-9', 1875, 1898, union(usC, alaska));
+  U('usa-10', 1898, 1920, union(usC, alaska, pr));
+  // 拉丁美洲各国
+  R('haiti-1', '海地', '海地', 'ハイチ', 'Haiti', 1804, 1822, A.haiti, M.Haiti);
+  R('haiti-2', '海地', '海地', 'ハイチ', 'Haiti', 1822, 1844, A.haiti, hisp);
+  R('haiti-3', '海地', '海地', 'ハイチ', 'Haiti', 1844, 1920, A.haiti, M.Haiti);
+  R('dominican', '多米尼加', '多明尼加', 'ドミニカ共和国', 'Dominican Republic', 1844, 1920, A.central, M['Dominican Republic']);
+  const X = (id, f, t, g) => R(id, '墨西哥', '墨西哥', 'メキシコ', 'Mexico', f, t, A.mexico, g);
+  X('mexico-1', 1821, 1823, spainNorth);
+  X('mexico-2', 1823, 1836, union(M.Mexico, mexNorth));
+  X('mexico-3', 1836, 1848, union(M.Mexico, minus(cession, com)));
+  X('mexico-4', 1848, 1920, M.Mexico);
+  R('texas', '得克萨斯共和国', '德克薩斯共和國', 'テキサス共和国', 'Republic of Texas', 1836, 1845, A.venezuela, minus(texas, com));
+  R('central-1', '中美洲联邦', '中美洲聯邦', '中央アメリカ連邦', 'Central American Federation', 1823, 1841, A.central, central);
+  R('central-2', '中美洲各国', '中美洲各國', '中央アメリカ諸国', 'Central American states', 1841, 1920, A.central, central);
+  R('gran-1', '大哥伦比亚', '大哥倫比亞', '大コロンビア', 'Gran Colombia', 1819, 1821, A.colombia, union(M.Colombia, M.Venezuela));
+  R('gran-2', '大哥伦比亚', '大哥倫比亞', '大コロンビア', 'Gran Colombia', 1821, 1831, A.colombia, gran);
+  R('colombia-1', '哥伦比亚', '哥倫比亞', 'コロンビア', 'Colombia', 1831, 1903, A.colombia, M.Colombia);
+  R('colombia-2', '哥伦比亚', '哥倫比亞', 'コロンビア', 'Colombia', 1903, 1920, A.colombia, minus(M.Colombia, PANAMA));
+  R('panama', '巴拿马', '巴拿馬', 'パナマ', 'Panama', 1903, 1920, A.cuba, and(M.Colombia, PANAMA));
+  R('venezuela', '委内瑞拉', '委內瑞拉', 'ベネズエラ', 'Venezuela', 1831, 1920, A.venezuela, M.Venezuela);
+  R('ecuador', '厄瓜多尔', '厄瓜多', 'エクアドル', 'Ecuador', 1831, 1920, A.ecuador, M.Ecuador);
+  R('peru', '秘鲁', '秘魯', 'ペルー', 'Peru', 1821, 1920, A.peru, M.Peru);
+  R('bolivia', '玻利维亚', '玻利維亞', 'ボリビア', 'Bolivia', 1825, 1920, A.bolivia, M.Bolivia);
+  R('paraguay', '巴拉圭', '巴拉圭', 'パラグアイ', 'Paraguay', 1811, 1920, A.paraguay, M.Paraguay);
+  R('uruguay', '乌拉圭', '烏拉圭', 'ウルグアイ', 'Uruguay', 1828, 1920, A.uruguay, M.Uruguay);
+  R('plata-1', '拉普拉塔联合省', '拉布拉他聯合省', 'リオ・デ・ラ・プラタ連合州', 'United Provinces of the Río de la Plata', 1816, 1822, A.plata, union(arg, M.Uruguay));
+  R('plata-2', '阿根廷', '阿根廷', 'アルゼンチン', 'Argentina', 1822, 1885, A.plata, arg);
+  R('argentina', '阿根廷', '阿根廷', 'アルゼンチン', 'Argentina', 1885, 1920, A.plata, await base(1900, 'Argentina'));
+  R('chile-1', '智利', '智利', 'チリ', 'Chile', 1818, 1884, A.chile, chile);
+  R('chile-2', '智利', '智利', 'チリ', 'Chile', 1884, 1920, A.chile, await base(1900, 'Chile'));
+  R('cuba-us', '古巴（美国占领）', '古巴（美國佔領）', 'キューバ（アメリカ占領下）', 'Cuba (US occupation)', 1898, 1902, A.usa, cuba);
+  R('cuba', '古巴', '古巴', 'キューバ', 'Cuba', 1902, 1920, A.cuba, cuba);
+  return out;
+}
+
 // ---------- 简化与标注点 ----------
 function ringArea(r) {
   let a = 0;
@@ -424,6 +627,16 @@ const LAYERS = [
     tol: 0.02,
     minArea: 0.004,
     note: 'coastline and Goguryeo/Balhae outlines taken from the source; Gojoseon, Han commanderies, Three Kingdoms, Gaya, Tang protectorates, Later Three Kingdoms, Goryeo frontiers, Yuan-held areas and Joseon expansion drawn by hand',
+  },
+  {
+    name: 'americas',
+    regimes: americasRegimes,
+    view: [[-128, -52], [-36, 54]],
+    labelSize: 12,
+    bandFrom: 1400,
+    tol: 0.08,
+    minArea: 0.25,
+    note: 'country outlines and viceroyalties taken from the source; New France, Louisiana, the Thirteen Colonies, US expansion steps, Haudenosaunee and Comanche areas drawn by hand; colonial areas show claims, not effective control',
   },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });
