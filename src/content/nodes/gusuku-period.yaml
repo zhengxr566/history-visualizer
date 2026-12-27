@@ -1,0 +1,24 @@
+kind: concept
+title: { zh: 御城时代（按司割据）, en: Gusuku period }
+start: "1100"
+end: "1429"
+location: { name: 今归仁城迹, lat: 26.69, lng: 127.93 }
+summary: >-
+  约 11、12 世纪到 15 世纪初，琉球群岛从以渔猎采集为主的贝丘时代进入农耕社会。各地出现称为"按司"的首领，并修筑称为"御城"（Gusuku）的城寨。始于何时、止于何时，学者的划分不同。
+significance: >-
+  农耕、对外贸易和地方首领几乎同时兴起，为后来的三山和琉球王国准备了社会基础。
+background: |-
+  在此之前，冲绳群岛经历了漫长的贝丘时代，人们以渔猎和采集为生。日本本土的弥生时代，冲绳出产的大型海螺被运往九州，加工成贝制手镯，这条路线称为"贝之路"。宫古、八重山所在的先岛群岛另有不同的史前文化，与冲绳本岛的往来不多。
+
+  11、12 世纪前后，稻、麦、粟等谷物种植逐渐普及，九州的滑石锅、德之岛烧制的陶器和中国陶瓷在各岛流通，从奄美到先岛开始形成共同的文化圈。按司之间互相争夺，石砌的大型城寨在 13 世纪前后增多。
+
+  御城不全是军事城堡，有的是祭祀场所或聚落，学界对它的性质有过长期争论。
+keyFacts:
+  - 按司是各地的首领，御城是他们的城寨，也常兼有祭祀功能
+  - 大型石砌御城在 13 世纪前后增多
+  - 今归仁、座喜味、胜连、中城、首里等城迹 2000 年列入世界遗产
+tags: [琉球, 冲绳, 考古, 按司]
+sources:
+  - { title: "Wikipedia (ja): グスク時代", url: "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%82%B9%E3%82%AF%E6%99%82%E4%BB%A3" }
+  - { title: "Wikipedia: Gusuku period", url: "https://en.wikipedia.org/wiki/Gusuku_period" }
+  - { title: "UNESCO: Gusuku Sites and Related Properties of the Kingdom of Ryukyu", url: "https://whc.unesco.org/en/list/972/" }

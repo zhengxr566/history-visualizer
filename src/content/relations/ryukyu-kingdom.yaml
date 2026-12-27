@@ -1,0 +1,361 @@
+# 专题：琉球的历史——从海上王国到冲绳战役
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。reaction_to 的 from 是回应的一方，to 是被回应的事件。
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 王国的形成 ──
+  - from: gusuku-period
+    to: ryukyu-sanzan
+    type: led_to
+    strength: direct
+    mechanisms: [political, economic]
+    note: 各地按司相互竞争，逐渐归附更强的首领，在本岛形成北、中、南三股势力
+    analysis: >-
+      农耕和贸易让一部分按司积累了铁器、陶瓷和人手，弱小的按司转而依附他们。
+      冲绳本岛南北狭长，北部多山、南部平坦，三股势力的范围大致与地形相符。
+  - from: ryukyu-sanzan
+    to: ryukyu-unification
+    type: led_to
+    strength: direct
+    confidence: debated
+    mechanisms: [military, political]
+    note: 三山长期对峙，出身南部佐敷的尚巴志先夺中山，再灭山北、山南
+    analysis: >-
+      掌握那霸港的中山贸易收入最多，夺取中山就等于得到了统一的资本。
+      争议在于年代和性质：1429 年的说法是由山南停止朝贡推断而来，也有学者主张统一只是盟主地位的集中。
+  - from: ryukyu-unification
+    to: ryukyu-kingdom
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 三山归一后，以首里为王都的琉球王国成立
+    analysis: >-
+      王权和朝贡贸易集中到一处，国王得以用贸易所得分赏部下、修建城池。
+      但按司仍在各地保有实力，王国的内部整合要到尚真王时代才完成。
+  - from: ryukyu-kingdom
+    to: ryukyu-maritime-trade
+    type: involved
+    mechanisms: [economic, political]
+    note: 海外贸易由王府直接经营，是王国财政的支柱
+  - from: ryukyu-unification
+    to: sho-shin-centralization
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 统一后按司仍握有地方势力，第一尚氏的动荡让后来的王权着手集中权力
+    analysis: >-
+      第一尚氏多次发生王位之争和按司叛乱，1469 年被重臣取代。
+      第二尚氏吸取教训，把按司迁到首里，从根本上消除地方起兵的条件。
+  - from: sho-shin-centralization
+    to: oyake-akahachi-war
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 王权稳固后，首里要求先岛稳定进贡，八重山的赤蜂拒绝，双方开战
+    analysis: >-
+      集中到王府的财力和兵力，使远距离出兵成为可能；宫古首领与首里结盟，也为出兵提供了据点。
+      先岛被纳入后，王国的范围大致定型。
+
+  # ── 朝贡与中转贸易 ──
+  - from: founding-of-ming
+    to: ryukyu-ming-tribute
+    type: led_to
+    strength: direct
+    mechanisms: [political, economic]
+    note: 明太祖派使者招徕周边各国朝贡，琉球中山王在 1372 年应召
+    analysis: >-
+      新建立的明朝需要各国承认其正统，又以海禁限制民间贸易，朝贡便成为合法往来的主要渠道。
+      对琉球而言，臣服的代价很小，得到的贸易机会却很大。
+  - from: ryukyu-ming-tribute
+    to: ryukyu-sanzan
+    type: context
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 三山争相朝贡，明朝的承认和赏赐成为彼此竞争的资源
+    analysis: >-
+      得到明朝册封的王可以分配贸易利益，吸引按司归附。
+      朝贡一方面固定了三山并立的格局，另一方面也让最善于利用朝贡的中山逐渐胜出。
+  - from: ryukyu-ming-tribute
+    to: kumemura
+    type: led_to
+    strength: contributing
+    confidence: debated
+    mechanisms: [social, political]
+    note: 朝贡需要懂汉文和航海的人才，福建移民聚居那霸，形成久米村
+    analysis: >-
+      朝贡文书必须用汉文书写，远洋船也需要熟练的船员，这些都由福建移民承担。
+      传统说法认为明太祖一次赐予三十六姓，但明朝的同时代史料没有记载，研究者多倾向于逐渐形成的看法。
+  - from: ryukyu-ming-tribute
+    to: ryukyu-maritime-trade
+    type: led_to
+    strength: direct
+    mechanisms: [economic, political]
+    note: 琉球以朝贡名义取得中国商品，再转运到日本和东南亚，形成中转贸易
+    analysis: >-
+      明朝海禁使中国商人不能合法出海，各国又都需要中国瓷器和丝织品，琉球正好填补了这个空缺。
+      这种优势来自制度，因此当海禁放宽、欧洲人东来时，优势也随之消失。
+  - from: kumemura
+    to: ryukyu-maritime-trade
+    type: involved
+    mechanisms: [technological, economic]
+    note: 久米村人担任通事、船员和文书，《历代宝案》中的外交文书多出自他们之手
+  - from: east-asian-tributary-system
+    to: ryukyu-investiture-envoys
+    type: context
+    strength: direct
+    mechanisms: [political, ideological]
+    note: 新王须由皇帝册封，是朝贡体系的核心礼仪之一
+    analysis: >-
+      册封确认了君臣名分，却很少介入内政，因此小国愿意接受。
+      琉球把接待册封使当作国家大典，借此向国内展示王位的正当性。
+  - from: ryukyu-ming-tribute
+    to: ryukyu-investiture-envoys
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 朝贡关系建立后，明朝在 1404 年首次派使者册封中山王武宁
+    analysis: >-
+      进贡与册封互为表里：琉球定期入贡，中国则在王位更替时派使者确认。
+      这一往来一直延续到 1866 年册封尚泰。
+
+  # ── 萨摩与两属 ──
+  - from: ryukyu-maritime-trade
+    to: satsuma-invasion-of-ryukyu
+    type: context
+    strength: contributing
+    mechanisms: [economic, military]
+    note: 琉球拥有对明贸易渠道，萨摩希望加以控制；同时琉球的贸易优势下降，国力减弱
+    analysis: >-
+      日本与明朝的官方贸易中断后，能合法与中国往来的琉球更显重要，德川家康也希望借琉球恢复与明的贸易。
+      这时琉球在东南亚的中间商地位已经衰落，难以抵抗有实战经验的萨摩军。
+  - from: japanese-invasions-of-korea
+    to: satsuma-invasion-of-ryukyu
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 丰臣秀吉出兵朝鲜时要求琉球出粮，琉球只交了一部分，后来成为萨摩出兵的理由之一
+    analysis: >-
+      战争使日明关系断绝，也让萨摩负债累累，藩主寻求新的财源。
+      琉球既是明朝的藩属，又被日本要求出力，两边为难的处境在此时已经显现。
+  - from: satsuma-invasion-of-ryukyu
+    to: ryukyu-missions-to-edo
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 琉球归萨摩控制后，须在将军和国王换代时派使节前往江户
+    analysis: >-
+      幕府让琉球保留王国的外形，因为"外国"来朝更能显示将军的威信。
+      萨摩则因是唯一统辖异国的大名而提高了地位。
+  - from: satsuma-invasion-of-ryukyu
+    to: haneji-reforms
+    type: led_to
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 战败后的财政困难和贡赋负担，迫使王府重整制度
+    analysis: >-
+      向萨摩纳贡、向中国朝贡、接待使节都需要经费，原来依靠贸易的财政难以支撑。
+      羽地以承认萨摩的上位为前提，换取内政改革的空间。
+  - from: satsuma-invasion-of-ryukyu
+    to: ryukyu-investiture-envoys
+    type: context
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 为保住对华贸易，萨摩和琉球在册封使到来时隐瞒两者的关系
+    analysis: >-
+      若清朝知道琉球已受日本控制，朝贡贸易可能中断，萨摩也会失去收益。
+      因此册封典礼照旧举行，两属状态反而靠隐瞒得以维持。
+  - from: sakoku
+    to: ryukyu-missions-to-edo
+    type: context
+    strength: background
+    mechanisms: [political]
+    note: 幕府严格限制对外往来，琉球与朝鲜是仅有的派正式使节的国家
+    analysis: >-
+      在限制对外关系的体制下，萨摩经由琉球的渠道与长崎、对马、松前同为对外往来的门户。
+      使节来访因而格外引人注目，成为民众少有的接触异国文化的机会。
+  - from: haneji-reforms
+    to: sai-on-reforms
+    type: led_to
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 羽地确立的官制和财政方针，由蔡温进一步推进到土地、山林和水利
+    analysis: >-
+      羽地着重整顿王府内部，蔡温则把治理延伸到农村。
+      两人都接受两属的现实，把精力放在可以自主的内政上。
+  - from: kumemura
+    to: sai-on-reforms
+    type: involved
+    mechanisms: [social, ideological]
+    note: 蔡温出身久米村，曾在福州学习，把儒家的治理思想带入政务
+  - from: oyake-akahachi-war
+    to: great-yaeyama-tsunami
+    type: context
+    strength: background
+    mechanisms: [political, economic]
+    note: 先岛被纳入王国后承担进贡和人头税，1771 年受灾后负担仍未减轻
+    analysis: >-
+      海啸是自然灾害，但恢复缓慢与统治制度有关：税额按人口摊派，强制移民也削弱了其他岛屿。
+      先岛与首里之间的不平等，因此在灾后更加明显。
+
+  # ── 开国与王国的终结 ──
+  - from: perry-expedition
+    to: lew-chew-compact
+    type: led_to
+    strength: direct
+    mechanisms: [military, political, legal]
+    note: 佩里以那霸为远征日本的基地，与日本签约后回到琉球，迫使王府签订条约
+    analysis: >-
+      捕鲸和对华航线需要补给港，琉球的位置正好适合。
+      佩里把琉球当作在日本谈判失败时的备选，王府在军舰面前几乎没有拒绝的余地。
+  - from: lew-chew-compact
+    to: ryukyu-domain
+    type: context
+    strength: contributing
+    mechanisms: [legal, political]
+    note: 琉球与西方国家签有条约，日本要确立主权，就必须把这些条约接收过来
+    analysis: >-
+      条约显示各国把琉球当作可以缔约的对象，对日本的主权主张不利。
+      因此设藩后，外务省随即宣布接管条约，并向各国通报。
+  - from: meiji-restoration
+    to: ryukyu-domain
+    type: led_to
+    strength: direct
+    mechanisms: [political, legal]
+    note: 明治政府废藩置县、划定国界，琉球含混的地位成为必须处理的问题
+    analysis: >-
+      近代国家要求明确的领土和单一的主权，两属状态与此不相容。
+      政府没有直接设县，而是先设藩，是顾及清朝的反应和琉球内部的抵抗。
+  - from: satsuma-invasion-of-ryukyu
+    to: ryukyu-domain
+    type: precedent
+    strength: background
+    mechanisms: [legal, political]
+    note: 明治政府以琉球自 1609 年起受萨摩管辖为依据，主张它属于日本
+    analysis: >-
+      旧时的上下关系被重新解释为近代意义上的领土归属。
+      清朝则援引册封和朝贡提出相反的主张，双方所依据的都是同一段两属的历史。
+  - from: ryukyu-domain
+    to: mudan-incident
+    type: context
+    strength: contributing
+    mechanisms: [legal, political]
+    note: 设藩后，日本以保护"属民"为由，就琉球船民在台湾遇害一事出兵
+    analysis: >-
+      船民遇害发生在 1871 年，设藩在 1872 年，日本先确认琉球人是自己的属民，再以此为由出兵。
+      出兵也转移了国内士族的不满，动机并不单一。
+  - from: mudan-incident
+    to: ryukyu-disposition
+    type: led_to
+    strength: contributing
+    confidence: debated
+    mechanisms: [legal, political]
+    note: 1874 年的《北京专约》称日本出兵为"保民义举"，日本据此主张清朝已承认琉球人是日本属民
+    analysis: >-
+      日本次年便要求琉球停止向清朝朝贡，进度明显加快。
+      但专约没有写明琉球的归属，清朝此后也一直否认曾放弃琉球，条文的含义因此有争议。
+  - from: ryukyu-domain
+    to: ryukyu-disposition
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 琉球藩拒绝断绝与清朝的关系，政府派警察和军队强行废藩置县
+    analysis: >-
+      设藩只是名义上的改变，王府仍照旧朝贡。
+      当劝说无效、清朝公使又公开抗议时，政府转而以武力造成既成事实。
+  - from: east-asian-tributary-system
+    to: ryukyu-disposition
+    type: context
+    strength: background
+    mechanisms: [political, ideological]
+    note: 朝贡体系允许一国同时向两方称臣，近代主权观念则不允许，琉球成为两种秩序冲突的焦点
+    analysis: >-
+      在旧秩序中，两属并不构成矛盾，各方可以各取所需。
+      日本用近代国际法重新定义关系后，琉球的模糊地位从生存之道变成了弱点。
+  - from: ryukyu-disposition
+    to: ryukyu-partition-talks
+    type: led_to
+    strength: direct
+    mechanisms: [political, legal]
+    note: 清朝抗议日本设县，经格兰特斡旋，两国就分割琉球展开谈判
+    analysis: >-
+      清朝无意为琉球开战，日本则想借机修改条约，双方因此都愿意谈判。
+      流亡琉球人的反对和伊犁局势的变化，使清朝最终没有签字。
+  - from: ryukyu-partition-talks
+    to: treaty-of-shimonoseki
+    type: context
+    strength: background
+    mechanisms: [political]
+    note: 悬而未决的琉球问题加深了中日对立；甲午战争后，清朝已无力再提出主张
+    analysis: >-
+      甲午战争的直接原因在朝鲜，《马关条约》也没有提到琉球。
+      但战争结果改变了力量对比，台湾割让后，琉球不再是两国的边界，争端便在事实上终止。
+
+  # ── 冲绳县 ──
+  - from: ryukyu-disposition
+    to: okinawa-old-customs-policy
+    type: led_to
+    strength: direct
+    mechanisms: [political, economic]
+    note: 为安抚旧士族、避免清朝介入，政府设县后暂时保留旧制度
+    analysis: >-
+      当时日本本土刚经历士族叛乱，归属交涉又在进行，政府不愿在冲绳引发动荡。
+      保留旧制稳住了上层，却让农民继续承担王国时期的税负。
+  - from: ryukyu-disposition
+    to: okinawa-assimilation
+    type: led_to
+    strength: direct
+    mechanisms: [ideological, social]
+    note: 设县后以学校教育推广日语和本土风俗，把冲绳人塑造成"国民"
+    analysis: >-
+      制度改革可以推迟，语言教育却从一开始就受到重视，因为行政沟通需要日语。
+      甲午战争后期待清朝的势力消退，就学率迅速上升，同化也随之加速。
+  - from: great-yaeyama-tsunami
+    to: okinawa-old-customs-policy
+    type: context
+    strength: background
+    mechanisms: [economic, social]
+    note: 海啸后人口锐减的先岛仍按旧制缴纳人头税，设县后又延续二十余年
+    analysis: >-
+      人头税按年龄和村落等级定额，人口减少并不会自动减轻总体负担。
+      旧惯温存把这一制度带进明治时代，最终引发宫古农民的请愿。
+  - from: jahana-noboru
+    to: okinawa-old-customs-policy
+    type: reaction_to
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 谢花升批评偏袒旧士族的山林开垦和县政，要求土地改革与参政权
+    analysis: >-
+      旧制度保护了旧士族的利益，平民出身的谢花在县厅中直接看到其中的不公。
+      他的运动虽然失败，却把冲绳没有参政权的问题公开提了出来。
+  - from: jahana-noboru
+    to: okinawan-emigration
+    type: involved
+    mechanisms: [social, political]
+    note: 当山久三是谢花的同志，在民权运动受挫后转而推动海外移民
+  - from: okinawa-old-customs-policy
+    to: okinawan-emigration
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 旧制度延续造成农村贫困；土地整理又让农民可以自由迁移和变卖土地
+    analysis: >-
+      贫困是推力，土地私有化则提供了出国的条件和旅费。
+      经济过度依赖甘蔗，也为 20 世纪 20 年代的危机埋下伏笔。
+  - from: okinawan-emigration
+    to: okinawa-assimilation
+    type: context
+    strength: contributing
+    mechanisms: [social, ideological]
+    note: 移民和外出劳工因语言、姓氏受歧视，县内于是更加强调学习标准日语
+    analysis: >-
+      在大阪、夏威夷和南洋群岛，冲绳人常被与本土日本人区别对待。
+      当地领导者认为改变语言和风俗可以减少歧视，同化因此也有来自内部的推动。
+  - from: okinawa-assimilation
+    to: battle-of-okinawa
+    type: context
+    strength: contributing
+    mechanisms: [ideological, social]
+    note: 皇民化教育促使居民协助作战，军方对方言的猜疑则让一些居民被当作间谍杀害
+    analysis: >-
+      学校教育要求为国牺牲，学生因此被大量动员。
+      同时军方并不完全信任冲绳人，同化要求的忠诚与现实中的歧视在战场上同时出现。

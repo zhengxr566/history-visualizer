@@ -1,4 +1,4 @@
-// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas）
+// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas、ryukyu）
 //
 // 数据来源：historical-basemaps（https://github.com/aourednik/historical-basemaps，GPL-3.0），
 // 固定在下面的提交版本。
@@ -10,6 +10,7 @@
 //   高丽的北界、元朝直辖地区和朝鲜王朝向鸭绿江、图们江的扩展都是手绘的。
 // - 美洲：各国轮廓取自 1880/1900 年快照；新法兰西、路易斯安那、十三殖民地、美国的扩张步骤、
 //   易洛魁与科曼奇的范围是手绘的；殖民帝国的颜色表示主张的范围，远大于实际控制。
+// - 琉球：只借用海岸线（与那国岛为手绘）；三山的分界、各岛归入王国的先后和萨摩藩的范围都是手绘的。
 // 结果只是示意，不是精确疆域。
 //
 // 用法：node scripts/build-territories.mjs        （下载的快照缓存在 .cache/historical-basemaps/）
@@ -533,6 +534,60 @@ async function americasRegimes() {
   return out;
 }
 
+// ---------- 琉球 ----------
+const RY = {
+  anji: '#a89a7a', hokuzan: '#5b8f7b', chuzan: '#c66a9a', nanzan: '#d08a3c', sakishima: '#8a9a6b',
+  kingdom: '#c66a9a', satsuma: '#4a7a5c', han: '#9a6fb0', japan: '#c0504d',
+};
+const box = (x0, y0, x1, y1) => poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+// 冲绳本岛三山的大致分界：山北与中山约在恩纳一带，中山与山南约在那霸以南
+const RY_NORTH_OF = poly([[127.2, 26.52], [128.0, 26.42], [128.6, 26.42], [128.6, 27.25], [127.2, 27.25]]);
+const RY_SOUTH_OF = box(127.3, 25.9, 128.1, 26.185);
+// 与那国岛（原始数据没有，手绘近似）
+const YONAGUNI = poly([[122.935, 24.445], [122.98, 24.435], [123.04, 24.455], [123.035, 24.47], [122.97, 24.472], [122.935, 24.46]]);
+// 萨摩藩：萨摩、大隅和日向西南部，以及种子岛、屋久岛（范围近似）
+const RY_SATSUMA = poly([[129.6, 30.1], [131.3, 30.1], [131.35, 31.3], [131.45, 31.85], [131.1, 32.0], [130.7, 32.15], [130.1, 32.2], [129.6, 32.2]]);
+
+async function ryukyuRegimes() {
+  const all = await unnamedWithin(800, [122.5, 24, 131.6, 29.5]);
+  const okinawa = and(all, box(126.5, 25.9, 128.5, 27.2)); // 冲绳群岛
+  const amamiSouth = and(all, box(128.4, 27.2, 129.06, 28.0)); // 冲永良部、德之岛
+  const amamiNorth = and(all, box(129.06, 28.0, 130.2, 28.7)); // 奄美大岛、加计吕麻
+  const amami = union(amamiSouth, amamiNorth);
+  const sakishima = and(all, box(123.3, 24, 125.6, 25.0)); // 宫古、八重山（不含与那国）
+  const north = and(okinawa, RY_NORTH_OF);
+  const south = and(okinawa, RY_SOUTH_OF);
+  const center = minus(okinawa, RY_NORTH_OF, RY_SOUTH_OF);
+  const satsuma = and(await shape(1800, 'Japan'), RY_SATSUMA);
+  const R = (id, zh, hant, ja, en, from, to, color, g) => [id, zh, hant, ja, en, from, to, color, g];
+  const anji = (id, from, to, g) => R(id, '各地按司', '各地按司', '各地の按司', 'Local lords (aji)', from, to, RY.anji, g);
+  const saki = (id, from, to, g) => R(id, '先岛的首领', '先島的首領', '先島の首長', 'Sakishima chiefs', from, to, RY.sakishima, g);
+  const king = (id, from, to, g) => R(id, '琉球王国', '琉球王國', '琉球王国', 'Ryukyu Kingdom', from, to, RY.kingdom, g);
+  const sats = (id, from, to, g) => R(id, '萨摩藩', '薩摩藩', '薩摩藩', 'Satsuma Domain', from, to, RY.satsuma, g);
+  const jp = (id, from, to, g) => R(id, '日本', '日本', '日本', 'Japan', from, to, RY.japan, g);
+  return [
+    anji('anji-1', 1100, 1322, union(okinawa, amami)),
+    anji('anji-2', 1322, 1429, amami),
+    anji('anji-3', 1429, 1466, amamiNorth),
+    saki('saki-1', 1100, 1500, union(sakishima, YONAGUNI)),
+    saki('saki-2', 1500, 1522, YONAGUNI),
+    R('hokuzan', '山北（北山）', '山北（北山）', '山北（北山）', 'Hokuzan', 1322, 1416, RY.hokuzan, north),
+    R('chuzan-1', '中山', '中山', '中山', 'Chūzan', 1322, 1416, RY.chuzan, center),
+    R('chuzan-2', '中山', '中山', '中山', 'Chūzan', 1416, 1429, RY.chuzan, union(center, north)),
+    R('nanzan', '山南（南山）', '山南（南山）', '山南（南山）', 'Nanzan', 1322, 1429, RY.nanzan, south),
+    king('king-1', 1429, 1466, union(okinawa, amamiSouth)),
+    king('king-2', 1466, 1500, union(okinawa, amami)),
+    king('king-3', 1500, 1522, union(okinawa, amami, sakishima)),
+    king('king-4', 1522, 1609, union(okinawa, amami, sakishima, YONAGUNI)),
+    king('king-5', 1609, 1872, union(okinawa, sakishima, YONAGUNI)),
+    sats('satsuma-1', 1603, 1609, satsuma),
+    sats('satsuma-2', 1609, 1871, union(satsuma, amami)),
+    R('ryukyu-han', '琉球藩', '琉球藩', '琉球藩', 'Ryukyu Domain', 1872, 1879, RY.han, union(okinawa, sakishima, YONAGUNI)),
+    jp('japan-1', 1871, 1879, union(satsuma, amami)),
+    jp('japan-2', 1879, 1946, union(satsuma, all, YONAGUNI)),
+  ];
+}
+
 // ---------- 简化与标注点 ----------
 function ringArea(r) {
   let a = 0;
@@ -637,6 +692,14 @@ const LAYERS = [
     tol: 0.08,
     minArea: 0.25,
     note: 'country outlines and viceroyalties taken from the source; New France, Louisiana, the Thirteen Colonies, US expansion steps, Haudenosaunee and Comanche areas drawn by hand; colonial areas show claims, not effective control',
+  },
+  {
+    name: 'ryukyu',
+    regimes: ryukyuRegimes,
+    view: [[122.6, 23.8], [131.6, 32.2]],
+    tol: 0.004,
+    minArea: 0.0003,
+    note: 'only coastlines taken from the source (Yonaguni drawn by hand; many small islands missing); the Three Kingdoms divisions, the order in which islands joined the kingdom and the Satsuma area drawn by hand',
   },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });

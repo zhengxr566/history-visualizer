@@ -1,0 +1,23 @@
+kind: concept
+title: { zh: 琉球使节上江户（江户立）, en: Ryukyuan missions to Edo }
+start: "1634"
+end: "1850"
+location: { name: 江户, lat: 35.68, lng: 139.75 }
+summary: >-
+  从 1634 年到 1850 年，琉球向德川将军派出 18 次使节：将军换代时派庆贺使，琉球国王即位时派谢恩使。使节由萨摩藩带领，往返约需一年。
+significance: >-
+  队伍一路展示异国风情，既抬高了萨摩藩和幕府的威信，也让日本民众认识了琉球的音乐与舞蹈。
+background: |-
+  第一次使节在 1634 年只到京都，此后才前往江户。使节从那霸乘船到鹿儿岛，再经濑户内海和东海道前往江户，沿途奏乐，吸引大量民众观看，相关的版画和书籍也随之流行。
+
+  萨摩要求使节穿着中国风格的服饰，突出他们是异国来客。幕府接待琉球使节的规格低于朝鲜通信使。对琉球人来说，使节也是展示本国文化、学习日本学问的机会。
+
+  过去多称为"江户上り"（上江户）。因为"上"字带有上下之别，近年也常用史料中的"江户立"。
+keyFacts:
+  - 1634–1850 年共 18 次，第一次只到京都
+  - 分为庆贺使（将军即位）和谢恩使（琉球王即位）
+  - 1872 年祝贺明治维新的使节一般不计算在内
+tags: [琉球, 江户幕府, 萨摩藩, 外交]
+sources:
+  - { title: "Wikipedia (ja): 江戸上り", url: "https://ja.wikipedia.org/wiki/%E6%B1%9F%E6%88%B8%E4%B8%8A%E3%82%8A" }
+  - { title: "Wikipedia: Ryukyuan missions to Edo", url: "https://en.wikipedia.org/wiki/Ryukyuan_missions_to_Edo" }

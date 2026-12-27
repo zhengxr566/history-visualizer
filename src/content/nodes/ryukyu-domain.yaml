@@ -1,0 +1,20 @@
+kind: event
+title: { zh: 琉球藩设置, en: Establishment of the Ryukyu Domain }
+start: "1872-10-16"
+location: { name: 东京, lat: 35.685, lng: 139.753 }
+summary: >-
+  1872 年 10 月，前来东京祝贺明治维新的琉球使者被告知，天皇封尚泰王为"琉球藩王"，列入华族。琉球由萨摩（鹿儿岛县）属下改为直属明治政府。
+significance: >-
+  日本本土前一年刚刚废藩置县，却在琉球新设一个"藩"，把国王变成天皇的臣属，为后来的吞并建立了法律依据。
+background: |-
+  明治政府急于确定近代国家的边界，而琉球同时隶属中国，地位含混。1871 年底发生宫古岛民在台湾遇害事件，使问题更加迫切。大藏大辅井上馨主张明确并入，也有官员倾向于暂时承认两属。
+
+  琉球方面最初并不认为改变很大：尚泰继续在首里治理，仍向清朝朝贡。但外交权名义上移交外务省，王府对外签订的条约也由日本接手。1874 年，琉球事务改由内务省管辖，显示日本已把它当作内政。
+keyFacts:
+  - 1872 年 10 月 16 日（明治五年九月十四日）封尚泰为琉球藩王
+  - 琉球与美、法、荷的条约由日本外务省接管
+  - 1874 年 7 月琉球事务从外务省移交内务省
+tags: [琉球, 明治政府, 尚泰, 琉球处分]
+sources:
+  - { title: "Wikipedia (ja): 琉球藩", url: "https://ja.wikipedia.org/wiki/%E7%90%89%E7%90%83%E8%97%A9" }
+  - { title: "Wikipedia: Ryukyu Disposition", url: "https://en.wikipedia.org/wiki/Ryukyu_Disposition" }

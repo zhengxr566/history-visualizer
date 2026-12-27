@@ -1,0 +1,23 @@
+kind: concept
+title: { zh: 琉球册封使, en: Chinese investiture missions to Ryukyu }
+start: "1404"
+end: "1866"
+location: { name: 守礼门, lat: 26.2178, lng: 127.7168 }
+summary: >-
+  琉球新王即位后，明清皇帝派使者到首里宣布册封。从 1404 年到 1866 年共约 22 次，使团通常有三百至八百人，停留四到八个月。
+significance: >-
+  册封让琉球国王得到中国皇帝的承认，也带来贸易与文化交流；1609 年后，它又成为隐藏萨摩控制的一个舞台。
+background: |-
+  使者乘坐的船称为"御冠船"，因为带来皇帝赐予的王冠。接待费用十分沉重，随员带来的货物也要求王府收购，1719 年曾因付款不足引发纠纷。
+
+  为了招待使者，王府设"踊奉行"主持歌舞。玉城朝薰创作的组踊在 1719 年首次为册封使上演，如今已列入联合国教科文组织的非物质文化遗产。
+
+  1609 年之后，萨摩派驻的官员会在册封使到来时避开，日本钱币和器物也被收起，以免清朝察觉两者的关系。清朝方面其实可能略知一二，但没有公开追究。
+keyFacts:
+  - 首次册封在 1404 年（武宁），最后一次在 1866 年（尚泰）
+  - 使团规模约三百至八百人，停留四到八个月
+  - 组踊 1719 年首演
+tags: [琉球, 册封, 明朝, 清朝, 组踊]
+sources:
+  - { title: "Wikipedia: Imperial Chinese missions to the Ryukyu Kingdom", url: "https://en.wikipedia.org/wiki/Imperial_Chinese_missions_to_the_Ryukyu_Kingdom" }
+  - { title: "UNESCO: Kumiodori, traditional Okinawan musical theatre", url: "https://ich.unesco.org/en/RL/kumiodori-traditional-okinawan-musical-theatre-00405" }

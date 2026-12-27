@@ -1,0 +1,20 @@
+kind: event
+title: { zh: 中山王察度向明朝朝贡, en: Chūzan opens tributary relations with the Ming }
+start: "1372"
+location: { name: 那霸港, lat: 26.21, lng: 127.67 }
+summary: >-
+  1372 年，明太祖派使者杨载到琉球，中山王察度派弟弟泰期随同入明进贡。琉球从此加入明朝的朝贡体系，这一关系延续到 19 世纪 70 年代。
+significance: >-
+  明朝禁止民间商人出海，琉球却能以朝贡名义往来，由此成为连接中国与东亚、东南亚的中转站。
+background: |-
+  明朝建立后，明太祖派使者到周边各国，要求朝贡，同时实行海禁，把对外贸易限制在朝贡的框架内。对缺乏资源的小岛来说，朝贡意味着能够合法取得中国的瓷器、丝织品和铜钱。
+
+  明朝对琉球相当优待，曾赐给航海用的船只，并接收琉球学生进入国子监。琉球则进贡马匹和硫黄，后来又加上从东南亚购得的胡椒、苏木。
+keyFacts:
+  - 1372 年明朝使者杨载到琉球，中山王察度派泰期入贡
+  - 琉球的贡品以马匹和硫黄为主
+  - 琉球派往中国的最后一批进贡使在 1874 年出发，次年日本命令停止朝贡
+tags: [琉球, 明朝, 朝贡体系, 海禁]
+sources:
+  - { title: "Wikipedia: Ryukyu Kingdom", url: "https://en.wikipedia.org/wiki/Ryukyu_Kingdom" }
+  - { title: "Wikipedia: Imperial Chinese missions to the Ryukyu Kingdom", url: "https://en.wikipedia.org/wiki/Imperial_Chinese_missions_to_the_Ryukyu_Kingdom" }
