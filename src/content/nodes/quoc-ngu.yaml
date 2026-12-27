@@ -1,0 +1,15 @@
+kind: concept
+title: { zh: 国语字, en: Vietnamese alphabet }
+start: "1651"
+summary: >-
+  用拉丁字母拼写越南语的文字。17 世纪由葡萄牙籍等耶稣会传教士创制，1651 年，出身阿维尼翁的传教士罗历山（Alexandre de Rhodes）在罗马出版《越葡拉词典》。
+  它长期只在教会中使用，到法国殖民时期才逐步取代汉字和喃字，成为今天越南的正式文字。
+significance: 殖民当局推广国语字，是为了便于统治、削弱汉文化的影响；越南的知识分子却用它办报、扫盲，把它变成了民族运动的工具。
+keyFacts:
+  - 1651 年《越葡拉词典》在罗马出版
+  - 1910 年殖民当局强制推行国语字
+  - 1919 年顺化举行最后一次科举考试
+tags: [越南, 文字, 传教士, 教育]
+wikidata: Q622712
+sources:
+  - { title: "Wikipedia: Vietnamese alphabet", url: "https://en.wikipedia.org/wiki/Vietnamese_alphabet" }

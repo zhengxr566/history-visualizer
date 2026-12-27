@@ -1,0 +1,18 @@
+kind: organization
+title: { zh: 南越国, en: Nanyue }
+start: "-0204"
+end: "-0111"
+location: { name: 番禺（今广州）, lat: 23.13, lng: 113.26 }
+summary: >-
+  秦朝崩溃后，原秦朝将领赵佗在岭南建立的王国，都城在番禺，范围包括今天的广东、广西和越南北部一带。越南史书称之为"赵朝"。
+  它名义上向汉朝称臣，对内则自称皇帝，公元前 111 年被汉武帝所灭。
+significance: >-
+  南越国究竟是越南的王朝，还是中国的地方政权，越南史家自己也有过不同看法。"越南"这个国名在 1804 年确定时，也牵涉到这段历史。
+keyFacts:
+  - 公元前 204 年，赵佗在番禺建国
+  - 疆域包括今天的广东、广西和越南北部、中北部
+  - 公元前 111 年被汉朝灭亡，历时约 93 年
+tags: [越南, 南越, 秦朝, 汉朝]
+wikidata: Q827040
+sources:
+  - { title: "Wikipedia: Nanyue", url: "https://en.wikipedia.org/wiki/Nanyue" }

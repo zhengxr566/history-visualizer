@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 二征起义, en: Trưng sisters' rebellion }
+start: "0040"
+end: "0043"
+location: { name: 麊泠（今河内西北）, lat: 21.18, lng: 105.72 }
+summary: >-
+  公元 40 年，交趾雒将之女征侧与妹妹征贰起兵反抗东汉统治，约六十五座城邑响应，征侧被推为王。东汉派马援率军南下，公元 43 年平定起义，姐妹二人被杀；越南的传统说法则称她们投江自尽。
+significance: 起义虽然只维持了约三年，二征却成为越南最重要的民族象征之一。东汉此后加强直接统治，雒将阶层走向衰落。
+keyFacts:
+  - 公元 40 年起兵，约六十五座城邑响应
+  - 公元 42 年东汉派马援南征，次年平定
+  - 马援把象征首领权威的铜鼓熔铸成铜马
+tags: [越南, 东汉, 北属时期, 女性]
+wikidata: Q4460644
+sources:
+  - { title: "Wikipedia: Trưng sisters' rebellion", url: "https://en.wikipedia.org/wiki/Tr%C6%B0ng_sisters%27_rebellion" }

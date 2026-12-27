@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 大瞿越建国, en: Founding of Đại Cồ Việt }
+start: "0968"
+location: { name: 华闾, lat: 20.28, lng: 105.91 }
+summary: >-
+  吴权死后各地军阀割据，史称"十二使君之乱"。出身华闾的丁部领逐一平定各方，968 年称帝，国号大瞿越，是为丁朝。979 年他遇刺身亡，次年政权转入黎桓手中。
+significance: 丁部领是独立后第一位称帝的君主。对内称帝、对中国受封为王的双重做法，后来被历代越南王朝沿用。
+keyFacts:
+  - 968 年丁部领称帝，国号大瞿越，定都华闾
+  - 国号在 1054 年改为大越
+  - 979 年丁部领遇刺，丁朝不久后被前黎朝取代
+tags: [越南, 丁朝, 王朝更替]
+sources:
+  - { title: "Wikipedia: Đinh Bộ Lĩnh", url: "https://en.wikipedia.org/wiki/%C4%90inh_B%E1%BB%99_L%C4%A9nh" }
+  - { title: "Wikipedia: Lý dynasty", url: "https://en.wikipedia.org/wiki/L%C3%BD_dynasty" }

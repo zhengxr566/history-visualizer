@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 宋越战争（1075–1077 年）, en: Song–Đại Việt war }
+start: "1075"
+end: "1077"
+location: { name: 如月江（今北宁省）, lat: 21.2, lng: 106.0 }
+summary: >-
+  宋朝与大越因边境部族的归属而关系紧张。1075 年，李常杰率军先发制人，攻入宋境，围攻邕州四十二天后破城。宋军随后反攻，1077 年在如月江受阻，双方伤亡惨重，议和退兵。
+significance: 战后的谈判大致划定了两国边界，此后宋朝与大越之间没有再发生大规模战争。
+keyFacts:
+  - 1076 年大越军攻破邕州（今南宁）
+  - 1077 年宋军在如月江被李常杰阻挡
+  - 战后双方通过谈判划定边界
+tags: [越南, 宋朝, 李朝, 边界]
+wikidata: Q7242972
+sources:
+  - { title: "Wikipedia: Song–Đại Việt war", url: "https://en.wikipedia.org/wiki/Song%E2%80%93%C4%90%E1%BA%A1i_Vi%E1%BB%87t_war" }

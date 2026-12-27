@@ -1,0 +1,446 @@
+# 专题：越南的历史——从北属到八月革命
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。reaction_to 的 from 是回应的一方，to 是被回应的事件。
+# strength: direct 直接作用 | contributing 促成因素 | background 背景因素
+relations:
+  # ── 北属时期 ──
+  - from: qin-unification
+    to: nanyue
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 秦朝把岭南纳入郡县，秦亡后留守当地的将领赵佗割据自立
+    analysis: >-
+      秦朝的征服在岭南留下了军队、移民和郡县架构。中央崩溃后，这套架构没有消失，而是成为地方将领建国的现成基础。
+  - from: nanyue
+    to: han-conquest-of-nanyue
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 南越内部为是否归附汉朝而分裂，丞相吕嘉的政变给了汉武帝出兵的理由
+    analysis: >-
+      南越长期以名义上的臣服换取实际自主，这种平衡取决于汉朝无力或无意南下。
+      汉武帝时国力增强，又不再满足于名分，南越的内斗便成为开战的契机。
+  - from: han-conquest-of-nanyue
+    to: trung-sisters-rebellion
+    type: led_to
+    strength: contributing
+    mechanisms: [political, social]
+    note: 郡县统治逐渐深入，与当地雒将原有的权力发生冲突
+    analysis: >-
+      汉朝最初沿用雒将间接统治，矛盾并不突出。到东汉初年，官员加强税收和法令，直接触动雒将的地位；太守苏定处死征侧的丈夫，成为起兵的导火索。
+  - from: han-conquest-of-nanyue
+    to: champa
+    type: context
+    strength: background
+    mechanisms: [political, geographic]
+    note: 汉朝疆域的最南端日南郡距离遥远，控制薄弱，东汉末年有人在此自立，建立林邑
+    analysis: >-
+      日南郡远离中原和红河三角洲，驻军与官员都很有限。东汉衰落时，这里最先脱离控制。
+      林邑与后来占婆的承接关系，学界仍有不同看法。
+  - from: trung-sisters-rebellion
+    to: battle-of-bach-dang-938
+    type: precedent
+    strength: background
+    mechanisms: [ideological]
+    note: 两者相隔约九百年，没有直接的因果关系，后世史书却把它们连成一条争取独立的线索
+    analysis: >-
+      二征的事迹在当地长期流传，并在独立后由王朝修史和祭祀确立为正统记忆。
+      它的影响主要在于后人怎样理解历史，而不是直接促成了十世纪的独立。
+
+  # ── 独立王朝 ──
+  - from: battle-of-bach-dang-938
+    to: founding-of-dai-co-viet
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 吴权击退南汉、建立王权，但他死后各地割据，最终由丁部领统一
+    analysis: >-
+      白藤江之战消除了外来的威胁，却没有同时建立稳固的中央政权。
+      吴权死后的割据，说明独立与国家建设是两个步骤，后者要到丁朝以后才逐步完成。
+  - from: founding-of-dai-co-viet
+    to: ly-dynasty-thang-long
+    type: led_to
+    strength: direct
+    mechanisms: [political, geographic]
+    note: 丁朝和前黎朝都以华闾为都，政权稳定后，李朝把都城迁到平原
+    analysis: >-
+      华闾四面环山，利于防守，却不便征税和交通。
+      当王朝的首要任务由求生存变为治理，平原上的大罗城就更合适。
+  - from: imperial-examination
+    to: ly-dynasty-thang-long
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 李朝在 1075 年举行越南首次科举，借用中国制度来培养自己的官员
+    analysis: >-
+      独立王朝没有抛弃北属时期传入的文字和典籍，而是用它们充实自己的国家机构。
+      李朝初期佛教仍占主导，科举真正成为选官的主要途径，是在 15 世纪以后。
+  - from: ly-dynasty-thang-long
+    to: song-dai-viet-war
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 李朝国力增强，开始争取边境山区的部族，与同样向边疆推进的宋朝发生冲突
+    analysis: >-
+      两国之间原有大片由部族首领控制的缓冲地带。双方同时加强对这一地带的管理，缓冲便成了争夺的焦点。
+  - from: ly-dynasty-thang-long
+    to: nam-tien
+    type: led_to
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 1069 年李朝攻入占婆，取得横山以南的三州，通常被视为南进的起点
+    analysis: >-
+      稳固的国家能够组织远征，占婆的侵扰则提供了理由。当时的目的主要是惩罚对手、取得贡品和人口，并不是一项计划好的长期扩张。
+  - from: champa
+    to: nam-tien
+    type: involved
+    mechanisms: [military, social]
+    note: 占婆是南进过程中最先、也最长时间受到影响的一方，领土从北到南逐段失去
+  - from: song-dai-viet-war
+    to: mongol-invasions-of-vietnam
+    type: precedent
+    strength: background
+    mechanisms: [military]
+    note: 如月江一战已经显示，北方大军在红河流域容易受到河流、气候和补给的限制
+    analysis: >-
+      两次战争中，进攻一方都一度逼近或占领都城，却难以久留。
+      地理和补给的限制反复出现，但每次的结局仍取决于当时的政治选择。
+  - from: battle-of-bach-dang-938
+    to: mongol-invasions-of-vietnam
+    type: precedent
+    strength: contributing
+    mechanisms: [military, geographic]
+    note: 1288 年陈国峻在同一条江上，再次利用潮汐和木桩伏击敌军船队
+    analysis: >-
+      白藤江口潮差大，是进出红河三角洲的水道，适合重复使用同样的战术。前人的战例为陈朝将领提供了可以借鉴的经验。
+  - from: mongol-invasions-of-vietnam
+    to: mongol-invasions-of-japan
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [military, economic]
+    note: 忽必烈两次远征日本失败后仍计划再次出兵，因对大越用兵等原因，在 1286 年放弃
+    analysis: >-
+      东南战事牵制了军队、船只和财力，使第三次远征日本难以实施。
+      不过江南的民变、朝臣的反对也同样重要，各因素的比重难以确定。
+  - from: mongol-invasions-of-vietnam
+    to: east-asian-tributary-system
+    type: involved
+    mechanisms: [political]
+    note: 陈朝在取胜之后仍遣使朝贡，用名义上的臣服换取和平
+
+  # ── 明朝统治与后黎朝 ──
+  - from: mongol-invasions-of-vietnam
+    to: ming-occupation-of-vietnam
+    type: precedent
+    strength: background
+    mechanisms: [political, military]
+    note: 元朝没能征服的地方，明朝趁王朝更替的混乱在一百多年后短暂占领
+    analysis: >-
+      陈朝抗元时内部团结，胡朝却刚刚篡位，不少士族对它并不支持。
+      外来军队能否立足，很大程度上取决于当地政权是否得到拥护。
+  - from: ming-occupation-of-vietnam
+    to: lam-son-uprising
+    type: caused
+    strength: direct
+    mechanisms: [political, economic, ideological]
+    note: 明朝的同化政策、税役和官员的搜括，激起各地反抗，其中黎利的起义最终成功
+    analysis: >-
+      直接统治要求从当地取得税收和劳役，又试图改变风俗与文字，把原本分散的不满集中到同一个对象上。
+      山区控制薄弱，为起义军提供了喘息的空间。
+  - from: lam-son-uprising
+    to: le-thanh-tong
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 起义建立后黎朝，黎利的孙子黎圣宗在位时，国家制度趋于完备
+    analysis: >-
+      开国之初，清化出身的功臣掌握大权，宫廷屡生变乱。黎圣宗即位后扩大科举，用文官制衡功臣，王朝才真正安定下来。
+  - from: imperial-examination
+    to: le-thanh-tong
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 黎圣宗定期举行科举，立进士碑，使儒学士人成为官僚的主体
+    analysis: >-
+      科举让出身不同的人为朝廷效力，削弱了地方豪族的影响。
+      统一的教材和文书，也使政令能够传达到新取得的南方土地。
+  - from: le-thanh-tong
+    to: cham-dai-viet-war-1471
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 整顿后的财政、户籍和军队，使黎圣宗能够发动大规模远征
+    analysis: >-
+      人口普查和行政改革提高了动员能力，明朝时期传入并改良的火器则压制了占婆的象兵。
+      占婆内部长期争位，也削弱了抵抗。
+  - from: cham-dai-viet-war-1471
+    to: nam-tien
+    type: part_of
+    mechanisms: [military]
+    note: 1471 年的战争是南进过程中最重要的转折
+  - from: champa
+    to: cham-dai-viet-war-1471
+    type: involved
+    mechanisms: [military, political]
+    note: 占婆国王茶全被俘，都城毗阇耶陷落
+
+  # ── 南北对峙 ──
+  - from: nam-tien
+    to: trinh-nguyen-division
+    type: context
+    strength: contributing
+    mechanisms: [geographic, economic]
+    note: 南方新开拓的土地远离朝廷，为阮氏自成一方提供了地盘
+    analysis: >-
+      阮潢 1558 年出镇的顺化，原是占婆故地，开发不久，朝廷控制薄弱。
+      阮氏招徕流民和战俘垦荒，建立了不依赖北方的财源；对峙反过来又推动他们继续向南扩张。
+  - from: trinh-nguyen-division
+    to: hoi-an
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, military]
+    note: 人口较少的南方需要关税和进口武器来对抗北方，因此鼓励外国商人到会安贸易
+    analysis: >-
+      阮主划出区域，让日本人和华人分别居住、各自管理。贸易带来铜、硫磺和火炮，也带来持续的税收。
+  - from: champa
+    to: hoi-an
+    type: context
+    strength: background
+    mechanisms: [economic, geographic]
+    note: 会安一带原是占婆的港口，中国与印度洋之间的航线早已经过这里
+    analysis: >-
+      阮主治下的繁荣并不是从零开始，港口的位置和海上贸易的传统，都承接自占婆时期。
+  - from: sakoku
+    to: hoi-an
+    type: context
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 1635 年日本禁止国民出海和回国，会安的日本人街失去补充，逐渐衰落
+    analysis: >-
+      朱印船贸易停止后，留在会安的日本人与本国断绝往来，慢慢融入当地。
+      对日贸易并没有消失，而是转由华商和荷兰商人经营。
+  - from: trinh-nguyen-division
+    to: quoc-ngu
+    type: context
+    strength: background
+    mechanisms: [ideological, social]
+    note: 南北双方都想从欧洲人那里得到武器和贸易，传教士因此得以进入，并着手记录越南语
+    analysis: >-
+      传教士需要学习当地语言来传教，便用熟悉的拉丁字母拼写。双方对传教时而容许、时而驱逐，这种文字最初只在教会内部流传。
+  - from: trinh-nguyen-division
+    to: tay-son-wars
+    type: led_to
+    strength: direct
+    mechanisms: [economic, social, political]
+    note: 长期对峙和向南扩张加重了赋税，南方权臣专政，引发西山起义
+    analysis: >-
+      18 世纪中叶海外贸易衰退，阮主转而加重内陆的税收，归仁一带的农民、商人和高地居民都受到影响。
+      起义得到不同族群的响应，说明不满并不限于某一个阶层。
+
+  # ── 统一与殖民 ──
+  - from: tay-son-wars
+    to: nguyen-dynasty
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 西山军摧毁了郑、阮、黎三方势力，阮福映则利用西山的内部分裂取得最后的胜利
+    analysis: >-
+      旧有的割据被扫除之后，胜利者面对的是一个可以统一治理的国家。
+      阮福映以湄公河三角洲的粮食和港口为后盾，并借助欧洲的筑城与造船技术，逐步取得优势。
+  - from: nam-tien
+    to: nguyen-dynasty
+    type: led_to
+    strength: contributing
+    mechanisms: [geographic, political]
+    note: 几百年的扩张形成了从红河到湄公河的国土，阮朝第一次把它们统一在同一政权之下
+    analysis: >-
+      狭长的国土带来新的难题：南北的历史、经济和人口构成差别很大。
+      阮朝选择以中部的顺化为都，正是为了兼顾两端。
+  - from: east-asian-tributary-system
+    to: nguyen-dynasty
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 阮朝向清朝请封并朝贡，国号"越南"也由清朝定夺；对内和对周边小国，则以皇帝自居
+    analysis: >-
+      册封有助于新王朝取得正统地位，也保障了北部边境的安定。
+      阮朝同时仿照这套秩序，把柬埔寨等国视为自己的藩属。
+  - from: nguyen-dynasty
+    to: french-conquest-of-cochinchina
+    type: context
+    strength: contributing
+    confidence: debated
+    mechanisms: [ideological, military, economic]
+    note: 阮朝禁止天主教、处死传教士，成为法国与西班牙出兵的理由
+    analysis: >-
+      禁教提供了借口，但法国同时想要通往中国的商路和东方的海军据点。
+      宗教、商业与国家声望哪一项更为关键，史学界看法不一。
+  - from: french-conquest-of-cochinchina
+    to: sino-french-war
+    type: led_to
+    strength: direct
+    mechanisms: [military, economic, political]
+    note: 法国以南圻为基地向北推进，寻找经红河进入云南的通道，最终与清朝发生冲突
+    analysis: >-
+      法国人发现湄公河不适合通航到中国，便把目标转向红河。
+      进入北圻意味着接近中国边境，也直接触及清朝的宗主地位。
+  - from: east-asian-tributary-system
+    to: sino-french-war
+    type: context
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 清朝依据宗藩关系介入越南，法国则只承认条约规定的主权和保护权
+    analysis: >-
+      双方对"越南属于谁"的理解出自两套不同的规则。
+      阮朝向清朝求援，又与法国签约，使这一矛盾无法再用含糊的方式回避。
+  - from: ryukyu-disposition
+    to: sino-french-war
+    type: precedent
+    strength: background
+    mechanisms: [political]
+    note: 清朝刚刚失去琉球这个藩属，部分官员因此主张在越南问题上不再退让
+    analysis: >-
+      1879 年日本废除琉球王国，清朝只提出抗议而没有出兵。
+      主战的官员担心，如果再放弃越南，朝鲜等其余藩属也会相继失去。
+  - from: sino-french-war
+    to: treaty-of-shimonoseki
+    type: precedent
+    strength: background
+    mechanisms: [political, legal]
+    note: 清朝先在 1885 年放弃对越南的宗主权，十年后又在《马关条约》中承认朝鲜独立自主
+    analysis: >-
+      两次都是在战争之后，由条约否定原有的宗藩关系。
+      朝鲜是清朝最重视的藩属，它的脱离标志着朝贡体系在事实上终结。
+  - from: sino-french-war
+    to: french-indochina
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 清朝退出后，法国得以整合南圻、中圻、北圻和柬埔寨，1887 年成立印度支那联邦
+    analysis: >-
+      不再有外部势力挑战法国的地位，殖民当局便把各地合并管理，以统一财政和军事。
+      越南的国名从官方行政中消失，三个地区适用不同的法律。
+  - from: can-vuong-movement
+    to: sino-french-war
+    type: reaction_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 清朝撤出、法国加紧控制顺化朝廷，主战派大臣便以皇帝名义号召抗法
+    analysis: >-
+      1885 年 6 月条约签订后，越南失去了外援，法国随即要求解散朝廷的军队。
+      主战派在 7 月初先发制人，失败后转入各地山区。
+  - from: nguyen-dynasty
+    to: can-vuong-movement
+    type: involved
+    mechanisms: [political, ideological]
+    note: 咸宜帝随主战派出走，号召勤王；留在顺化的朝廷则由法国另立新君
+
+  # ── 民族运动与独立 ──
+  - from: can-vuong-movement
+    to: dong-du-movement
+    type: led_to
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 勤王运动失败后，潘佩珠一代认识到，只靠忠君和旧式武装难以取胜
+    analysis: >-
+      许多参加者出身于勤王运动的故乡乂安、河静，与前辈有师友关系。
+      他们保留了抗法的目标，但转而学习新知识、寻求外援，并考虑君主立宪或共和。
+  - from: meiji-restoration
+    to: dong-du-movement
+    type: precedent
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 日本维新和日俄战争的胜利，使越南士人相信亚洲国家也能自强，因此选择东渡日本
+    analysis: >-
+      吸引力来自"同文同种"的想象和日本的成功经验。
+      但日本已经加入列强的行列，1907 年与法国签订协约后，便不再容许反法活动。
+  - from: french-indochina
+    to: quoc-ngu
+    type: led_to
+    strength: direct
+    mechanisms: [political, social]
+    note: 殖民当局在学校和公文中推广国语字，使它从教会文字变成全国通用的文字
+    analysis: >-
+      当局希望切断越南与中国典籍的联系，并培养下级职员。
+      它比汉字容易学，知识分子很快用它办报、写小说和扫盲，结果超出了殖民者的预期。
+  - from: quoc-ngu
+    to: august-revolution
+    type: context
+    strength: contributing
+    mechanisms: [social, ideological]
+    note: 国语字的报刊、传单和识字班，使政治主张能够传到士人圈子以外
+    analysis: >-
+      1938 年起的国语字普及运动由各派知识分子共同推动。
+      当时多数人仍不识字，它的作用在于培养宣传者和干部，而不是直接动员所有民众。
+  - from: french-indochina
+    to: yen-bai-mutiny
+    type: caused
+    strength: contributing
+    mechanisms: [political, social, economic]
+    note: 合法参政的渠道狭窄，警察搜捕加紧，越南国民党在被瓦解之前仓促起事
+    analysis: >-
+      1929 年党员刺杀劳工招募商后，当局大规模搜捕，领导人判断不行动就会被各个击破。
+      殖民军中越南士兵待遇不平等，也使兵变有了基础。
+  - from: xinhai-revolution
+    to: yen-bai-mutiny
+    type: precedent
+    strength: background
+    mechanisms: [ideological, political]
+    note: 越南国民党的名称、纲领和依靠军队起事的方式，都参考了中国的革命经验
+    analysis: >-
+      辛亥革命从新军兵变开始，给越南的革命者留下深刻印象。
+      但法国殖民当局控制严密，各地没有像 1911 年的中国那样相继响应。
+  - from: yen-bai-mutiny
+    to: august-revolution
+    type: led_to
+    strength: contributing
+    confidence: debated
+    mechanisms: [political]
+    note: 越南国民党遭到重创，共产党人逐渐成为反殖民运动中组织最完整的力量
+    analysis: >-
+      竞争对手的衰落为 1945 年越盟的领导地位创造了条件。
+      也有学者强调，共产党在 1930–1931 年同样遭到严厉镇压，它后来的成功更多取决于战争时期的局势。
+  - from: french-indochina
+    to: japanese-occupation-of-indochina
+    type: context
+    strength: contributing
+    mechanisms: [military, geographic]
+    note: 滇越铁路是援华物资的通道，而法国本土战败，使殖民地失去自卫能力
+    analysis: >-
+      对日本而言，这里既能切断中国的补给，又是进攻东南亚的跳板。
+      殖民当局选择合作，以保住行政权，形成日法共同统治的局面。
+  - from: japanese-occupation-of-indochina
+    to: vietnam-famine-1945
+    type: caused
+    strength: contributing
+    confidence: debated
+    mechanisms: [economic, military, geographic]
+    note: 战时征粮和改种工业作物耗尽了农村的存粮，天灾和运输中断使歉收变成大饥荒
+    analysis: >-
+      北部的粮食本来就依赖南部调入，盟军轰炸又切断了铁路和海运。
+      日本、法国和战争环境各应承担多少责任，学者之间仍有争论，死亡人数也没有定论。
+  - from: vietnam-famine-1945
+    to: august-revolution
+    type: led_to
+    strength: contributing
+    mechanisms: [social, political]
+    note: 越盟带领农民打开粮仓，在北部农村赢得支持
+    analysis: >-
+      饥荒使人们直接感到现有政府无力保护自己。
+      打开粮仓既解决眼前的需要，也让越盟建立起村一级的组织。
+  - from: japanese-occupation-of-indochina
+    to: august-revolution
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 1945 年 3 月日军解除法军武装，8 月日本又投降，越南出现短暂的权力真空
+    analysis: >-
+      殖民机构在五个月内两度失去支柱，而盟军尚未到达。
+      越盟抓住的正是这几周的时间，这也说明为什么起义能够迅速成功。
+  - from: august-revolution
+    to: nguyen-dynasty
+    type: involved
+    mechanisms: [political]
+    note: 保大帝在顺化交出印玺，阮朝结束，君主制随之终结

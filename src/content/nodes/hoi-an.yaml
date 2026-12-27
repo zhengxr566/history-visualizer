@@ -1,0 +1,14 @@
+kind: place
+title: { zh: 会安, en: Hội An }
+location: { name: 会安, lat: 15.88, lng: 108.33 }
+summary: >-
+  越南中部的港口。这里原属占婆，17 世纪在阮主治下成为国际贸易港，中国、日本商人在此聚居，葡萄牙和荷兰商人也前来交易。日本人街附近的"来远桥"又称日本桥，保存至今。
+significance: 会安的兴盛，为阮主提供了对抗北方所需的财源和武器，也把越南中部与长崎、澳门和东南亚各港连在一起。
+keyFacts:
+  - 17 世纪是会安贸易的鼎盛时期
+  - 日本桥建于 17 世纪初
+  - 1999 年列入世界遗产
+tags: [越南, 港口, 海上贸易, 日本人街, 世界遗产]
+wikidata: Q5965459
+sources:
+  - { title: "Wikipedia: Hội An Ancient Town", url: "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town" }

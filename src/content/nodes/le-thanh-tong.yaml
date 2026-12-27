@@ -1,0 +1,17 @@
+kind: person
+title: { zh: 黎圣宗, en: Lê Thánh Tông }
+start: "1442"
+end: "1497"
+location: { name: 东京（今河内）, lat: 21.03, lng: 105.84 }
+summary: >-
+  后黎朝皇帝，1460–1497 年在位。他仿照中国制度设立六部，以科举选拔官员，划分十三道，编纂《洪德法典》，并在 1471 年攻破占婆都城。
+significance: 他用文官制度取代开国功臣的势力，使大越成为当时东南亚组织最严密的国家之一。向南扩张的能力，正来自这套制度。
+keyFacts:
+  - 1460 年即位，在位约 37 年
+  - 1469 年绘制全国地图、普查户口
+  - 1471 年时官员超过 5300 人
+  - 1471 年亲征占婆
+tags: [越南, 后黎朝, 皇帝, 科举]
+wikidata: Q1771050
+sources:
+  - { title: "Wikipedia: Lê Thánh Tông", url: "https://en.wikipedia.org/wiki/L%C3%AA_Th%C3%A1nh_T%C3%B4ng" }

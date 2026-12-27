@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 郑阮纷争, en: Trịnh–Nguyễn division }
+start: "1627"
+end: "1777"
+location: { name: 灵江（今㳖江）, lat: 17.7, lng: 106.45 }
+summary: >-
+  16 世纪后黎朝衰落，皇帝只剩名义，北方由郑主掌权，南方由阮主统治。1627–1672 年双方多次交战不分胜负，此后以灵江为界对峙约百年。欧洲人把北方称为东京，南方称为交趾支那。
+significance: 分裂让南方走上不同的道路：阮主依靠海外贸易和向南开垦立足，逐渐形成与北方不同的社会。
+background: |-
+  1527 年权臣莫登庸夺位，忠于黎朝的阮、郑两家起兵复国。郑氏掌握大权后，阮潢在 1558 年出镇顺化，从此经营南方。1592 年郑氏收复东京，与阮氏的矛盾公开化。
+
+  1627 年战争爆发。北方人口多、兵力强，但中部海岸狭窄，阮氏在洞海附近修筑长墙，借助葡萄牙人的火炮技术坚守；郑氏则求助于荷兰人。到 1672 年双方都无力取胜，事实上停战。
+
+  双方都奉黎朝皇帝为正统，也都不承认对方是独立的国家。"分裂"的双方共享同一个名义上的皇帝，这是理解这段历史的关键。
+keyFacts:
+  - 1558 年阮潢出镇顺化
+  - 1627–1672 年双方多次交战
+  - 1672 年后大致以灵江为界，和平约百年
+tags: [越南, 郑主, 阮主, 分裂]
+wikidata: Q7849268
+sources:
+  - { title: "Wikipedia: Trịnh–Nguyễn War", url: "https://en.wikipedia.org/wiki/Tr%E1%BB%8Bnh%E2%80%93Nguy%E1%BB%85n_War" }
+  - { title: "Wikipedia: Trịnh lords", url: "https://en.wikipedia.org/wiki/Tr%E1%BB%8Bnh_lords" }

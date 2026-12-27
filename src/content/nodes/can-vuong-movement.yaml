@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 勤王运动, en: Cần Vương movement }
+start: "1885-07"
+end: "1896"
+location: { name: 香溪（今河静省）, lat: 18.18, lng: 105.7 }
+summary: >-
+  1885 年 7 月，摄政大臣尊室说在顺化袭击法军失败，带着少年皇帝咸宜出走，并以皇帝名义发布《勤王诏》，号召各地士绅抗法。咸宜在 1888 年被捕流放，潘廷逢等人仍坚持抵抗到 1896 年前后。
+significance: 这是以忠君为旗号的最后一次大规模抗法运动。它的失败，促使下一代士人到国外寻找新的出路。
+keyFacts:
+  - 1885 年 7 月发布《勤王诏》
+  - 1888 年咸宜帝被捕，后流放阿尔及利亚
+  - 潘廷逢病逝后，运动在 1896 年瓦解
+tags: [越南, 阮朝, 法国, 抵抗运动]
+wikidata: Q2986395
+sources:
+  - { title: "Wikipedia: Cần Vương movement", url: "https://en.wikipedia.org/wiki/C%E1%BA%A7n_V%C6%B0%C6%A1ng_movement" }

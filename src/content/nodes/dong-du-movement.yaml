@@ -1,0 +1,17 @@
+kind: event
+title: { zh: 东游运动, en: Đông Du movement }
+start: "1905"
+end: "1909"
+location: { name: 东京, lat: 35.68, lng: 139.75 }
+summary: >-
+  潘佩珠 1905 年来到日本，得到流亡的梁启超引荐，结识大隈重信等人。他争取军事援助不成，转而组织越南青年赴日留学，1907 年留学生超过一百人。法国与日本达成协约后，日本政府在 1908 年前后解散留学生，1909 年潘佩珠被迫离境。
+significance: 运动把越南的民族主义带进了东亚的思想网络，也让参与者看到，同为亚洲国家的日本同样优先考虑列强之间的利益。
+keyFacts:
+  - 1905 年潘佩珠写成《越南亡国史》，由梁启超协助出版
+  - 1907 年 10 月在日留学生超过一百人
+  - 1907 年日法签订协约，日本承认法国在印度支那的地位
+tags: [越南, 日本, 潘佩珠, 梁启超, 留学]
+wikidata: Q4384783
+sources:
+  - { title: "Wikipedia: Đông Du", url: "https://en.wikipedia.org/wiki/%C4%90%C3%B4ng_Du" }
+  - { title: "Wikipedia: Phan Bội Châu", url: "https://en.wikipedia.org/wiki/Phan_B%E1%BB%99i_Ch%C3%A2u" }

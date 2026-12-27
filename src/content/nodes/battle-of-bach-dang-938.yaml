@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 白藤江之战（938 年）, en: Battle of Bạch Đằng (938) }
+start: "0938"
+location: { name: 白藤江, lat: 20.84, lng: 106.63 }
+summary: >-
+  938 年，静海军将领吴权在白藤江口击败渡海而来的南汉水军。他在河床里打下包铁的木桩，涨潮时诱敌深入，退潮后反攻，南汉战船被木桩卡住，主将刘弘操战死。次年吴权称王，定都古螺。
+significance: 这场战役通常被视为约一千年"北属"的终点，也是越南独立王朝的起点。
+background: |-
+  唐朝末年，中央无力控制岭南，当地的曲氏以节度使的名义自治。930 年南汉攻占交州，不久又被当地将领杨廷艺赶走。杨廷艺后来遭部下矫公羡杀害，吴权起兵讨伐，矫公羡向南汉求援。
+
+  南汉皇帝刘䶮派儿子刘弘操率水军前往。吴权利用潮汐设伏，一战取胜，南汉从此放弃进取。1288 年，陈朝的军队在同一条江上用相似的办法击败了元军。
+
+  吴权死后，境内出现十二使君割据的局面，直到 968 年才重新统一。
+keyFacts:
+  - 吴权利用潮汐和河床里的木桩击败南汉水军
+  - 939 年吴权称王，定都古螺
+  - 1288 年陈朝在同一条江上以相似战术击败元军
+tags: [越南, 南汉, 五代十国, 海战]
+wikidata: Q2890760
+sources:
+  - { title: "Wikipedia: Battle of Bạch Đằng (938)", url: "https://en.wikipedia.org/wiki/Battle_of_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_(938)" }
+  - { title: "Wikipedia: Third Era of Northern Domination", url: "https://en.wikipedia.org/wiki/Third_Era_of_Northern_Domination" }

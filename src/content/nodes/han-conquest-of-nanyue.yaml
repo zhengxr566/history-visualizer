@@ -1,0 +1,20 @@
+kind: event
+title: { zh: 汉灭南越, en: Han conquest of Nanyue }
+start: "-0111"
+location: { name: 番禺（今广州）, lat: 23.13, lng: 113.26 }
+summary: >-
+  公元前 112 年南越丞相吕嘉反对归附汉朝，杀死国王和汉朝使者。汉武帝派兵南下，次年攻入番禺，灭南越国，在当地设置九郡，其中交趾、九真、日南三郡位于今天的越南北部和中部。
+significance: 这次征服开启了越南史上所说的"北属时期"，红河三角洲此后约一千年大多处在中国王朝的统治之下。
+background: |-
+  南越国后期，国内在是否归附汉朝的问题上分裂。年轻的国王赵兴和出身中原的太后主张比照汉朝境内的诸侯国，丞相吕嘉则强烈反对，并发动政变。汉武帝以此为由出兵。
+
+  汉军分多路水陆并进，公元前 111 年攻下番禺。汉朝把南越故地分为九郡，红河三角洲属交趾郡。最初汉朝多沿用当地的雒将管理地方，直接控制有限；随着郡县官员和移民增多，税收和礼俗上的干预逐渐加深，也埋下了后来冲突的种子。
+keyFacts:
+  - 公元前 111 年，汉将路博德、杨仆攻入番禺
+  - 汉朝在南越故地设置九郡
+  - 交趾、九真、日南三郡位于今天的越南境内
+tags: [越南, 汉朝, 北属时期]
+wikidata: Q1711032
+sources:
+  - { title: "Wikipedia: Han conquest of Nanyue", url: "https://en.wikipedia.org/wiki/Han_conquest_of_Nanyue" }
+  - { title: "Wikipedia: Nanyue", url: "https://en.wikipedia.org/wiki/Nanyue" }

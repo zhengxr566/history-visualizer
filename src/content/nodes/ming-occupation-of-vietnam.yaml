@@ -1,0 +1,17 @@
+kind: event
+title: { zh: 明朝统治安南, en: Ming occupation of Vietnam }
+start: "1407"
+end: "1427"
+location: { name: 东关（今河内）, lat: 21.03, lng: 105.85 }
+summary: >-
+  1400 年，权臣胡季犛取代陈朝，建立胡朝。明成祖以恢复陈朝为名出兵，1407 年灭胡朝，却没有扶立陈氏后人，而是把当地改设为交趾布政使司，直接统治约二十年。
+significance: 这是中国王朝最后一次直接统治越南，越南史称"第四次北属"。同化政策和沉重的税役激起反抗，也强化了当地士人对"南国"的认同。
+keyFacts:
+  - 1406–1407 年明军南下，胡季犛父子被俘，押往南京
+  - 1407 年设交趾布政使司
+  - 永乐帝曾下令销毁当地的书籍和碑刻
+tags: [越南, 明朝, 胡朝, 北属时期]
+wikidata: Q2338187
+sources:
+  - { title: "Wikipedia: Ming conquest of Đại Ngu", url: "https://en.wikipedia.org/wiki/Ming_conquest_of_%C4%90%E1%BA%A1i_Ngu" }
+  - { title: "Wikipedia: Fourth Era of Northern Domination", url: "https://en.wikipedia.org/wiki/Fourth_Era_of_Northern_Domination" }

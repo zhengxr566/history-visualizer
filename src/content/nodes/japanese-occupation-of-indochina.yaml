@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 日军进驻法属印度支那, en: Japanese occupation of French Indochina }
+start: "1940-09-22"
+end: "1945-08"
+location: { name: 海防, lat: 20.86, lng: 106.68 }
+summary: >-
+  1940 年 9 月，日军为切断中国的援助通道进驻越南北部，1941 年 7 月又进驻南部。法国维希政府的殖民当局留任，与日军共同统治。1945 年 3 月 9 日，日军解除法军武装，扶植保大帝成立越南帝国。
+significance: 进驻南部促使美国对日本全面禁运石油，太平洋战争由此逼近；1945 年的政变则打碎了法国的统治机构，为八月革命留下权力真空。
+background: |-
+  1940 年法国败给德国后，印度支那总督府无力抵抗。日军先要求封锁滇越铁路，9 月 22 日起进入北部，与法军交火数日。1941 年 7 月，约 14 万日军进驻南部，取得进攻东南亚的基地，美国随即冻结日本资产、禁运石油。
+
+  此后近四年，日军驻扎，法国官员照常管理。殖民政府强制低价征购稻米，日军又要求农民改种黄麻等作物，负担最终都落到农民身上。
+
+  1945 年 3 月，日军担心法军配合盟军登陆，发动"明号作战"，一夜之间控制各地。保大帝宣布废除与法国的保护条约，陈仲金出任总理，但国防和外交仍受日本控制。
+keyFacts:
+  - 1940 年 9 月 22 日日军进入越南北部
+  - 1941 年 7 月下旬进驻南部，美国随后对日石油禁运
+  - 1945 年 3 月 9 日日军推翻法国殖民当局
+tags: [越南, 日本, 法国, 第二次世界大战]
+wikidata: Q140025
+sources:
+  - { title: "Wikipedia: Japanese invasion of French Indochina", url: "https://en.wikipedia.org/wiki/Japanese_invasion_of_French_Indochina" }
+  - { title: "Wikipedia: Japanese coup d'état in French Indochina", url: "https://en.wikipedia.org/wiki/Japanese_coup_d%27%C3%A9tat_in_French_Indochina" }

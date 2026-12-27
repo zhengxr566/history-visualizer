@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 大越攻破毗阇耶, en: Cham–Đại Việt War of 1471 }
+start: "1471"
+location: { name: 毗阇耶（今平定）, lat: 13.93, lng: 109.07 }
+summary: >-
+  1471 年，黎圣宗以占婆侵扰为由亲征，出动大批战船和火器，攻破占婆都城毗阇耶，国王茶全被俘。大越的南界从海云岭推进到虬蒙岭一带，占婆只剩南部的小王国。
+significance: 这一战打破了延续数百年的南北均势。占婆从此不再是大越的对手，越人南迁的道路随之打开。
+keyFacts:
+  - 1471 年 3 月毗阇耶城破，国王茶全被俘
+  - 大越军大量使用火器对付占婆的象兵
+  - 大越南界推进到虬蒙岭一带，维持到 1611 年
+tags: [越南, 占婆, 后黎朝, 战争]
+wikidata: Q3391315
+sources:
+  - { title: "Wikipedia: Champa–Đại Việt War (1471)", url: "https://en.wikipedia.org/wiki/Champa%E2%80%93%C4%90%E1%BA%A1i_Vi%E1%BB%87t_War_(1471)" }

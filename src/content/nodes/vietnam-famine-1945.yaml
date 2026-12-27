@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 越南大饥荒（1944–1945 年）, en: Vietnamese famine of 1944–1945 }
+start: "1944-10"
+end: "1945"
+location: { name: 太平省, lat: 20.45, lng: 106.34 }
+summary: >-
+  1944 年秋到 1945 年，越南北部和中北部发生严重饥荒。水灾和歉收、日法当局的征粮和改种黄麻、盟军轰炸造成的南北运输中断，共同酿成灾难。死亡人数没有定论，估计从 40 万到 200 万不等。
+significance: 饥荒使殖民当局和日本扶植的政府都失去信用。越盟号召"打开粮仓"，在农村迅速赢得支持。
+keyFacts:
+  - 主要发生在越南北部和中北部
+  - 死亡人数的估计从 40 万到 200 万不等
+  - 成因包括水灾、强制征粮、改种工业作物和运输中断
+tags: [越南, 饥荒, 日本, 法国, 第二次世界大战]
+wikidata: Q707698
+sources:
+  - { title: "Wikipedia: Vietnamese famine of 1944–1945", url: "https://en.wikipedia.org/wiki/Vietnamese_famine_of_1944%E2%80%931945" }

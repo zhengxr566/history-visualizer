@@ -1,0 +1,23 @@
+kind: event
+title: { zh: 八月革命与越南独立宣言, en: August Revolution }
+start: "1945-08-16"
+end: "1945-09-02"
+location: { name: 河内巴亭广场, lat: 21.04, lng: 105.83 }
+summary: >-
+  日本投降后，越盟号召总起义，8 月 19 日控制河内，随后各地相继响应。8 月 30 日，保大帝在顺化交出印玺，阮朝终结。9 月 2 日，胡志明在河内巴亭广场宣读《独立宣言》，成立越南民主共和国。
+significance: 它同时结束了延续千年的君主制和约八十年的殖民统治。但新政府没有得到列强承认，一年多以后，与法国的战争全面爆发。
+background: |-
+  越盟 1941 年成立，由共产党领导，以民族统一战线的形式争取各阶层支持。1945 年 3 月以后，法国的统治机构已经瓦解，陈仲金政府缺乏军队，日军在投降后大多不再干预，各地出现权力真空。
+
+  起义在两周左右席卷全国。各地情形并不相同：有的由越盟组织，有的由地方群众自发接管，南部还有其他政治和宗教团体参与。历史学者对越盟的组织力与时机哪一个更重要，看法不一。
+
+  《独立宣言》开头引用了美国《独立宣言》和法国《人权宣言》。按照盟国的安排，北纬 16 度线以北由中国军队受降，以南由英军受降，法军随后在南部卷土重来。
+keyFacts:
+  - 1945 年 8 月 19 日越盟控制河内
+  - 8 月 30 日保大帝正式交出印玺
+  - 9 月 2 日胡志明宣读《独立宣言》
+tags: [越南, 越盟, 胡志明, 独立, 第二次世界大战]
+wikidata: Q769960
+sources:
+  - { title: "Wikipedia: August Revolution", url: "https://en.wikipedia.org/wiki/August_Revolution" }
+  - { title: "Wikipedia: Declaration of independence of the Democratic Republic of Vietnam", url: "https://en.wikipedia.org/wiki/Proclamation_of_Independence_of_the_Democratic_Republic_of_Vietnam" }

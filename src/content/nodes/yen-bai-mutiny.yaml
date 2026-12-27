@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 安沛起义, en: Yên Bái mutiny }
+start: "1930-02-10"
+location: { name: 安沛, lat: 21.72, lng: 104.87 }
+summary: >-
+  1930 年 2 月 10 日，越南国民党联合殖民军中的越南士兵，在安沛发动兵变，不到一天就被镇压。党魁阮太学等 13 人在 6 月 17 日被送上断头台。
+significance: 起义失败后，仿照中国国民党组建的越南国民党遭到重创，同年成立的共产党逐渐成为反殖民运动的主要力量。
+keyFacts:
+  - 1930 年 2 月 10 日凌晨爆发，很快失败
+  - 1930 年 6 月 17 日阮太学等 13 人被处决
+  - 越南国民党成立于 1927 年，1930 年后部分成员流亡中国
+tags: [越南, 法国, 越南国民党, 兵变]
+wikidata: Q3041786
+sources:
+  - { title: "Wikipedia: Yên Bái mutiny", url: "https://en.wikipedia.org/wiki/Y%C3%AAn_B%C3%A1i_mutiny" }

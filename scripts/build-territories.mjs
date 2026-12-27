@@ -1,4 +1,4 @@
-// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas、ryukyu）
+// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas、ryukyu、vietnam）
 //
 // 数据来源：historical-basemaps（https://github.com/aourednik/historical-basemaps，GPL-3.0），
 // 固定在下面的提交版本。
@@ -11,6 +11,8 @@
 // - 美洲：各国轮廓取自 1880/1900 年快照；新法兰西、路易斯安那、十三殖民地、美国的扩张步骤、
 //   易洛魁与科曼奇的范围是手绘的；殖民帝国的颜色表示主张的范围，远大于实际控制。
 // - 琉球：只借用海岸线（与那国岛为手绘）；三山的分界、各岛归入王国的先后和萨摩藩的范围都是手绘的。
+// - 越南：借用 1815 年快照中越南、柬埔寨的轮廓和前 200 年的南越；历代南界（横山、海云岭、虬蒙岭等）、
+//   南北朝与郑阮的分界、中部高地和西北山地的范围都是手绘的。
 // 结果只是示意，不是精确疆域。
 //
 // 用法：node scripts/build-territories.mjs        （下载的快照缓存在 .cache/historical-basemaps/）
@@ -588,6 +590,108 @@ async function ryukyuRegimes() {
   ];
 }
 
+// ---------- 越南 ----------
+const VN = {
+  auLac: '#a89a7a', nanyue: '#5b8f7b', china: '#c98f4a', viet: '#c0504d', ho: '#a86a3d', mac: '#8a6bb0', trinh: '#c0504d', nguyen: '#4f7fbf',
+  tayson: '#d4a536', cham: '#3e9bb3', khmer: '#7fa64a', hill: '#b3ad9b', france: '#6f7fa0', japan: '#7a5c8a', drv: '#c0504d',
+};
+// 纬度带：越南的南界沿海岸一段一段推进，用关隘的纬度作近似分界
+const vBand = (lat0, lat1) => box(101, lat0, 110.5, lat1);
+// 中部高地（各高地民族的地区，阮朝以前很少直接统治）与西北山地（傣族等首领的地区）
+const VN_HIGHLANDS = poly([[106.0, 16.0], [107.2, 16.0], [107.9, 15.3], [108.55, 14.4], [108.7, 13.3], [108.55, 12.3], [108.2, 11.6], [107.3, 11.75], [106.6, 12.2], [106.0, 13.0]]);
+const VN_NORTHWEST = poly([[105.2, 23.6], [104.6, 22.6], [104.9, 21.6], [105.0, 20.9], [104.6, 20.2], [103.5, 19.2], [101, 19.2], [101, 23.6]]);
+
+async function vietnamRegimes() {
+  const annam = await shape(1815, 'Annam');
+  const cochin = await shape(1815, 'Cochin China');
+  const cambodia = await shape(1815, 'Cambodia');
+  const all = union(annam, cochin);
+  const highlands = and(all, VN_HIGHLANDS);
+  const northwest = and(all, VN_NORTHWEST);
+  const low = minus(all, highlands, northwest); // 平原与沿海
+  const north = and(low, vBand(18.0, 24)); // 横山以北
+  const quang1 = and(low, vBand(16.9, 18.0)); // 广平、广治北部：1069 年取得
+  const quang2 = and(low, vBand(16.2, 16.9)); // 顺化一带：1306 年取得
+  const center = and(low, vBand(13.65, 16.2)); // 海云岭到虬蒙岭：1471 年
+  const phuYen = and(low, vBand(12.85, 13.65)); // 富安：1611 年
+  const khanhHoa = and(low, box(107.6, 11.8, 110.5, 12.85)); // 庆和：1653 年
+  const south = and(low, union(vBand(8, 11.8), box(101, 11.8, 107.6, 12.85)));
+  const panduranga = and(south, box(107.6, 10, 110, 11.8)); // 宾童龙：1832 年
+  const giaDinh = and(south, poly([[105.9, 10.35], [106.9, 10.15], [107.6, 10.15], [107.6, 12.85], [105.4, 12.85], [105.4, 11.0]])); // 嘉定、边和、定祥
+  const mekong = minus(south, panduranga, giaDinh); // 湄公河三角洲西部
+  const nanyueNorth = minus(await shape('bc200', 'Nan-Yue'), all);
+  const macArea = and(north, vBand(20.15, 24));
+  const leArea = minus(north, macArea);
+  const trinhArea = union(north, and(quang1, vBand(17.7, 18.0)));
+  const lordsTop = union(and(quang1, vBand(16.9, 17.7)), quang2);
+  const R = (id, zh, hant, ja, en, from, to, color, g) => [id, zh, hant, ja, en, from, to, color, g];
+  const cham = (id, from, to, ...g) => R(id, '占婆', '占婆', 'チャンパ', 'Champa', from, to, VN.cham, union(...g));
+  const khmer = (id, from, to, ...g) => R(id, '高棉（柬埔寨）', '高棉（柬埔寨）', 'クメール（カンボジア）', 'Khmer (Cambodia)', from, to, VN.khmer, union(...g));
+  const daiViet = (id, from, to, ...g) => R(id, '大越', '大越', '大越', 'Đại Việt', from, to, VN.viet, union(...g));
+  const lords = (id, from, to, ...g) => R(id, '阮主（广南）', '阮主（廣南）', '阮氏（広南国）', 'Nguyễn lords', from, to, VN.nguyen, union(...g));
+  const hill = (id, from, to, g) => R(id, '高地各族', '高地各族', '高地の諸民族', 'Highland peoples', from, to, VN.hill, g);
+  const nw = (id, from, to, g) => R(id, '西北各族', '西北各族', '北西部の諸民族', 'Northwestern peoples', from, to, VN.hill, g);
+  const nguyen = (id, from, to, ...g) => R(id, '阮朝', '阮朝', '阮朝', 'Nguyễn dynasty', from, to, VN.nguyen, union(...g));
+  const colony = (id, from, to, ...g) => R(id, '南圻（法国殖民地）', '南圻（法國殖民地）', 'コーチシナ（仏領植民地）', 'French Cochinchina', from, to, '#4a5f8f', union(...g));
+  return [
+    R('au-lac', '瓯雒', '甌雒', '甌雒（オーラック）', 'Âu Lạc', -257, -179, VN.auLac, north),
+    R('nanyue-1', '南越', '南越', '南越', 'Nanyue', -204, -179, VN.nanyue, nanyueNorth),
+    R('nanyue-2', '南越', '南越', '南越', 'Nanyue', -179, -111, VN.nanyue, union(nanyueNorth, north, quang1)),
+    R('han-1', '汉朝（交趾等郡）', '漢朝（交趾等郡）', '漢（交趾などの郡）', 'Han (Jiaozhi and other commanderies)', -111, 192, VN.china, union(north, quang1, quang2)),
+    R('han-2', '汉朝（交州）', '漢朝（交州）', '漢（交州）', 'Han (Jiaozhou)', 192, 226, VN.china, north),
+    R('wu-chen', '吴、晋、南朝（交州）', '吳、晉、南朝（交州）', '呉・晋・南朝（交州）', 'Wu, Jin and Southern Dynasties (Jiaozhou)', 226, 544, VN.china, north),
+    R('van-xuan', '万春（前李朝）', '萬春（前李朝）', '万春（前李朝）', 'Vạn Xuân', 544, 602, VN.ho, north),
+    R('sui-tang', '隋、唐（安南）', '隋、唐（安南）', '隋・唐（安南）', 'Sui and Tang (Annan)', 602, 905, VN.china, north),
+    R('tinh-hai', '静海军（地方自治）', '靜海軍（地方自治）', '静海軍（地方の自立勢力）', 'Tĩnh Hải (autonomous)', 905, 939, VN.auLac, north),
+    R('ngo', '吴朝与十二使君', '吳朝與十二使君', '呉朝と十二使君', 'Ngô dynasty and the Twelve Warlords', 939, 968, VN.viet, north),
+    R('dai-co-viet', '大瞿越', '大瞿越', '大瞿越', 'Đại Cồ Việt', 968, 1054, VN.viet, north),
+    daiViet('dai-viet-1', 1054, 1069, north),
+    daiViet('dai-viet-2', 1069, 1306, north, quang1),
+    daiViet('dai-viet-3', 1306, 1400, north, quang1, quang2),
+    R('ho', '大虞（胡朝）', '大虞（胡朝）', '大虞（胡朝）', 'Đại Ngu (Hồ dynasty)', 1400, 1407, VN.ho, union(north, quang1, quang2)),
+    R('ming', '明朝（交趾）', '明朝（交趾）', '明（交趾）', 'Ming (Jiaozhi)', 1407, 1428, VN.china, union(north, quang1, quang2)),
+    daiViet('dai-viet-4', 1428, 1471, north, quang1, quang2),
+    daiViet('dai-viet-5', 1471, 1527, north, northwest, quang1, quang2, center),
+    R('mac', '莫朝', '莫朝', '莫朝', 'Mạc dynasty', 1527, 1592, VN.mac, union(macArea, northwest)),
+    R('le-south', '后黎朝（复国势力）', '後黎朝（復國勢力）', '後黎朝（復興勢力）', 'Lê loyalists', 1533, 1592, VN.viet, union(leArea, quang1, quang2, center)),
+    R('le-1592', '后黎朝', '後黎朝', '後黎朝', 'Lê dynasty', 1592, 1600, VN.viet, union(north, northwest, quang1, quang2, center)),
+    R('trinh', '郑主（后黎朝）', '鄭主（後黎朝）', '鄭氏（後黎朝）', 'Trịnh lords (Lê dynasty)', 1600, 1786, VN.trinh, union(trinhArea, northwest)),
+    lords('lords-1', 1600, 1611, lordsTop, center),
+    lords('lords-2', 1611, 1653, lordsTop, center, phuYen),
+    lords('lords-3', 1653, 1698, lordsTop, center, phuYen, khanhHoa),
+    lords('lords-4', 1698, 1757, lordsTop, center, phuYen, khanhHoa, giaDinh),
+    lords('lords-5', 1757, 1777, lordsTop, center, phuYen, khanhHoa, giaDinh, mekong),
+    R('tay-son-1', '西山朝', '西山朝', '西山朝', 'Tây Sơn', 1777, 1786, VN.tayson, union(lordsTop, center, phuYen, khanhHoa, giaDinh, mekong)),
+    R('tay-son-2', '西山朝', '西山朝', '西山朝', 'Tây Sơn', 1786, 1788, VN.tayson, union(trinhArea, northwest, lordsTop, center, phuYen, khanhHoa, giaDinh, mekong)),
+    R('tay-son-3', '西山朝', '西山朝', '西山朝', 'Tây Sơn', 1788, 1802, VN.tayson, union(trinhArea, northwest, lordsTop, center, phuYen, khanhHoa)),
+    R('nguyen-anh', '阮福映（嘉定）', '阮福映（嘉定）', '阮福暎（嘉定）', 'Nguyễn Ánh (Gia Định)', 1788, 1802, VN.nguyen, union(giaDinh, mekong)),
+    nguyen('nguyen-1', 1802, 1832, minus(all, highlands, panduranga)),
+    nguyen('nguyen-2', 1832, 1862, minus(all, highlands)),
+    nguyen('nguyen-3', 1862, 1867, minus(all, highlands, giaDinh)),
+    nguyen('nguyen-4', 1867, 1883, minus(all, highlands, giaDinh, mekong)),
+    R('linyi', '林邑', '林邑', '林邑', 'Linyi', 192, 600, VN.cham, union(quang1, quang2, center)),
+    cham('champa-1', 600, 1069, quang1, quang2, center, phuYen, khanhHoa, panduranga),
+    cham('champa-2', 1069, 1306, quang2, center, phuYen, khanhHoa, panduranga),
+    cham('champa-3', 1306, 1471, center, phuYen, khanhHoa, panduranga),
+    cham('champa-4', 1471, 1611, phuYen, khanhHoa, panduranga),
+    cham('champa-5', 1611, 1653, khanhHoa, panduranga),
+    cham('champa-6', 1653, 1832, panduranga),
+    R('funan', '扶南', '扶南', '扶南', 'Funan', 100, 627, VN.auLac, union(cambodia, giaDinh, mekong)),
+    khmer('khmer-1', 627, 1698, cambodia, giaDinh, mekong),
+    khmer('khmer-2', 1698, 1757, cambodia, mekong),
+    khmer('khmer-3', 1757, 1863, cambodia),
+    nw('northwest', -111, 1471, northwest),
+    hill('highlands', -111, 1893, highlands),
+    colony('cochin-1', 1862, 1867, giaDinh),
+    colony('cochin-2', 1867, 1940, giaDinh, mekong),
+    R('protectorate-1', '中圻、北圻（法国保护国）', '中圻、北圻（法國保護國）', 'アンナン・トンキン（仏保護国）', 'Annam and Tonkin (French protectorates)', 1883, 1893, VN.france, minus(all, highlands, giaDinh, mekong)),
+    R('protectorate-2', '中圻、北圻（法国保护国）', '中圻、北圻（法國保護國）', 'アンナン・トンキン（仏保護国）', 'Annam and Tonkin (French protectorates)', 1893, 1940, VN.france, minus(all, giaDinh, mekong)),
+    R('cambodia-fr', '柬埔寨（法国保护国）', '柬埔寨（法國保護國）', 'カンボジア（仏保護国）', 'Cambodia (French protectorate)', 1863, 1940, '#8f9a7a', cambodia),
+    R('japan', '法属印度支那（日军进驻）', '法屬印度支那（日軍進駐）', '仏領インドシナ（日本軍進駐）', 'French Indochina under Japanese occupation', 1940, 1945, VN.japan, union(all, cambodia)),
+    R('drv', '越南（宣布独立）', '越南（宣布獨立）', 'ベトナム（独立宣言）', 'Vietnam (independence declared)', 1945, 1946, VN.drv, all),
+  ];
+}
+
 // ---------- 简化与标注点 ----------
 function ringArea(r) {
   let a = 0;
@@ -700,6 +804,15 @@ const LAYERS = [
     tol: 0.004,
     minArea: 0.0003,
     note: 'only coastlines taken from the source (Yonaguni drawn by hand; many small islands missing); the Three Kingdoms divisions, the order in which islands joined the kingdom and the Satsuma area drawn by hand',
+  },
+  {
+    name: 'vietnam',
+    regimes: vietnamRegimes,
+    view: [[101.4, 8.2], [110.2, 23.6]],
+    labelSize: 12,
+    tol: 0.02,
+    minArea: 0.01,
+    note: 'outlines of Vietnam, Cambodia and Nanyue taken from the source; the successive southern borders, the Mạc–Lê and Trịnh–Nguyễn lines, the Central Highlands and the northwest drawn by hand',
   },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });

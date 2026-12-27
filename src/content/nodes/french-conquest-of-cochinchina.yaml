@@ -1,0 +1,17 @@
+kind: event
+title: { zh: 法国占领南圻, en: French conquest of Cochinchina }
+start: "1858-09"
+end: "1867"
+location: { name: 西贡, lat: 10.78, lng: 106.7 }
+summary: >-
+  1858 年 9 月，法国和西班牙以传教士遇害为由，联合进攻岘港，次年转攻西贡。1862 年阮朝签订《西贡条约》，割让南部三省；1867 年法国又占领西部三省，南部六省全部成为法国殖民地。
+significance: 南部是阮朝的粮仓，也是王朝起家的地方。失去这里，既动摇了财政，也让法国有了继续北上的基地。
+keyFacts:
+  - 1858 年 9 月法西联军占领岘港
+  - 1859 年攻占西贡
+  - 1862 年割让嘉定、定祥、边和三省
+  - 1867 年法军占领永隆、安江、河仙三省
+tags: [越南, 法国, 殖民, 西贡]
+wikidata: Q2935371
+sources:
+  - { title: "Wikipedia: Cochinchina campaign", url: "https://en.wikipedia.org/wiki/Cochinchina_campaign" }

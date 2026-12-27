@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 李朝迁都升龙, en: Lý dynasty moves the capital to Thăng Long }
+start: "1010"
+location: { name: 升龙（今河内）, lat: 21.04, lng: 105.84 }
+summary: >-
+  1009 年李公蕴建立李朝，次年把都城从多山的华闾迁到红河平原上的大罗城，改名升龙，即今天的河内。李朝延续到 1225 年，国号从 1054 年起称大越。
+significance: 从山间要塞迁到平原中心，说明新王朝要靠农业、税收和官僚来治理，而不只是防守。河内由此成为越南最重要的政治中心。
+keyFacts:
+  - 1010 年李太祖发布《迁都诏》，迁都升龙
+  - 1070 年修建文庙，1075 年首次举行科举考试
+  - 升龙皇城遗址 2010 年列入世界遗产
+tags: [越南, 李朝, 都城, 河内]
+sources:
+  - { title: "Wikipedia: Lý dynasty", url: "https://en.wikipedia.org/wiki/L%C3%BD_dynasty" }
+  - { title: "Wikipedia: Imperial Citadel of Thăng Long", url: "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long" }
