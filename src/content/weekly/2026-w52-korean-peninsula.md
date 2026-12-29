@@ -60,7 +60,7 @@ chains:
     analysis: >-
       1972 年的共同声明确立了统一三原则，1991 年的基本协议书把南北关系定为"迈向统一的特殊关系"，
       2000 年和 2018 年的首脑会谈把和解推向高点。但每一次进展都受制于大国关系和美朝谈判，
-      2019 年后和解迅速瓦解。2023 年底朝鲜宣布"两个敌对国家"，否定的正是这五十年来南北共同维持的"特殊关系"定位。
+      2019 年后和解迅速瓦解。2023 年底朝鲜宣布"两个敌对国家"，否定的正是 1991 年确立的"特殊关系"定位，以及 1972 年以来双方共同宣示的统一目标。
   - title: 从无核化谈判到拥核外交
     nodes: [north-korea-first-nuclear-test, singapore-summit-2018, hanoi-summit-2019, russia-dprk-treaty-2024, xi-visit-pyongyang-2026, kim-state-visit-china-2026]
     analysis: >-

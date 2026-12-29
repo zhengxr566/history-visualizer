@@ -33,7 +33,7 @@ chains:
   - title: 运河中断的历史回响
     nodes: [aswan-dam-funding-withdrawal, suez-canal-nationalization, suez-crisis, suez-canal-closure-1967, red-sea-crisis]
     analysis: >-
-      冷战中的一次撤资，引出了运河国有化和苏伊士危机，也让运河第一次因战争关闭。1967 年，运河再次关闭，而且一关就是八年。
+      冷战中的一次撤资，引出了运河国有化和苏伊士危机，也让运河第一次因战争长期关闭。1967 年，运河再次关闭，而且一关就是八年。
       这些先例说明，运河的通畅从来取决于周边的安全局势，而非条约本身。2023 年的不同在于：运河本身完好开放，
       威胁来自千里之外的南大门，造成中断的也不是国家，而是一支非国家武装。
 perspectives:
