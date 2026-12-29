@@ -18,11 +18,11 @@ export interface Issue {
 
 let cache: Promise<Record<Lang, Issue[]>> | undefined;
 
-/** 已发布的每周专题，最新的在前。开发模式下也显示草稿。日语只列出已翻译的专题。 */
+/** 已发布的专题，最新的在前。开发模式下也显示草稿。日语只列出已翻译的专题。 */
 export async function getWeeklies(lang: Lang = 'zh'): Promise<Issue[]> {
   cache ??= (async () => {
     const all = await getCollection('weekly', ({ data }) => import.meta.env.DEV || !data.draft);
-    all.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+    all.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime() || (a.id < b.id ? 1 : -1)); // 同一天发布的按文件名排序
     const jaEntries = await getCollection('jaWeekly');
     const ja = new Map(jaEntries.map((e) => [e.id, e]));
     const ids = new Set((await getCollection('weekly')).map((e) => e.id));

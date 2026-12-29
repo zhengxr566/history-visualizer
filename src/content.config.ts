@@ -72,13 +72,14 @@ const relations = defineCollection({
   }),
 });
 
-/** 每周专题：Markdown 正文 + 头部元数据 */
+/** 专题：Markdown 正文 + 头部元数据 */
 const weekly = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/weekly' }),
   schema: z.object({
     title: z.string(),
     headline: z.string(),
-    publishDate: z.coerce.date(),
+    /** 实际发布日期，不能写未来的日期（留一天余量，避免构建服务器的时区差异） */
+    publishDate: z.coerce.date().refine((d) => d.getTime() <= Date.now() + 86400000, { message: 'publishDate 不能晚于今天' }),
     summary: z.string(),
     focus: z.string(),
     nodes: z.array(z.string()).min(1),
