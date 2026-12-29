@@ -1,0 +1,24 @@
+kind: concept
+title: { zh: 修会与西班牙殖民统治, en: Friars and Spanish colonial rule }
+start: "1565"
+end: "1898"
+summary: >-
+  西班牙人在菲律宾人数很少，地方统治主要依靠奥斯定会、方济各会、耶稣会和道明会等修会。修士主持教区、学习当地语言、监督征税与劳役，也拥有大片土地。低地居民多数改信天主教。
+significance: 修会使西班牙得以用很少的军队统治三百多年，但教区权力与庄园土地日益集中，也让修士成为 19 世纪民族运动的首要批评对象。
+background: |-
+  征服初期，西班牙把各地居民分配给有功的征服者，由他们收取贡赋，并负责保护和传教，称为"监护征赋制"。居民还须承担造船、伐木等劳役。早期的教会人士曾公开批评征服者的暴行。
+
+  修会把分散的居民集中到以教堂和广场为中心的城镇。他们用当地语言传教，而不是普及西班牙语，因此群岛的语言得以保存，会西班牙语的人始终是少数。
+
+  本地出身的教区神父长期受到排挤，与修会争夺教区。这场教会内部的矛盾，后来演变为"谁是菲律宾人"的政治问题。
+keyFacts:
+  - 1568 年王室准许在菲律宾实行监护征赋制
+  - 低地居民大多改信天主教，南部穆斯林和北部山地居民除外
+  - 1863 年才建立公立学校制度
+  - 美国统治初期以约 750 万美元购买修会土地
+tags: [菲律宾, 西班牙, 天主教, 修会, 土地]
+wikidata: Q7573215
+sources:
+  - { title: "Wikipedia: Friars in Spanish Philippines", url: "https://en.wikipedia.org/wiki/Friars_in_Spanish_Philippines" }
+  - { title: "Wikipedia: History of the Philippines (1565–1898)", url: "https://en.wikipedia.org/wiki/History_of_the_Philippines_(1565%E2%80%931898)" }
+  - { title: "Wikipedia: Insular Government of the Philippine Islands", url: "https://en.wikipedia.org/wiki/Insular_Government_of_the_Philippine_Islands" }

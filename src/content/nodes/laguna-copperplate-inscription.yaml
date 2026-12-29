@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 拉古纳铜版铭文, en: Laguna Copperplate Inscription }
+start: "0900"
+location: { name: 拉古纳省伦班, lat: 14.30, lng: 121.46 }
+summary: >-
+  1987 年在拉古纳湖畔出土的铜版文书，纪年相当于公元 900 年，是菲律宾现存最早的有纪年文献。内容是免除一家人的黄金债务，主要用古马来语和爪哇的卡维文字写成，学者一般认为其中提到了汤都。
+significance: 它说明在西班牙人到来六百多年前，马尼拉湾一带就已经有懂得书写、使用法律文书的社会，并与爪哇、马来世界往来。
+keyFacts:
+  - 纪年为塞种历 822 年，相当于公元 900 年
+  - 免除的债务是 1 卡蒂又 8 苏瓦尔纳黄金，因换算方法不同，约合 865 至 926 克
+  - 1987 年由疏浚河口的工人发现
+tags: [菲律宾, 汤都, 文字, 考古]
+wikidata: Q1463293
+sources:
+  - { title: "Wikipedia: Laguna Copperplate Inscription", url: "https://en.wikipedia.org/wiki/Laguna_Copperplate_Inscription" }

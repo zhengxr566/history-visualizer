@@ -1,0 +1,24 @@
+kind: organization
+title: { zh: 美国统治菲律宾, en: Insular Government of the Philippine Islands }
+start: "1901"
+end: "1935"
+location: { name: 马尼拉, lat: 14.583, lng: 120.98 }
+summary: >-
+  1901 年塔夫脱出任首任民政总督，建立文官政府。美国推行以英语授课的公立学校，1907 年设立民选的菲律宾议会，1916 年的《琼斯法》承诺在稳定的政府建立后给予独立。经济上，菲律宾与美国实行自由贸易，更加依赖出口。
+significance: 美国自称是"教导自治"的殖民者，普及了教育和选举，却让地主家族通过选举掌握了政治权力，土地问题被留给了后来的共和国。
+background: |-
+  1901 年 8 月，数百名美国教师乘"托马斯号"抵达马尼拉，后来被称为"托马斯教师"。英语取代西班牙语，成为学校和政府的语言，也成为各岛精英之间的共同语言。
+
+  1907 年的议会选举只有少数有财产、受过教育的男子可以投票，当选者多是地方望族。他们一面争取独立，一面与美国官员合作，形成了延续至今的政治家族格局。
+
+  1909 年起的免税贸易使糖、椰子和麻大量销往美国。地主获利，佃农却更加贫困，20 世纪 30 年代中吕宋多次发生农民骚动。
+keyFacts:
+  - 1901 年 7 月 4 日塔夫脱出任民政总督
+  - 1907 年民选的菲律宾议会成立
+  - 1916 年《琼斯法》承诺将来独立
+  - 1909 年美国关税法使两地基本实行自由贸易
+tags: [菲律宾, 美国, 殖民, 英语教育, 选举]
+wikidata: Q6042084
+sources:
+  - { title: "Wikipedia: Insular Government of the Philippine Islands", url: "https://en.wikipedia.org/wiki/Insular_Government_of_the_Philippine_Islands" }
+  - { title: "Wikipedia: Thomasites", url: "https://en.wikipedia.org/wiki/Thomasites" }

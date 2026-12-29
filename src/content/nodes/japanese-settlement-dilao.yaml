@@ -1,0 +1,15 @@
+kind: place
+title: { zh: 马尼拉日本人町（迪劳）, en: Japanese settlement of Dilao }
+start: "1593"
+location: { name: 马尼拉帕科, lat: 14.578, lng: 120.995 }
+summary: >-
+  16 世纪末到 17 世纪，日本商人、浪人和天主教徒聚居在马尼拉城外的迪劳，即今天的帕科一带。1614 年被德川幕府驱逐的基督徒大名高山右近也来到马尼拉，不久后病逝。日本锁国后，社区逐渐融入当地。
+significance: 迪劳把日本的朱印船贸易、禁教政策与马尼拉联系在一起，显示近世初期的日本曾深度参与南海世界。
+keyFacts:
+  - 高山右近 1614 年被逐出日本，来到马尼拉
+  - 17 世纪马尼拉、伊罗戈等地有日本人居住
+  - 1630 年代日本禁止国民出海后，社区失去新来者
+tags: [菲律宾, 日本, 日本人町, 高山右近, 天主教, 朱印船]
+sources:
+  - { title: "Wikipedia: Japanese in the Philippines", url: "https://en.wikipedia.org/wiki/Japanese_in_the_Philippines" }
+  - { title: "Wikipedia: Takayama Ukon", url: "https://en.wikipedia.org/wiki/Takayama_Ukon" }

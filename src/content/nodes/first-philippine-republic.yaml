@@ -1,0 +1,17 @@
+kind: organization
+title: { zh: 菲律宾第一共和国, en: First Philippine Republic }
+start: "1898-06-12"
+end: "1901-03-23"
+location: { name: 马洛洛斯, lat: 14.8433, lng: 120.8114 }
+summary: >-
+  1898 年 6 月 12 日，阿奎纳多在甲米地宣布菲律宾独立。1899 年 1 月，《马洛洛斯宪法》公布，共和国正式成立，阿奎纳多任总统。各国都没有承认它。1901 年 3 月阿奎纳多被美军俘虏，共和国瓦解。
+significance: 它有宪法、议会和军队，常被称为亚洲第一个立宪共和国。它的失败，说明民族国家能否成立，不只取决于内部的准备，也取决于列强是否承认。
+keyFacts:
+  - 1898 年 6 月 12 日宣布独立，如今这一天是菲律宾独立日
+  - 1899 年 1 月 23 日共和国在马洛洛斯成立
+  - 1901 年 3 月 23 日阿奎纳多被俘
+tags: [菲律宾, 独立, 共和国, 阿奎纳多, 宪法]
+wikidata: Q1361989
+sources:
+  - { title: "Wikipedia: First Philippine Republic", url: "https://en.wikipedia.org/wiki/First_Philippine_Republic" }
+  - { title: "Wikipedia: Philippine Declaration of Independence", url: "https://en.wikipedia.org/wiki/Philippine_Declaration_of_Independence" }

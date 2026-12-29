@@ -1,0 +1,19 @@
+kind: concept
+title: { zh: 南岛语族迁入菲律宾, en: Austronesian settlement of the Philippines }
+start: "-2200"
+location: { name: 巴丹群岛, lat: 20.45, lng: 121.97 }
+summary: >-
+  约公元前 2200 年，说南岛语言的人群从台湾渡海到巴丹群岛和吕宋北部，之后向南扩散到整个群岛和东南亚海域。在此之前，群岛上早已有人类居住。今天菲律宾的绝大多数语言都属于南岛语系。
+significance: 这次迁徙让菲律宾从一开始就属于海洋世界。各岛之间以船相连，却没有形成统一的国家，这一格局影响了后来的历史。
+background: |-
+  吕宋北部卡亚俄洞出土过约 6.7 万年前的人类化石，被命名为吕宋人，属于已经灭绝的人种。现代人到来后，群岛上长期住着以狩猎采集为生的人群，今天被称为尼格利陀人的族群一般被视为他们的后裔。
+
+  "出台湾说"认为，南岛语族带着农业、陶器和航海技术由台湾南下。语言学、考古学和遗传学的证据大体支持这一看法，但迁徙的路线、次数和各地人群混合的过程仍有讨论。
+keyFacts:
+  - 约公元前 2200 年，南岛语族由台湾到达巴丹群岛和吕宋北部
+  - 卡亚俄洞的吕宋人化石距今约 6.7 万年
+  - 主流的"出台湾说"以语言学证据为起点，后来得到遗传学研究支持
+tags: [菲律宾, 南岛语族, 史前, 迁徙]
+sources:
+  - { title: "Wikipedia: Prehistory of the Philippines", url: "https://en.wikipedia.org/wiki/Prehistory_of_the_Philippines" }
+  - { title: "Wikipedia: Austronesian peoples", url: "https://en.wikipedia.org/wiki/Austronesian_peoples" }

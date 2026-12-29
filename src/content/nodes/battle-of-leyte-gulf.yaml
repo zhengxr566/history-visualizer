@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 莱特湾海战, en: Battle of Leyte Gulf }
+start: "1944-10-23"
+end: "1944-10-26"
+location: { name: 莱特湾, lat: 10.37, lng: 125.355 }
+summary: >-
+  1944 年 10 月 20 日，麦克阿瑟率美军在莱特岛登陆。日本海军几乎倾尽全力反击，23 日至 26 日与美军交战，损失惨重，从此无力再组织大规模海上作战。日军在这次战役中首次有组织地使用"神风"自杀攻击。
+significance: 按许多标准，这是历史上规模最大的海战。日本失去菲律宾附近的制海权，来自东南亚的石油运输也随之断绝。
+keyFacts:
+  - 1944 年 10 月 20 日美军在莱特岛登陆
+  - 参战海军人员超过 20 万
+  - 日军首次有组织地实施神风攻击
+tags: [菲律宾, 日本, 美国, 海战, 神风特攻队, 第二次世界大战]
+wikidata: Q308999
+sources:
+  - { title: "Wikipedia: Battle of Leyte Gulf", url: "https://en.wikipedia.org/wiki/Battle_of_Leyte_Gulf" }

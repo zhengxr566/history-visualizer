@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 林凤攻打马尼拉, en: Limahong's attack on Manila }
+start: "1574-11-29"
+end: "1575"
+location: { name: 马尼拉湾巴拉尼亚克, lat: 14.50, lng: 120.98 }
+summary: >-
+  1574 年 11 月，被明朝追捕的海商兼海盗林凤（林阿凤）率六七十艘船攻打刚建立不久的马尼拉，船队中也有日本人。西班牙守军和当地盟友将其击退，林凤转往邦阿西楠筑寨，次年被围后突围逃走。
+significance: 这是西班牙人在东亚遇到的第一次重大威胁，也意外促成了他们与明朝官方的首次往来。
+keyFacts:
+  - 船队约 60 至 72 艘，除士兵和水手外还载有约 1500 名移民
+  - 西班牙指挥官戈伊蒂在战斗中被杀
+  - 1575 年福建官员来到马尼拉，两名教士随后获准前往福建
+tags: [菲律宾, 林凤, 倭寇, 明朝, 马尼拉]
+wikidata: Q15197330
+sources:
+  - { title: "Wikipedia: Battle of Manila (1574)", url: "https://en.wikipedia.org/wiki/Battle_of_Manila_(1574)" }

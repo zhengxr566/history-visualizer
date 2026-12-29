@@ -1,4 +1,4 @@
-// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas、ryukyu、vietnam）
+// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas、ryukyu、vietnam、philippines）
 //
 // 数据来源：historical-basemaps（https://github.com/aourednik/historical-basemaps，GPL-3.0），
 // 固定在下面的提交版本。
@@ -13,6 +13,8 @@
 // - 琉球：只借用海岸线（与那国岛为手绘）；三山的分界、各岛归入王国的先后和萨摩藩的范围都是手绘的。
 // - 越南：借用 1815 年快照中越南、柬埔寨的轮廓和前 200 年的南越；历代南界（横山、海云岭、虬蒙岭等）、
 //   南北朝与郑阮的分界、中部高地和西北山地的范围都是手绘的。
+// - 菲律宾：借用 1900 年快照中吕宋、棉兰老等八个岛的轮廓；宿务、莱特、保和、马斯巴特和苏禄群岛原数据没有，为手绘。
+//   各时期的控制范围（山地、苏丹国、西班牙的沿海据点等）都是手绘的。
 // 结果只是示意，不是精确疆域。
 //
 // 用法：node scripts/build-territories.mjs        （下载的快照缓存在 .cache/historical-basemaps/）
@@ -692,6 +694,90 @@ async function vietnamRegimes() {
   ];
 }
 
+// ---------- 菲律宾 ----------
+const PH = {
+  early: '#a89a7a', luzon: '#c98f4a', visaya: '#d4a536', butuan: '#8a7a3f', sulu: '#3e9bb3', magui: '#5b8f7b', hill: '#b3ad9b',
+  spain: '#c0504d', britain: '#8a6bb0', republic: '#4f7fbf', us: '#6f7fa0', commonwealth: '#5f8fc0', japan: '#7a5c8a',
+};
+// 原数据没有的岛屿（近似轮廓）
+const PH_CEBU = poly([[123.35, 9.45], [123.45, 9.45], [123.68, 10.0], [123.95, 10.28], [124.05, 10.6], [124.05, 11.25], [123.93, 11.2], [123.8, 10.6], [123.6, 10.3], [123.38, 9.95]]);
+const PH_BOHOL = poly([[123.8, 9.7], [124.0, 9.6], [124.4, 9.65], [124.6, 9.85], [124.55, 10.05], [124.3, 10.15], [124.0, 10.05], [123.85, 9.9]]);
+const PH_LEYTE = poly([[124.4, 10.95], [124.4, 11.35], [124.55, 11.55], [124.85, 11.45], [125.02, 11.2], [125.02, 10.75], [125.2, 10.3], [125.15, 10.1], [124.98, 10.05], [124.8, 10.2], [124.78, 10.75]]);
+const PH_MASBATE = poly([[123.2, 12.55], [123.35, 12.45], [123.75, 12.2], [124.05, 11.85], [123.95, 11.8], [123.65, 12.0], [123.3, 11.95], [123.25, 12.1], [123.5, 12.2], [123.15, 12.45]]);
+const PH_SULU_ISLES = [
+  [[121.85, 6.6], [121.95, 6.72], [122.2, 6.7], [122.3, 6.55], [122.15, 6.4], [121.9, 6.42]], // 巴西兰
+  [[120.88, 5.95], [120.95, 6.07], [121.2, 6.07], [121.42, 6.0], [121.3, 5.9], [121.05, 5.87]], // 霍洛
+  [[119.8, 5.1], [119.9, 5.25], [120.15, 5.22], [120.22, 5.12], [120.0, 5.05]], // 塔威塔威
+].map(poly);
+
+async function philippinesRegimes() {
+  const base = and(await shape(1900, 'Philippines'), box(116, 4.5, 127, 21));
+  const suluIsles = union(...PH_SULU_ISLES);
+  const extra = [PH_CEBU, PH_BOHOL, PH_LEYTE, PH_MASBATE];
+  const all = union(base, suluIsles, ...extra);
+  const palawan = and(base, poly([[116.5, 8.0], [116.5, 9.6], [118.6, 11.6], [120.0, 11.6], [120.0, 10.4], [118.8, 9.2], [117.6, 8.0]]));
+  const palawanNorth = and(palawan, box(116, 10.1, 121, 12));
+  const palawanSouth = minus(palawan, palawanNorth);
+  const luzonAll = and(minus(base, palawan), box(119, 12.05, 124.25, 19)); // 吕宋与民都洛（萨马岛西北角之外）
+  const cordillera = and(luzonAll, poly([[120.55, 16.2], [120.95, 16.1], [121.3, 16.6], [121.45, 17.3], [121.35, 18.1], [120.95, 18.25], [120.75, 17.6], [120.6, 16.9]]));
+  const luzon = minus(luzonAll, cordillera);
+  const mindanao = and(base, box(121.5, 5, 127, 9.9));
+  const negrosTail = and(mindanao, box(121.5, 9.0, 123.4, 9.9)); // 内格罗斯岛南端也落在这个范围
+  const mind = minus(mindanao, negrosTail);
+  const visayas = minus(union(base, ...extra), palawan, luzonAll, mind);
+  const north = and(mind, poly([[123.2, 8.75], [123.6, 8.15], [124.0, 8.1], [124.7, 8.3], [125.2, 8.55], [125.6, 8.3], [125.95, 8.0], [126.1, 7.6], [127, 7.6], [127, 10], [123.2, 10]]));
+  const butuan = and(north, box(125.1, 8.0, 127, 10));
+  const zamboanga = and(mind, box(121.5, 6.5, 122.45, 7.5));
+  const davao = minus(and(mind, box(125.25, 5.2, 127, 7.6)), north);
+  const magui = minus(and(mind, poly([[122.45, 5], [122.45, 7.9], [123.5, 7.9], [124.0, 7.6], [124.8, 7.5], [125.0, 6.9], [125.25, 6.4], [125.25, 5]])), north);
+  const interior = minus(mind, north, zamboanga, davao, magui);
+  const manila = and(luzon, box(120.6, 14.2, 121.15, 14.85));
+  const moroSouth = union(zamboanga, suluIsles, palawanSouth);
+  const R = (id, zh, hant, ja, en, from, to, color, ...g) => [id, zh, hant, ja, en, from, to, color, union(...g)];
+  const spain = (id, from, to, ...g) => R(id, '西班牙属菲律宾', '西班牙屬菲律賓', 'スペイン領フィリピン', 'Spanish Philippines', from, to, PH.spain, ...g);
+  const lumad = (id, from, to, ...g) => R(id, '棉兰老内陆各族', '民答那峨內陸各族', 'ミンダナオ内陸の諸民族', 'Peoples of inland Mindanao', from, to, PH.hill, ...g);
+  const sulu = (id, from, to, ...g) => R(id, '苏禄苏丹国', '蘇祿蘇丹國', 'スールー王国', 'Sultanate of Sulu', from, to, PH.sulu, ...g);
+  return [
+    R('early', '南岛语族各社群', '南島語族各社群', 'オーストロネシア系の諸社会', 'Austronesian-speaking communities', -2200, 900, PH.early, all),
+    R('luzon-polities', '吕宋各政权（汤都、马尼拉等）', '呂宋各政權（湯都、馬尼拉等）', 'ルソンの諸政権（トンド、マニラなど）', 'Luzon polities (Tondo, Maynila and others)', 900, 1571, PH.luzon, luzon),
+    R('visayan-polities', '米沙鄢各政权（宿务等）', '維薩亞斯各政權（宿霧等）', 'ビサヤの諸政権（セブなど）', 'Visayan polities (Cebu and others)', 900, 1565, PH.visaya, visayas),
+    R('butuan', '蒲端', '蒲端', 'ブトゥアン', 'Butuan', 1001, 1609, PH.butuan, butuan),
+    lumad('mindanao-1', 900, 1001, mind),
+    lumad('mindanao-2', 1001, 1520, minus(mind, butuan)),
+    lumad('mindanao-3', 1520, 1609, minus(mind, butuan, magui)),
+    lumad('mindanao-4', 1609, 1848, interior, davao),
+    lumad('mindanao-5', 1848, 1901, interior),
+    R('south-early', '苏禄与巴拉望各社群', '蘇祿與巴拉望各社群', 'スールーとパラワンの諸社会', 'Communities of Sulu and Palawan', 900, 1457, PH.early, suluIsles, palawan),
+    sulu('sulu-1', 1457, 1622, suluIsles, zamboanga, palawan),
+    sulu('sulu-2', 1622, 1635, suluIsles, zamboanga, palawanSouth),
+    sulu('sulu-3', 1635, 1663, suluIsles, palawanSouth),
+    sulu('sulu-4', 1663, 1718, suluIsles, zamboanga, palawanSouth),
+    sulu('sulu-5', 1718, 1878, suluIsles, palawanSouth),
+    R('maguindanao', '马京达瑙苏丹国', '馬京達瑙蘇丹國', 'マギンダナオ王国', 'Sultanate of Maguindanao', 1520, 1888, PH.magui, magui),
+    R('cordillera', '科迪勒拉山地各族', '科迪勒拉山地各族', 'コルディリェーラの諸民族', 'Cordillera peoples', 900, 1901, PH.hill, cordillera),
+    spain('spain-1', 1565, 1571, visayas),
+    spain('spain-2', 1571, 1609, visayas, luzon),
+    spain('spain-3', 1609, 1622, visayas, luzon, north),
+    spain('spain-4', 1622, 1635, visayas, luzon, north, palawanNorth),
+    spain('spain-5', 1635, 1663, visayas, luzon, north, palawanNorth, zamboanga),
+    spain('spain-6', 1663, 1718, visayas, luzon, north, palawanNorth),
+    spain('spain-7', 1718, 1762, visayas, luzon, north, palawanNorth, zamboanga),
+    spain('spain-8', 1762, 1764, visayas, minus(luzon, manila), north, palawanNorth, zamboanga),
+    R('britain', '英国占领区（马尼拉）', '英國佔領區（馬尼拉）', 'イギリス占領地（マニラ）', 'British-occupied Manila', 1762, 1764, PH.britain, manila),
+    spain('spain-9', 1764, 1848, visayas, luzon, north, palawanNorth, zamboanga),
+    spain('spain-10', 1848, 1878, visayas, luzon, north, palawanNorth, zamboanga, davao),
+    spain('spain-11', 1878, 1888, visayas, luzon, north, palawan, zamboanga, davao, suluIsles),
+    spain('spain-12', 1888, 1898, visayas, luzon, north, palawan, zamboanga, davao, suluIsles, magui),
+    R('republic-1898', '菲律宾第一共和国', '菲律賓第一共和國', 'フィリピン第一共和国', 'First Philippine Republic', 1898, 1901, PH.republic, minus(luzon, manila), visayas, north),
+    R('us-manila', '美国占领区', '美國佔領區', 'アメリカ占領地', 'US-occupied areas', 1898, 1901, PH.us, manila, moroSouth, palawanNorth, davao, magui),
+    R('us', '美国属地', '美國屬地', 'アメリカ領', 'US territory', 1901, 1935, PH.us, all),
+    R('commonwealth-1', '菲律宾自治邦（美国属地）', '菲律賓自治邦（美國屬地）', 'フィリピン・コモンウェルス（米領）', 'Commonwealth of the Philippines', 1935, 1942, PH.commonwealth, all),
+    R('japan', '日本占领', '日本佔領', '日本軍の占領', 'Japanese occupation', 1942, 1945, PH.japan, all),
+    R('commonwealth-2', '菲律宾自治邦（美国属地）', '菲律賓自治邦（美國屬地）', 'フィリピン・コモンウェルス（米領）', 'Commonwealth of the Philippines', 1945, 1946, PH.commonwealth, all),
+    R('republic-1946', '菲律宾共和国', '菲律賓共和國', 'フィリピン共和国', 'Republic of the Philippines', 1946, 1947, PH.republic, all),
+  ];
+}
+
 // ---------- 简化与标注点 ----------
 function ringArea(r) {
   let a = 0;
@@ -813,6 +899,16 @@ const LAYERS = [
     tol: 0.02,
     minArea: 0.01,
     note: 'outlines of Vietnam, Cambodia and Nanyue taken from the source; the successive southern borders, the Mạc–Lê and Trịnh–Nguyễn lines, the Central Highlands and the northwest drawn by hand',
+  },
+  {
+    name: 'philippines',
+    regimes: philippinesRegimes,
+    view: [[116.6, 4.8], [127, 19]],
+    labelSize: 12,
+    bandFrom: 900,
+    tol: 0.02,
+    minArea: 0.01,
+    note: 'outlines of Luzon, Mindanao and six other islands taken from the source; Cebu, Leyte, Bohol, Masbate and the Sulu islands, and all areas of control, drawn by hand',
   },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });

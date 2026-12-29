@@ -1,0 +1,15 @@
+kind: organization
+title: { zh: 蒲端（武端）, en: Butuan (historical polity) }
+start: "1001"
+location: { name: 武端, lat: 8.95, lng: 125.54 }
+summary: >-
+  棉兰老岛东北部的早期政权，以黄金和海上贸易闻名。《宋史》等史料称它为"蒲端"，1001 年起多次遣使到宋朝，贡品包括玳瑁和红鹦鹉。
+significance: 蒲端是最早出现在中国史书里的菲律宾政权之一，说明群岛早已加入连接宋朝、占城和印度洋的贸易网。
+keyFacts:
+  - 1001 年 3 月，蒲端使者首次到达宋朝宫廷
+  - 1003 至 1011 年间又多次遣使
+  - 当地出土了大量黄金制品
+tags: [菲律宾, 蒲端, 宋朝, 海上贸易, 黄金]
+wikidata: Q4401303
+sources:
+  - { title: "Wikipedia: Butuan (historical polity)", url: "https://en.wikipedia.org/wiki/Butuan_(historical_polity)" }

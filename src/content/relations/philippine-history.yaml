@@ -1,0 +1,406 @@
+# 专题：菲律宾的历史——从群岛到独立
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。reaction_to 的 from 是回应的一方，to 是被回应的事件。
+relations:
+  # ── 史前与早期政权 ──
+  - from: austronesian-settlement-philippines
+    to: laguna-copperplate-inscription
+    type: context
+    strength: background
+    mechanisms: [social, geographic]
+    note: 南岛语族的航海社会把群岛与爪哇、马来世界连在一起，铜版上的语言和文字正是这种往来的产物
+    analysis: >-
+      南岛语族各地语言相近，又擅长航海，商人和工匠容易在岛屿间流动。到公元 900 年，马尼拉湾的居民已在使用马来世界通行的书面语和法律格式。
+  - from: austronesian-settlement-philippines
+    to: butuan-polity
+    type: context
+    strength: background
+    mechanisms: [geographic, economic]
+    note: 靠海而居、以船相连的社会，为港口型政权的出现提供了条件
+    analysis: >-
+      群岛缺少可以支撑大型集权国家的广阔平原，权力更多来自控制港口和贸易。蒲端以黄金换取外来商品，正是这类政权的典型。
+  - from: butuan-polity
+    to: sultanate-of-sulu
+    type: precedent
+    strength: background
+    mechanisms: [economic, geographic]
+    note: 蒲端之后，南部的贸易中心逐渐转移到苏禄，向中国遣使通商的做法也延续下来
+    analysis: >-
+      两者都靠中国市场与东南亚产地之间的转口贸易兴起。不同的是，苏禄接受了伊斯兰教，得以借助更广的穆斯林商业网络，政权也更持久。
+  - from: sultanate-of-sulu
+    to: sultanate-of-maguindanao
+    type: context
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 伊斯兰教经苏禄和马来世界传到棉兰老，两个王室通过联姻往来，也彼此竞争
+    analysis: >-
+      伊斯兰教带来了苏丹的称号、法律和跨海的婚姻网络，使地方首领能够把分散的势力整合成国家。
+  # ── 西班牙到来 ──
+  - from: treaty-of-tordesillas
+    to: battle-of-mactan
+    type: led_to
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 条约让西班牙只能向西寻找通往香料群岛的航路，麦哲伦因此来到菲律宾
+    analysis: >-
+      葡萄牙控制了绕过非洲的东行航线，西班牙王室于是资助麦哲伦西行，希望证明香料群岛位于自己一侧。菲律宾并不是原定的目的地，而是途中的发现。
+  - from: battle-of-mactan
+    to: spanish-conquest-of-philippines
+    type: led_to
+    strength: contributing
+    mechanisms: [political, military]
+    note: 麦哲伦虽然战死，但西班牙由此知道了这片群岛，四十多年后派黎牙实比再来
+    analysis: >-
+      幸存者带回的航海知识是后续远征的基础。黎牙实比也吸取了教训，更多依靠结盟和逐步推进，而不是贸然介入首领之间的冲突。
+  - from: spanish-conquest-of-philippines
+    to: manila-galleon
+    type: led_to
+    strength: direct
+    mechanisms: [economic, geographic]
+    note: 远征队找到返回美洲的航线，占领马尼拉后，大帆船贸易随即固定下来
+    analysis: >-
+      没有返航路线，菲律宾只能是孤立的据点。航线打通后，美洲白银可以直接换取中国货物，殖民地才有了存在的经济理由。
+  - from: potosi-silver
+    to: sangley-massacre-1603
+    type: context
+    strength: background
+    mechanisms: [economic]
+    note: 美洲白银吸引大批福建商人和工匠来到马尼拉，华人人数迅速超过西班牙人
+    analysis: >-
+      中国对白银的需求使马尼拉贸易利润丰厚，移民随船而来。西班牙人依赖他们供应商品和手工业，却因人数悬殊而日益不安。
+  - from: manila-galleon
+    to: sangley-massacre-1603
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 大帆船贸易使马尼拉依赖华人，又在人数和利益上加深了双方的猜疑
+    analysis: >-
+      贸易把华人集中到城外的市场，西班牙人掌握武力，华人掌握供应。一旦出现入侵的传言，这种相互依赖就迅速变成恐惧和暴力。
+  - from: spanish-conquest-of-philippines
+    to: limahong-attack-on-manila
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, military]
+    note: 西班牙人占据的马尼拉聚集了财富，防备又薄弱，成了海上势力的目标
+    analysis: >-
+      林凤遭明朝水师追捕，需要新的立足点。他从被俘的商船得知马尼拉的情况，便带着移民前往，打算取而代之。
+  - from: limahong-attack-on-manila
+    to: sangley-massacre-1603
+    type: precedent
+    strength: background
+    mechanisms: [military, ideological]
+    confidence: debated
+    note: 林凤来袭的记忆，使西班牙人把华人移民与外来入侵联系在一起
+    analysis: >-
+      1574 年城市几乎失守，此后西班牙当局一再担心城内华人会里应外合。1603 年明朝官员来访时，这种旧有的恐惧被重新唤起。不过，这段记忆究竟起了多大作用，只能推测。
+  - from: spanish-conquest-of-philippines
+    to: friar-rule-philippines
+    type: led_to
+    strength: direct
+    mechanisms: [ideological, political]
+    note: 远征队中有奥斯定会修士，征服后各修会分区传教，成为地方统治的支柱
+    analysis: >-
+      西班牙移民少、军费不足，难以在各地派驻官员。修士长期住在当地、懂得当地语言，自然承担了行政和监督的角色。
+  - from: spanish-conquest-of-philippines
+    to: spanish-moro-conflict
+    type: led_to
+    strength: direct
+    mechanisms: [military, ideological]
+    note: 西班牙人从马尼拉向南扩张，与苏禄、马京达瑙争夺贸易、信徒和属民
+    analysis: >-
+      对西班牙人来说，这既是扩张领土，也是对抗伊斯兰教。南部政权有船队、火器和外部盟友，因此没有像吕宋低地那样很快屈服。
+  - from: sultanate-of-sulu
+    to: spanish-moro-conflict
+    type: involved
+    mechanisms: [military, political]
+    note: 苏禄是西班牙在南部的主要对手之一，霍洛多次遭到攻占
+  - from: sultanate-of-maguindanao
+    to: spanish-moro-conflict
+    type: involved
+    mechanisms: [military, political]
+    note: 库达拉领导的马京达瑙与西班牙时战时和，1645 年订立和约
+  - from: manila-galleon
+    to: japanese-settlement-dilao
+    type: context
+    strength: contributing
+    mechanisms: [economic]
+    note: 马尼拉的中国生丝吸引日本商人带着白银前来，部分人留居迪劳
+    analysis: >-
+      明朝禁止与日本直接贸易，马尼拉便成为日本商人购买中国生丝的转口地。商人、水手和失去主君的武士随朱印船而来，形成聚落。
+  - from: sakoku
+    to: japanese-settlement-dilao
+    type: context
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 禁教使高山右近等人流亡马尼拉，随后的锁国又切断了日本人社区与本国的联系
+    analysis: >-
+      德川幕府把天主教视为威胁，而马尼拉正是传教士前往日本的基地。1614 年的驱逐使社区一时扩大，1630 年代的出海禁令则使它再也得不到补充。
+  - from: japanese-settlement-dilao
+    to: sangley-massacre-1603
+    type: involved
+    mechanisms: [military, social]
+    note: 迪劳的日本侨民加入西班牙一方，参与镇压华人
+  - from: spanish-formosa
+    to: la-naval-de-manila-1646
+    type: context
+    strength: contributing
+    mechanisms: [military, economic]
+    note: 荷兰 1642 年把西班牙人逐出台湾北部，随后把目标转向马尼拉
+    analysis: >-
+      荷兰想切断大帆船与中国商人的联系。夺取鸡笼消除了北面的西班牙据点，但进攻马尼拉缺少陆军和补给，最终没有成功。
+  - from: manila-galleon
+    to: la-naval-de-manila-1646
+    type: context
+    strength: contributing
+    mechanisms: [economic, military]
+    note: 满载白银和丝绸的大帆船是荷兰袭击的目标，也被改装成守军的主力战舰
+    analysis: >-
+      大帆船船体厚重、载炮较多，适合在近海防御。西班牙在菲律宾没有常备的舰队，商船因此成了保卫殖民地的关键。
+  # ── 18—19 世纪 ──
+  - from: seven-years-war-americas
+    to: british-occupation-of-manila
+    type: led_to
+    strength: direct
+    mechanisms: [military, economic]
+    note: 西班牙在 1762 年加入法国一方，英国同时攻打哈瓦那和马尼拉
+    analysis: >-
+      哈瓦那和马尼拉是西班牙跨洋贸易的两个枢纽。英国从印度调兵，赶在开战的消息到达之前抵达，马尼拉几乎没有准备。
+  - from: british-occupation-of-manila
+    to: opening-of-manila-port-1834
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, political]
+    confidence: debated
+    note: 占领暴露了殖民地的脆弱，此后西班牙推动经济作物和贸易改革，逐步走向开港
+    analysis: >-
+      大帆船贸易让菲律宾依赖墨西哥的白银补助。战争之后，当局着手开辟本地税源，发展烟草等作物，为后来融入世界市场打下基础。占领在多大程度上直接促成了改革，看法不一。
+  - from: latin-american-independence
+    to: opening-of-manila-port-1834
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, political]
+    note: 墨西哥独立使大帆船贸易和白银补助终结，菲律宾必须另谋出路
+    analysis: >-
+      1821 年以后，菲律宾改由马德里直接管辖。失去美洲这个中转站，殖民地只能靠出口农产品维持财政。
+  - from: opening-of-manila-port-1834
+    to: propaganda-movement
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 出口经济造就了富裕家庭，他们的子女得以到欧洲留学，接触自由主义思想
+    analysis: >-
+      苏伊士运河在 1869 年通航后，往来欧洲更加便捷。留学生在西班牙享有的言论自由，与在家乡受到的歧视形成对照，推动他们提出平等的要求。
+  - from: friar-rule-philippines
+    to: cavite-mutiny-1872
+    type: led_to
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 本地神父与修会长期争夺教区，兵变后，当局借机处死了他们的代表人物
+    analysis: >-
+      哗变的士兵和工人关心的是税收和劳役，与教区之争并无直接关系。把两者联系起来的是当局，它想借此同时压制自由派和本地教士。
+  - from: cavite-mutiny-1872
+    to: propaganda-movement
+    type: led_to
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 三位神父之死激怒了年轻一代，许多改革派被流放或前往欧洲，运动由此在海外展开
+    analysis: >-
+      国内言论受限，批评只能在西班牙进行。黎刹的兄长与布尔戈斯神父关系密切，这一事件也深刻影响了他。
+  - from: jose-rizal
+    to: propaganda-movement
+    type: involved
+    mechanisms: [ideological, social]
+    note: 黎刹以小说和文章成为宣传运动影响最大的作者
+  - from: friar-rule-philippines
+    to: propaganda-movement
+    type: led_to
+    strength: contributing
+    mechanisms: [ideological, economic]
+    note: 修会的权力和庄园土地，成为改革派最集中的批评对象
+    analysis: >-
+      修士既是神父，又是地主和地方权威，几乎每个阶层都与他们有过冲突。反对修会，因此成为联合不同群体的共同语言。
+  - from: propaganda-movement
+    to: philippine-revolution
+    type: led_to
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 和平改革长期没有结果，博尼法西奥等人转而组织武装革命
+    analysis: >-
+      运动提供了"菲律宾人"的共同想象和批评殖民统治的语言，却没有换来席位和权利。它的失败让主张独立的人得到支持。
+  - from: jose-rizal
+    to: philippine-revolution
+    type: context
+    strength: contributing
+    mechanisms: [ideological]
+    confidence: debated
+    note: 黎刹 1892 年被流放促成卡蒂普南成立，1896 年遭处决又使更多人投向革命
+    analysis: >-
+      黎刹本人反对仓促起义，但殖民当局把温和的改革者也当作叛乱者处死，等于宣告改革无望。他究竟算革命的领袖还是反对者，至今仍有争论。
+  - from: latin-american-independence
+    to: philippine-revolution
+    type: precedent
+    strength: background
+    mechanisms: [political, ideological]
+    note: 拉丁美洲和古巴脱离西班牙的经验，为菲律宾革命者提供了先例
+    analysis: >-
+      西班牙的殖民地在七十多年前已大多独立，1895 年古巴再度起义，又牵制了西班牙的兵力，使菲律宾人看到机会。
+  # ── 美国统治 ──
+  - from: spanish-american-war
+    to: first-philippine-republic
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 美国海军在马尼拉湾击败西班牙舰队，阿奎纳多得以回国，重启革命并宣布独立
+    analysis: >-
+      西班牙的海上补给被切断，各省守军孤立无援，革命军很快控制了吕宋大部分地区。但美国援助阿奎纳多，是为了打击西班牙，并没有承诺承认独立。
+  - from: philippine-revolution
+    to: first-philippine-republic
+    type: led_to
+    strength: direct
+    mechanisms: [political, ideological]
+    note: 革命建立的军队和地方组织，成为共和国的基础
+    analysis: >-
+      阿奎纳多的权威来自革命中的战绩，也来自处决博尼法西奥之后的集权。共和国吸纳了受过教育的地方精英，宪法也主要由他们起草。
+  - from: spanish-american-war
+    to: philippine-american-war
+    type: led_to
+    strength: direct
+    mechanisms: [political, legal]
+    note: 《巴黎条约》把菲律宾转让给美国，菲律宾人则已宣布独立
+    analysis: >-
+      两国谈判时没有让菲律宾代表参加。美国认为自己从西班牙取得了合法主权，共和国认为西班牙已无主权可以转让，两种立场无法调和。
+  - from: first-philippine-republic
+    to: philippine-american-war
+    type: involved
+    mechanisms: [military, political]
+    note: 共和国军队先以正规战、后以游击战抵抗美军，1901 年阿奎纳多被俘
+  - from: spanish-moro-conflict
+    to: philippine-american-war
+    type: context
+    strength: background
+    mechanisms: [political, military]
+    note: 南部长期自外于马尼拉，美国先与苏禄订约使其中立，再在北方平定后进军南方
+    analysis: >-
+      美国利用南北之间的隔阂，1899 年与苏丹签订条约，避免同时在两条战线作战。1902 年以后条约被废，摩洛人的抵抗随之扩大。
+  - from: philippine-american-war
+    to: american-rule-philippines
+    type: led_to
+    strength: direct
+    mechanisms: [political, military]
+    note: 美国一边作战，一边建立文官政府，以学校、选举和官职争取地方精英
+    analysis: >-
+      军事镇压的代价和国内的反对声音，促使美国强调"教导自治"。让本地精英参与政治，既降低了统治成本，也分化了抵抗力量。
+  - from: friar-rule-philippines
+    to: american-rule-philippines
+    type: context
+    strength: background
+    mechanisms: [economic, legal]
+    note: 美国买下修会庄园，但土地大多落入有财力的人手中，租佃问题延续下来
+    analysis: >-
+      政府希望把土地卖给佃户，但测量和登记进展缓慢，许多农民既不熟悉程序，也没有资金，结果有利于原有的地主。
+  - from: american-rule-philippines
+    to: davao-japanese-community
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 美国殖民政府修建公路、开放土地，吸引了日本劳工和企业
+    analysis: >-
+      本格特公路需要大量劳力，完工后，达沃的麻田又提供了新的机会。美国限制中国移民，日本移民因此填补了部分空缺。
+  - from: american-rule-philippines
+    to: philippine-commonwealth
+    type: led_to
+    strength: direct
+    mechanisms: [political, economic]
+    note: 菲律宾政治家不断争取独立，美国农业利益也希望排除菲律宾的竞争，1934 年终于定下独立日程
+    analysis: >-
+      经济大萧条中，美国的糖业、乳业和劳工团体都希望限制菲律宾的商品和移民。独立既回应了菲律宾人的要求，也符合这些团体的利益。
+  # ── 战争与独立 ──
+  - from: japanese-occupation-of-indochina
+    to: japanese-occupation-of-philippines
+    type: led_to
+    strength: contributing
+    mechanisms: [military, geographic]
+    note: 日军取得法属印度支那南部的基地后，美国冻结日本资产、断绝石油供应，日本决定南进
+    analysis: >-
+      印度支那的机场和港口使日军更接近东南亚。菲律宾的美军基地位于南进航线的侧翼，日本因此把它列为开战首日的攻击目标。
+  - from: davao-japanese-community
+    to: japanese-occupation-of-philippines
+    type: context
+    strength: background
+    mechanisms: [social, military]
+    confidence: debated
+    note: 达沃的日本居民熟悉当地情况，开战后许多人被动员协助日军
+    analysis: >-
+      他们当中不少人开战时先被菲律宾当局拘留，日军登陆后获释，随后担任翻译和协助人员。邻里关系因此破裂，战后几乎全体日本人被遣返。其中有多少人出于自愿，看法不一。
+  - from: japanese-occupation-of-philippines
+    to: bataan-death-march
+    type: led_to
+    strength: direct
+    mechanisms: [military]
+    note: 日军急于攻下科雷希多，对大量战俘缺乏准备，又以残酷方式对待他们
+    analysis: >-
+      日军预计的俘虏人数远少于实际，运输、粮食和医药严重不足。但处决和虐待并非物资不足所能解释，而与军队轻视投降者的观念和指挥失责有关。
+  - from: japanese-occupation-of-philippines
+    to: hukbalahap
+    type: led_to
+    strength: direct
+    mechanisms: [military, social]
+    note: 日军征粮、地主逃离或合作，中吕宋农民组织起武装自卫
+    analysis: >-
+      农民组织在战前的租佃斗争中已经形成。占领使原有的地主和警察力量瓦解，农民得以自行收割和自治，抗日与土地斗争因此合为一体。
+  - from: american-rule-philippines
+    to: hukbalahap
+    type: context
+    strength: background
+    mechanisms: [economic, social]
+    note: 自由贸易与选举政治巩固了大地主的地位，中吕宋租佃矛盾长期积累
+    analysis: >-
+      出口作物的利润使地主更看重现金收益，减少了过去对佃农的照顾。战前的骚动没有得到解决，战争只是使它转为武装斗争。
+  - from: japanese-occupation-of-philippines
+    to: battle-of-leyte-gulf
+    type: led_to
+    strength: contributing
+    mechanisms: [military, geographic]
+    note: 菲律宾扼守日本与南方资源之间的航线，美军选择从莱特岛反攻，日本倾尽海军应战
+    analysis: >-
+      失去菲律宾，舰队就会与燃料产地隔绝，日本海军因此愿意冒全军覆没的风险。麦克阿瑟"我会回来"的承诺，也影响了美军的路线选择。
+  - from: battle-of-leyte-gulf
+    to: battle-of-manila-1945
+    type: led_to
+    strength: contributing
+    mechanisms: [military]
+    note: 美军在莱特获胜后登陆吕宋，1945 年 2 月攻入马尼拉
+    analysis: >-
+      日军失去制海权，无法再向吕宋增援。山下奉文把主力撤入山区，拒绝撤离的海军部队则被困在市内。
+  - from: philippine-commonwealth
+    to: philippine-independence-1946
+    type: led_to
+    strength: direct
+    mechanisms: [legal, political]
+    note: 战前的法律已规定独立日期，战后美国如期履行
+    analysis: >-
+      战争没有推迟日程，但改变了条件。国家遍地废墟，急需援助，美国因此在贸易和基地问题上掌握了更大的筹码。
+  - from: battle-of-manila-1945
+    to: philippine-independence-1946
+    type: context
+    strength: contributing
+    mechanisms: [economic, political]
+    note: 首都毁于战火，新国家不得不接受附带条件的美国援助
+    analysis: >-
+      重建资金与贸易法挂钩，议会在争议中通过了给予美国人同等权利的修宪。对许多菲律宾人来说，独立与依赖同时到来。
+  - from: first-philippine-republic
+    to: philippine-independence-1946
+    type: precedent
+    strength: background
+    mechanisms: [ideological, political]
+    note: 1898 年的独立宣言成为后来国家认同的起点，1960 年代独立日改回 6 月 12 日
+    analysis: >-
+      两个日期代表两种叙述：7 月 4 日强调美国按约定移交主权，6 月 12 日强调菲律宾人自己争取独立。
+  - from: hukbalahap
+    to: philippine-independence-1946
+    type: context
+    strength: background
+    mechanisms: [political, social]
+    note: 虎克军当选的议员被拒于国会之外，新共和国一成立就面临农村起义
+    analysis: >-
+      左翼联盟的议员被剥夺席位，修宪案因此得以通过，也使许多农民认为合法途径已经关闭。

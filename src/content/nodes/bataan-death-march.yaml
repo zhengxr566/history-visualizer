@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 巴丹死亡行军, en: Bataan Death March }
+start: "1942-04-09"
+location: { name: 巴丹半岛马里韦莱斯, lat: 14.43, lng: 120.49 }
+summary: >-
+  1942 年 4 月 9 日，巴丹半岛约 7.6 万名饥饿患病的菲美军投降。日军强迫战俘步行并转乘火车前往奥唐奈战俘营，全程约 105 公里。途中许多人因虐待、处决、饥渴和疾病死亡，死者大多数是菲律宾人。
+significance: 俘虏中菲律宾人占绝大多数，共同的牺牲加深了菲美之间的情感联系。战后，日军指挥官本间雅晴因此被判死刑。
+keyFacts:
+  - 战俘约 7.2 万至 7.8 万人，其中菲律宾人约 6.6 万
+  - 行军途中死亡人数各说不一：菲律宾人 5000 至 1.8 万，美国人 500 至 650
+  - 本间雅晴 1946 年受审后被处决
+tags: [菲律宾, 日本, 美国, 战俘, 战争罪行, 第二次世界大战]
+wikidata: Q555797
+sources:
+  - { title: "Wikipedia: Bataan Death March", url: "https://en.wikipedia.org/wiki/Bataan_Death_March" }

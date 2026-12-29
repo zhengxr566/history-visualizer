@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 宣传运动, en: Propaganda Movement }
+start: "1880"
+end: "1895"
+location: { name: 马德里, lat: 40.417, lng: -3.703 }
+summary: >-
+  19 世纪 80 年代起，旅居西班牙的菲律宾知识分子以报刊和著作要求改革：让菲律宾成为西班牙的正式省份，在议会拥有代表，限制修会权力，保障平等。核心人物有黎刹、德尔皮拉尔和洛佩斯·哈埃纳，机关报是《团结报》。
+significance: 运动没有要求独立，却第一次把各岛居民想象成同一个民族。改革的失败，又让更多人相信只有革命一条路。
+keyFacts:
+  - 活跃于 1880 至 1895 年前后
+  - 要求恢复菲律宾在西班牙议会的席位，该席位在 1837 年被取消
+  - 机关报为《团结报》
+tags: [菲律宾, 民族主义, 改革, 黎刹, 报刊]
+wikidata: Q7250054
+sources:
+  - { title: "Wikipedia: Propaganda Movement", url: "https://en.wikipedia.org/wiki/Propaganda_Movement" }

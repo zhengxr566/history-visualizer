@@ -1,0 +1,16 @@
+kind: place
+title: { zh: 达沃的日本人社区, en: Japanese community of Davao }
+start: "1903"
+end: "1945"
+location: { name: 达沃, lat: 7.066, lng: 125.609 }
+summary: >-
+  20 世纪初，日本劳工来到菲律宾修筑通往碧瑶的山区公路，工程结束后许多人转往棉兰老岛的达沃，种植马尼拉麻。当地形成日本学校、神社和领事馆俱全的社区，被称为"小日本国"。太平洋战争前约有一万八千名日本人居住。
+significance: 达沃是战前东南亚规模最大的日本人社区之一。它因移民和产业而兴，因战争而毁，留在当地的日裔子女战后长期处境艰难。
+keyFacts:
+  - 早期移民多参与修筑碧瑶的本格特公路
+  - 太平洋战争爆发时，菲律宾约有 2.1 万名日本居民，其中达沃约 1.8 万人
+  - 当地设有日本学校、神社和外交机构
+tags: [菲律宾, 日本, 移民, 达沃, 马尼拉麻]
+sources:
+  - { title: "Wikipedia: Japanese in the Philippines", url: "https://en.wikipedia.org/wiki/Japanese_in_the_Philippines" }
+  - { title: "Wikipedia: Davao City", url: "https://en.wikipedia.org/wiki/Davao_City" }

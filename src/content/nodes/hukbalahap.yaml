@@ -1,0 +1,16 @@
+kind: organization
+title: { zh: 虎克军（抗日人民军）, en: Hukbalahap }
+start: "1942-03"
+end: "1954"
+location: { name: 中吕宋阿拉亚特山, lat: 15.20, lng: 120.74 }
+summary: >-
+  1942 年 3 月，中吕宋的农民组织与共产党人组成"抗日人民军"，由塔鲁克领导，袭击日军，也对付与日军合作的地主。战后他们没有得到政府承认，1946 年起与新共和国作战，1954 年塔鲁克投降后基本平息。
+significance: 虎克军把抗日与土地问题连在一起，揭示独立并没有解决农村的不平等。
+keyFacts:
+  - 1942 年 3 月在中吕宋成立
+  - 1946 年起转为反政府武装
+  - 国防部长麦格赛赛以军事行动和改革将其压制
+tags: [菲律宾, 游击队, 农民, 共产主义, 土地]
+wikidata: Q371789
+sources:
+  - { title: "Wikipedia: Hukbalahap", url: "https://en.wikipedia.org/wiki/Hukbalahap" }

@@ -1,0 +1,15 @@
+kind: organization
+title: { zh: 马京达瑙苏丹国, en: Sultanate of Maguindanao }
+start: "1520"
+location: { name: 哥打巴托, lat: 7.22, lng: 124.25 }
+summary: >-
+  16 世纪在棉兰老岛西南部兴起的伊斯兰国家。17 世纪的苏丹库达拉联合各地首领抵抗西班牙，1645 年与西班牙订立和约，随后重开港口，对外贸易兴盛。19 世纪后期逐渐被西班牙压制。
+significance: 库达拉时期的马京达瑙证明，西班牙人在南方面对的不是零散的村落，而是能够作战、谈判和经营贸易的国家。
+keyFacts:
+  - 建国年代一般定在 16 世纪初
+  - 1645 年苏丹库达拉与西班牙的三宝颜总督订立和约
+  - 与特尔纳特、苏禄、文莱及荷兰、英国商人往来
+tags: [菲律宾, 棉兰老, 伊斯兰教, 摩洛人, 库达拉]
+wikidata: Q248572
+sources:
+  - { title: "Wikipedia: Sultanate of Maguindanao", url: "https://en.wikipedia.org/wiki/Sultanate_of_Maguindanao" }

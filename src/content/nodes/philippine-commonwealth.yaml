@@ -1,0 +1,18 @@
+kind: organization
+title: { zh: 菲律宾自治邦, en: Commonwealth of the Philippines }
+start: "1935-11-15"
+end: "1946-07-04"
+location: { name: 马尼拉议会大厦, lat: 14.587, lng: 120.981 }
+summary: >-
+  美国国会 1934 年通过《泰丁斯—麦克达菲法》，规定经过十年过渡后菲律宾独立。1935 年 11 月 15 日自治邦成立，奎松任总统。外交仍由美国掌管。日军入侵后，政府流亡华盛顿，1945 年恢复。
+significance: 独立的日程在太平洋战争之前就已确定，因此菲律宾战后的独立，与越南、印度尼西亚经由战争取得独立的道路不同。
+keyFacts:
+  - 1934 年 3 月 24 日，美国通过规定十年过渡期的独立法
+  - 同一法律把菲律宾人赴美移民限制为每年 50 人
+  - 1937 年选定以他加禄语为国语的基础
+  - 1944 年 8 月奎松在美国病逝，奥斯梅尼亚继任
+tags: [菲律宾, 美国, 奎松, 自治, 独立]
+wikidata: Q146328
+sources:
+  - { title: "Wikipedia: Commonwealth of the Philippines", url: "https://en.wikipedia.org/wiki/Commonwealth_of_the_Philippines" }
+  - { title: "Wikipedia: Tydings–McDuffie Act", url: "https://en.wikipedia.org/wiki/Tydings%E2%80%93McDuffie_Act" }

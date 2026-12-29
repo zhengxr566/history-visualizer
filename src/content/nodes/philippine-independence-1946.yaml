@@ -1,0 +1,22 @@
+kind: event
+title: { zh: 菲律宾独立（1946 年）, en: Philippine independence (1946) }
+start: "1946-07-04"
+location: { name: 马尼拉黎刹公园, lat: 14.582, lng: 120.979 }
+summary: >-
+  1946 年 7 月 4 日，美国按照战前的日程承认菲律宾独立，双方签订《马尼拉条约》，罗哈斯任总统。同时，贸易法给予两国优惠关税，并把比索与美元挂钩，美国保留了军事基地。
+significance: 菲律宾是二战后最早独立的东南亚殖民地之一，但经济和国防仍高度依赖美国。独立是否完整，此后争论了几十年。
+background: |-
+  战争使马尼拉化为废墟，基础设施严重受损。美国把战争赔偿与《贝尔贸易法》挂钩，要求菲律宾修改宪法，给予美国公民与菲律宾人同等的资源开发权利，国内反对声音很大。
+
+  1947 年的协定让美国租用克拉克、苏比克等基地，直到 1991 年菲律宾参议院拒绝续约。
+
+  1962 年，总统马卡帕加尔把独立庆典从 7 月 4 日改到 6 月 12 日，以纪念 1898 年的独立宣言，1964 年写入法律。选择哪一天作为国家的起点，本身就是对历史的一种解释。
+keyFacts:
+  - 1946 年 7 月 4 日菲律宾共和国独立，罗哈斯任总统
+  - 贸易法规定优惠关税，并把比索与美元挂钩
+  - 1964 年立法把独立日定为 6 月 12 日
+tags: [菲律宾, 美国, 独立, 罗哈斯, 军事基地]
+wikidata: Q7837141
+sources:
+  - { title: "Wikipedia: Treaty of Manila (1946)", url: "https://en.wikipedia.org/wiki/Treaty_of_Manila_(1946)" }
+  - { title: "Wikipedia: Philippine Declaration of Independence", url: "https://en.wikipedia.org/wiki/Philippine_Declaration_of_Independence" }

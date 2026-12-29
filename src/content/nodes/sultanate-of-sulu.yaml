@@ -1,0 +1,24 @@
+kind: organization
+title: { zh: 苏禄苏丹国, en: Sultanate of Sulu }
+start: "1457"
+end: "1915"
+location: { name: 霍洛（苏禄群岛）, lat: 6.052, lng: 121.002 }
+summary: >-
+  以霍洛岛为中心的伊斯兰国家，建国年代有 1405 年和 1457 年两说。它控制苏禄海的贸易，势力伸到巴拉望和婆罗洲东北部，与中国、英国和荷兰往来。1878 年向西班牙投降，1915 年苏丹把主权交给美国。
+significance: 苏禄让群岛南部走上与北方不同的道路。它处在中国、婆罗洲与香料群岛之间，几百年里一直没有被马尼拉真正统治。
+background: |-
+  伊斯兰教随穆斯林商人和传教者从马来世界传入苏禄。按当地传统，出身柔佛的谢里夫·哈希姆与本地贵族联姻，成为第一位苏丹。
+
+  苏禄的繁荣靠珍珠、海参等海产的对华贸易，也靠掠夺和买卖奴隶。18 世纪末到 19 世纪，依附苏禄的船队经常袭击米沙鄢和吕宋沿海，西班牙人则多次出兵报复，1851 年攻占霍洛。
+
+  1878 年 1 月，苏丹把婆罗洲东北部的权利交给一家商业集团。这份协议究竟是割让还是租借，各种文本说法不同，至今仍是菲律宾与马来西亚之间沙巴争议的根源。
+keyFacts:
+  - 建国年代有 1405 年和 1457 年两种说法
+  - 1851 年西班牙攻占霍洛，双方签订条约
+  - 1878 年苏丹向西班牙投降，并交出婆罗洲东北部的权利
+  - 1915 年《卡彭特协议》使苏丹放弃世俗主权
+tags: [菲律宾, 苏禄, 伊斯兰教, 摩洛人, 海上贸易]
+wikidata: Q422065
+sources:
+  - { title: "Wikipedia: Sultanate of Sulu", url: "https://en.wikipedia.org/wiki/Sultanate_of_Sulu" }
+  - { title: "Wikipedia: North Borneo dispute", url: "https://en.wikipedia.org/wiki/North_Borneo_dispute" }

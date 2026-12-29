@@ -1,0 +1,24 @@
+kind: event
+title: { zh: 西班牙征服菲律宾, en: Spanish conquest of the Philippines }
+start: "1565-02"
+end: "1571"
+location: { name: 宿务, lat: 10.293, lng: 123.902 }
+summary: >-
+  1565 年，黎牙实比率约五百人从墨西哥横渡太平洋，在宿务建立第一个西班牙据点。1570 年部将戈伊蒂攻入苏莱曼统治的马尼拉，次年黎牙实比把首府迁到那里。菲律宾由墨西哥的总督辖区管辖，名称来自国王腓力二世。
+significance: 西班牙人以少量兵力取得吕宋和米沙鄢，靠的是结盟、传教和各政权之间的分裂。"菲律宾"作为一个整体，也是从这时才开始出现的。
+background: |-
+  1494 年的《托德西利亚斯条约》和后来的协议划分了西、葡两国的势力范围。按照这些协议，菲律宾其实应在葡萄牙一侧，但西班牙仍然派出远征队，希望取得香料贸易和通往中国的据点。
+
+  黎牙实比先与保和岛的首领歃血为盟，再攻下宿务。因为粮食不足、又受葡萄牙人威胁，他把据点移到班乃岛，随后北上马尼拉。马尼拉是与文莱有亲缘关系的穆斯林首领统治的港口，中国和日本商人早已在此贸易。
+
+  当时吕宋和米沙鄢人口估计为一百万到一百五十万，由许多称为"巴朗盖"的小社会组成。征服在低地进展很快，吕宋北部的山区和南部的穆斯林地区则长期不受控制。
+keyFacts:
+  - 1565 年 2 月远征队抵达宿务外海，4 月登陆建立据点
+  - 1570 年 5 月戈伊蒂攻占马尼拉
+  - 1571 年首府迁到马尼拉
+  - 1565 至 1821 年菲律宾隶属墨西哥的新西班牙总督辖区
+tags: [菲律宾, 西班牙, 黎牙实比, 马尼拉, 宿务, 殖民]
+sources:
+  - { title: "Wikipedia: Miguel López de Legazpi", url: "https://en.wikipedia.org/wiki/Miguel_L%C3%B3pez_de_Legazpi" }
+  - { title: "Wikipedia: Battle of Manila (1570)", url: "https://en.wikipedia.org/wiki/Battle_of_Manila_(1570)" }
+  - { title: "Wikipedia: History of the Philippines (1565–1898)", url: "https://en.wikipedia.org/wiki/History_of_the_Philippines_(1565%E2%80%931898)" }

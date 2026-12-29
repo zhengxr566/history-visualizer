@@ -1,0 +1,19 @@
+kind: event
+title: { zh: 马尼拉开港与出口经济, en: Opening of Manila to world trade }
+start: "1834"
+location: { name: 马尼拉港, lat: 14.595, lng: 120.955 }
+summary: >-
+  大帆船贸易终止后，菲律宾在 1834 年正式向世界贸易开放。糖、马尼拉麻、烟草等大量出口，英国和美国商行进驻。土地逐渐集中到庄园主手中，种植经济作物的地区更加依赖国际市场。
+significance: 开港造就了一批富裕的本地和华裔混血家庭，他们送子女到马尼拉和欧洲读书。后来领导民族运动的知识分子，正是从这个阶层走出来的。
+background: |-
+  18 世纪后期，总督巴斯科推动经济作物，1782 年设立烟草专卖，使殖民地第一次有了可观的本地收入。1815 年大帆船停航，1821 年墨西哥独立，马尼拉失去美洲白银，必须直接面向世界市场。
+
+  出口的增长改变了农村。公有土地变为私产，债务使许多小农失去土地，成为佃农。修会庄园和大地主的土地扩大，租佃纠纷日益增多，何塞·黎刹的家乡卡兰巴就是一例。
+keyFacts:
+  - 1834 年菲律宾港口对世界贸易开放
+  - 主要出口品是糖、马尼拉麻和烟草
+  - 公有土地私有化，土地日益集中
+tags: [菲律宾, 贸易, 糖, 马尼拉麻, 土地]
+sources:
+  - { title: "Wikipedia: History of the Philippines (1565–1898)", url: "https://en.wikipedia.org/wiki/History_of_the_Philippines_(1565%E2%80%931898)" }
+  - { title: "Wikipedia: Economic history of the Philippines", url: "https://en.wikipedia.org/wiki/Economic_history_of_the_Philippines" }

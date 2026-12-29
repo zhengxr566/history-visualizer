@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 甲米地兵变, en: Cavite mutiny }
+start: "1872-01-20"
+location: { name: 甲米地, lat: 14.4825, lng: 120.909 }
+summary: >-
+  1872 年 1 月 20 日，甲米地军械厂约两百名本地士兵和工人因被取消免税、免劳役的待遇而哗变，很快被镇压。殖民当局借此指控三位主张本地神父权利的教士戈麦斯、布尔戈斯和萨莫拉，2 月将他们绞杀。
+significance: 一场小规模的哗变，因为当局的过度镇压，成为菲律宾民族意识的起点。黎刹后来把小说《起义者》献给这三位神父。
+keyFacts:
+  - 1872 年 1 月 20 日爆发，参与者约 200 人
+  - 2 月 17 日三位神父被绞具处死，合称"戈布尔萨"
+  - 西班牙当局与其他观察者对兵变起因的说法差异很大
+tags: [菲律宾, 西班牙, 兵变, 天主教, 民族主义]
+wikidata: Q2496205
+sources:
+  - { title: "Wikipedia: 1872 Cavite mutiny", url: "https://en.wikipedia.org/wiki/1872_Cavite_mutiny" }

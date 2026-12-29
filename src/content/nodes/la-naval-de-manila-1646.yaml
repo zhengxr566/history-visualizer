@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 1646 年马尼拉海战, en: Battles of La Naval de Manila }
+start: "1646"
+location: { name: 马尼拉湾外海, lat: 14.10, lng: 120.40 }
+summary: >-
+  荷兰在八十年战争期间多次攻击马尼拉。1646 年，荷兰的三支分舰队共 19 艘船来犯，西班牙以两三艘改装的大帆船和几艘小船应战，在五次海战中将其击退。守军把胜利归功于玫瑰圣母，马尼拉至今仍有纪念活动。
+significance: 荷兰人先夺取台湾北部，又想拿下马尼拉。这次失利使菲律宾留在西班牙手中，荷兰的重心则放在印度尼西亚和台湾。
+keyFacts:
+  - 1646 年先后发生五次海战
+  - 荷兰舰队共 19 艘船，分为三支分舰队
+  - 1648 年《明斯特和约》结束了西班牙与荷兰的战争
+tags: [菲律宾, 荷兰, 西班牙, 海战, 天主教]
+wikidata: Q2265603
+sources:
+  - { title: "Wikipedia: Battles of La Naval de Manila", url: "https://en.wikipedia.org/wiki/Battles_of_La_Naval_de_Manila" }

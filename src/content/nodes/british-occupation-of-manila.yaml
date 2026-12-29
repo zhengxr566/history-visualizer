@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 英国占领马尼拉, en: British occupation of Manila }
+start: "1762-10-06"
+end: "1764-04"
+location: { name: 马尼拉王城区, lat: 14.59, lng: 120.975 }
+summary: >-
+  七年战争中西班牙加入法国一方，英军从印度出兵，1762 年 10 月攻占马尼拉。西班牙官员安达在外省组织抵抗，英军始终没能走出马尼拉和甲米地一带。1763 年《巴黎条约》签订后，英军于 1764 年 4 月撤离。
+significance: 首都轻易陷落，动摇了西班牙不可战胜的形象，也促使殖民当局改革财政，寻找大帆船以外的收入。
+keyFacts:
+  - 占领约 18 个月，范围限于马尼拉、甲米地附近
+  - 迭戈·西朗趁机在伊罗戈起义，1763 年遭暗杀
+  - 签约时欧洲各国还不知道马尼拉已被攻占
+tags: [菲律宾, 英国, 西班牙, 七年战争, 马尼拉]
+wikidata: Q559069
+sources:
+  - { title: "Wikipedia: British occupation of Manila", url: "https://en.wikipedia.org/wiki/British_occupation_of_Manila" }
