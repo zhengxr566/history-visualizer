@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { UI, labels, localePath, type Lang } from '../lib/i18n';
-import { GPL_URL, REPO_URL, TERRITORY_SOURCE } from '../lib/constants';
+import { CONTACT_EMAIL, GPL_URL, REPO_URL, TERRITORY_SOURCE } from '../lib/constants';
 
 interface Props {
   lang: Lang;
@@ -33,6 +33,8 @@ const L = labels(lang);
       <li>{t.aboutMapsLinks.file}：<a href="/territories/china.geojson">china.geojson</a>、<a href="/territories/japan.geojson">japan.geojson</a>、<a href="/territories/korea.geojson">korea.geojson</a>、<a href="/territories/americas.geojson">americas.geojson</a>、<a href="/territories/ryukyu.geojson">ryukyu.geojson</a>、<a href="/territories/vietnam.geojson">vietnam.geojson</a>、<a href="/territories/philippines.geojson">philippines.geojson</a>、<a href="/territories/thailand.geojson">thailand.geojson</a></li>
       <li><a href={`${REPO_URL}/blob/main/scripts/build-territories.mjs`} rel="noopener">{t.aboutMapsLinks.script}</a></li>
     </ul>
+    <h2 id="contact">{t.aboutContact}</h2>
+    <p>{t.aboutContactText}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
     <h2>{t.aboutPrivacy}</h2>
     <p>{t.aboutPrivacyText}<a href={localePath(lang, '/privacy/')}>{t.privacyLink}</a>{t.privacyLinkAfter}</p>
   </article>

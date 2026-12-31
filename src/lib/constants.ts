@@ -1,5 +1,8 @@
 // 不依赖 astro:content，服务端和浏览器端都能导入。界面文案和标签见 i18n.ts。
 
+// 公开的联系邮箱（页脚、关于页、隐私政策）
+export const CONTACT_EMAIL = 'rayzlabs@hotmail.com';
+
 export const NODE_KINDS = ['event', 'person', 'organization', 'place', 'concept'] as const;
 export type NodeKind = (typeof NODE_KINDS)[number];
 

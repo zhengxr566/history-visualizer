@@ -5,7 +5,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-sc';
 import '@fontsource-variable/noto-sans-jp';
 import '@fontsource-variable/noto-sans-tc';
-import { GA_MEASUREMENT_ID } from '../lib/constants';
+import { CONTACT_EMAIL, GA_MEASUREMENT_ID } from '../lib/constants';
 import { HTML_LANG, LANGS, LANG_NAMES, UI, localePath, splitLocale, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -142,7 +142,7 @@ const others = LANGS.filter((l) => l !== lang);
           <p>{t.footNoteText}</p>
         </div>
       </div>
-      <div class="wrap fine">© {new Date().getFullYear()} historyvisualizer.com · <a href={localePath(lang, '/privacy/')}>{t.privacyLink}</a></div>
+      <div class="wrap fine">© {new Date().getFullYear()} historyvisualizer.com · <a href={localePath(lang, '/privacy/')}>{t.privacyLink}</a> · {t.aboutContact}：<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
     </footer>
   </body>
 </html>
