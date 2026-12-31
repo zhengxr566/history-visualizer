@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 日军进入泰国, en: Japanese invasion of Thailand }
+start: "1941-12-08"
+location: { name: 春蓬, lat: 10.49, lng: 99.18 }
+summary: >-
+  1941 年 12 月 8 日，日军从印度支那和泰国湾沿岸同时进入泰国，要借道进攻马来亚和缅甸。南部的泰国军警和少年兵抵抗了几个小时，政府随即下令停火。12 月 21 日两国结盟，次年 1 月 25 日泰国向英美宣战。
+significance: 泰国保留了政府和军队，成为日本在东南亚的盟国，而不是占领地。但日军大量驻扎，物资被征用，国内不满日益增长。
+keyFacts:
+  - 1941 年 12 月 8 日日军登陆，数小时后停火
+  - 12 月 21 日签订同盟条约
+  - 1943 年日本把马来四邦和掸邦的一部分交给泰国
+tags: [泰国, 日本, 第二次世界大战, 太平洋战争]
+wikidata: Q1200928
+sources:
+  - { title: "Wikipedia: Japanese invasion of Thailand", url: "https://en.wikipedia.org/wiki/Japanese_invasion_of_Thailand" }
+  - { title: "Wikipedia: Thailand in World War II", url: "https://en.wikipedia.org/wiki/Thailand_in_World_War_II" }

@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 1688 年暹罗政变, en: Siamese revolution of 1688 }
+start: "1688"
+location: { name: 华富里, lat: 14.80, lng: 100.61 }
+summary: >-
+  那莱王与法国互派使节，重用希腊人华尔康，并让法军进驻曼谷和墨吉。1688 年国王病重，大臣帕碧罗阇发动政变，处死华尔康，随后即位，围攻曼谷的法军并迫使他们撤走。
+significance: 暹罗此后与大多数西方国家疏远，只有荷兰东印度公司保持重要往来。但它并没有闭关，与中国等亚洲各地的贸易反而增长。
+keyFacts:
+  - 华尔康于 1688 年 6 月被处死
+  - 法军撤出曼谷
+  - 与荷兰、中国的贸易继续
+tags: [泰国, 法国, 荷兰, 政变, 外交]
+wikidata: Q7506756
+sources:
+  - { title: "Wikipedia: Siamese revolution of 1688", url: "https://en.wikipedia.org/wiki/Siamese_revolution_of_1688" }
+  - { title: "Wikipedia: Constantine Phaulkon", url: "https://en.wikipedia.org/wiki/Constantine_Phaulkon" }

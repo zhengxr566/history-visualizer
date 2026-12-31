@@ -1,0 +1,17 @@
+kind: event
+title: { zh: 阿瑜陀耶攻陷吴哥, en: Fall of Angkor }
+start: "1431"
+location: { name: 吴哥通王城, lat: 13.44, lng: 103.86 }
+summary: >-
+  按泰国编年史，阿瑜陀耶军围城约七个月，1431 年攻下高棉都城吴哥。高棉国王随后离开吴哥，政治中心南移到今天的金边一带。
+significance: 区域的强弱从此逆转，暹罗成为湄南河与洞里萨湖之间的主要力量。被带回的高棉官员和工匠，也加深了高棉文化对暹罗宫廷的影响。
+background: |-
+  吴哥的衰落并不只是因为战争。研究者还指出，长期干旱与骤雨交替破坏了庞大的水利系统，海上贸易的兴起也使靠近河口的地点更有优势。
+keyFacts:
+  - 传统年份为 1431 年
+  - 高棉国王蓬黑阿·亚特放弃吴哥
+  - 气候变化和贸易转移也是衰落的原因
+tags: [泰国, 柬埔寨, 吴哥, 战争]
+wikidata: Q24945556
+sources:
+  - { title: "Wikipedia: Fall of Angkor", url: "https://en.wikipedia.org/wiki/Fall_of_Angkor" }

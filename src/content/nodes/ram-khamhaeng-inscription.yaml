@@ -1,0 +1,17 @@
+kind: event
+title: { zh: 兰甘亨石碑, en: Ram Khamhaeng Inscription }
+start: "1292"
+location: { name: 素可泰古城, lat: 17.03, lng: 99.71 }
+summary: >-
+  刻有早期泰文的石碑，纪年相当于 1292 年，描写了兰甘亨治下素可泰的富足，并说国王在 1283 年创制了泰文。1833 年，当时还是僧人的蒙固王子在素可泰发现了它。
+significance: 它是泰国国史叙述中最重要的文献，2003 年列入联合国教科文组织《世界记忆名录》。
+background: |-
+  20 世纪 80 年代末起，有学者提出石碑是 19 世纪的伪作，引发激烈争论。后来的电子显微镜检测显示，它很可能与所称的年代一样古老。目前多数学者认为它至少有一部分是真的，但争论没有完全结束。
+keyFacts:
+  - 1833 年由蒙固王子（后来的拉玛四世）发现
+  - 碑文称国王于 1283 年创制泰文
+  - 真伪曾引起长期争论
+tags: [泰国, 素可泰, 文字, 史料争议]
+wikidata: Q4924088
+sources:
+  - { title: "Wikipedia: Ram Khamhaeng Inscription", url: "https://en.wikipedia.org/wiki/Ram_Khamhaeng_Inscription" }

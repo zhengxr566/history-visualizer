@@ -1,0 +1,443 @@
+# 专题：泰国的历史——没有沦为殖民地的王国
+# type: caused 导致 | led_to 演变为 | precedent 历史先例 | reaction_to 回应 | part_of 属于 | involved 参与 | context 背景
+# 方向：from → to。reaction_to 的 from 是回应的一方，to 是被回应的事件。
+relations:
+  # ── 早期王国 ──
+  - from: dvaravati
+    to: khmer-empire
+    type: context
+    strength: background
+    mechanisms: [military, geographic]
+    note: 孟人城邦分散，难以抵挡高棉扩张，湄南河下游逐渐落入吴哥控制
+    analysis: >-
+      堕罗钵底没有统一的军队和首都，各城各自为政。高棉以华富里为据点统治这里，但孟人的佛教传统保留了下来。
+  - from: khmer-empire
+    to: sukhothai-kingdom
+    type: led_to
+    strength: contributing
+    mechanisms: [political, military]
+    note: 高棉力量减弱，泰人首领赶走地方长官，建立素可泰
+    analysis: >-
+      阇耶跋摩七世大兴土木之后，帝国对边远地区的控制放松。泰人首领原本在这个体系内任职，熟悉它的运作，也最先感到它的衰弱。
+  - from: sukhothai-kingdom
+    to: ram-khamhaeng-inscription
+    type: involved
+    mechanisms: [ideological]
+    note: 石碑记述了兰甘亨治下的素可泰，也是了解这个王国的主要文献
+  - from: dvaravati
+    to: lan-na
+    type: context
+    strength: background
+    mechanisms: [military, social]
+    note: 芒莱王吞并孟人的哈利班超，继承了它的佛教和文字传统
+    analysis: >-
+      哈利班超是堕罗钵底文化在北方的延续，商业发达。芒莱取得它之后有了财源，随后建立清迈。
+  - from: sukhothai-kingdom
+    to: ayutthaya-kingdom
+    type: precedent
+    strength: contributing
+    mechanisms: [political, social]
+    note: 阿瑜陀耶先使素可泰臣服，再把它并入，两个王族通过联姻结合
+    analysis: >-
+      素可泰靠国王个人的威望维系，兰甘亨死后各地很快脱离。阿瑜陀耶靠近海口，财力更强。素可泰贵族在合并后仍对王位有很大影响。
+  - from: khmer-empire
+    to: ayutthaya-kingdom
+    type: context
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 阿瑜陀耶吸收了高棉的王权观念、宫廷语言和行政制度
+    analysis: >-
+      阿瑜陀耶所在的地区长期受高棉统治，宫廷沿用"神王"的礼仪和高棉语词汇。它既是吴哥的对手，也是它的继承者。
+  - from: ayutthaya-kingdom
+    to: fall-of-angkor-1431
+    type: caused
+    strength: direct
+    mechanisms: [military]
+    note: 阿瑜陀耶多次进攻，1431 年攻下吴哥
+    analysis: >-
+      控制吴哥意味着取得人口、工匠和王权的象征。当时吴哥已受水利失灵和贸易转移的困扰，难以持久抵抗。
+  - from: khmer-empire
+    to: fall-of-angkor-1431
+    type: involved
+    mechanisms: [military, geographic]
+    note: 吴哥陷落通常被视为帝国的终点，但高棉王国在南方延续下来
+  - from: ayutthaya-kingdom
+    to: sakdina-system
+    type: led_to
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 王国扩大后需要统一管理贵族和人力，等级制度因此写入法律
+    analysis: >-
+      并入素可泰以后，国王要安置更多的贵族，并防止他们各自掌握人口。以数字标明等级，使官职、刑罚和劳役有了统一的标准。
+  # ── 国际港口与日本人 ──
+  - from: east-asian-tributary-system
+    to: ayutthaya-kingdom
+    type: context
+    strength: contributing
+    mechanisms: [economic, political]
+    note: 阿瑜陀耶向明朝遣使，以朝贡的形式进行贸易
+    analysis: >-
+      明朝限制民间出海，朝贡便成为合法贸易的主要渠道。暹罗的使船带去苏木和胡椒，换回瓷器与丝绸，王室由此获得丰厚利润。
+  - from: ryukyu-maritime-trade
+    to: ayutthaya-kingdom
+    type: context
+    strength: contributing
+    mechanisms: [economic]
+    note: 琉球船长期往来阿瑜陀耶，把东南亚的货物转卖到中国、日本和朝鲜
+    analysis: >-
+      明朝海禁使琉球成为中间人。暹罗是它在东南亚最重要的贸易对象之一，苏木、胡椒和酒经那霸流向东北亚。
+  - from: ayutthaya-kingdom
+    to: ban-yipun-ayutthaya
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 阿瑜陀耶欢迎外国商人和佣兵，日本人在城外形成居住区
+    analysis: >-
+      王室缺少忠于自己的常备军，外国卫队与地方贵族没有牵连，因此受到重用。日本市场需要鹿皮和苏木，也使商人愿意长住。
+  - from: ban-yipun-ayutthaya
+    to: yamada-nagamasa
+    type: led_to
+    strength: direct
+    mechanisms: [social, military]
+    note: 山田以日本人町首领的身份统领部队，进入暹罗的贵族行列
+    analysis: >-
+      日本人町既有商业利益，也有武装力量，首领因此是王室看重的盟友。山田的地位来自这个群体，一旦王位更替，也随之陷入危险。
+  - from: ayutthaya-kingdom
+    to: yamada-nagamasa
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 王位继承没有固定规则，掌握武力的外国人也卷入争夺
+    analysis: >-
+      颂昙王死后，大臣巴沙通先后除掉两位年轻的国王，自己即位。山田反对这一做法，因此被调离都城。
+  - from: yamada-nagamasa
+    to: ban-yipun-ayutthaya
+    type: caused
+    strength: contributing
+    mechanisms: [political, military]
+    note: 山田死后，新国王下令攻击日本人町，居民逃散
+    analysis: >-
+      巴沙通担心日本人部队起兵报复。日本人町被烧，许多人逃往柬埔寨，后来虽有人返回，却不再有从前的势力。
+  - from: sakoku
+    to: ban-yipun-ayutthaya
+    type: context
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 幕府禁止日本人出海和回国，日本人町失去补充，逐渐融入当地
+    analysis: >-
+      1635 年以后，海外日本人不能回国，新的移民也不再到来。对日贸易转由荷兰人和华人经营，日本人的后代与当地人通婚。
+  - from: ayutthaya-kingdom
+    to: siamese-revolution-1688
+    type: context
+    strength: contributing
+    mechanisms: [political]
+    note: 国王倚重外国人平衡各方，引起贵族和僧侣的不安
+    analysis: >-
+      那莱王想借法国牵制荷兰。法军驻进要塞，传教士又希望国王改宗，使许多人担心王国和佛教受到威胁。
+  - from: siamese-revolution-1688
+    to: chinese-in-siam
+    type: led_to
+    strength: background
+    mechanisms: [economic, social]
+    confidence: debated
+    note: 与西方疏远之后，对华贸易的比重上升，华人的地位更加重要
+    analysis: >-
+      清朝在 1684 年开放海禁，正好填补了空缺。华人熟悉中国市场，又不被视为军事威胁，逐渐主管王室的贸易。
+  - from: east-asian-tributary-system
+    to: chinese-in-siam
+    type: context
+    strength: background
+    mechanisms: [economic, political]
+    note: 朝贡贸易使华人船员和商人长期往来，形成最早的社区
+    analysis: >-
+      暹罗的使船大多由华人驾驶和经营，使节的翻译也常是华人。官方往来为民间移民铺了路。
+  # ── 缅暹战争与重建 ──
+  - from: ayutthaya-kingdom
+    to: fall-of-ayutthaya-1569
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 王国内部对立，与素可泰系贵族不和，给缅甸可乘之机
+    analysis: >-
+      彭世洛的长官摩诃·坦马罗阇倒向缅甸，使阿瑜陀耶失去北方的屏障。缅甸拥有葡萄牙佣兵和火器，军力占优。
+  - from: battle-of-nong-sarai
+    to: fall-of-ayutthaya-1569
+    type: reaction_to
+    strength: contributing
+    mechanisms: [military, political]
+    note: 纳黎萱在缅甸当过人质，1584 年宣布脱离，最终在农沙莱击败缅军
+    analysis: >-
+      莽应龙死后缅甸内部不稳，纳黎萱看准时机恢复独立。缅甸多次出兵讨伐，1593 年的失败使它失去王储，也失去了主动。
+  - from: lan-na
+    to: fall-of-ayutthaya-1569
+    type: context
+    strength: background
+    mechanisms: [military]
+    note: 缅甸先在 1558 年控制兰纳，再以北方为基地进攻阿瑜陀耶
+    analysis: >-
+      兰纳提供粮食、兵员和行军路线，使缅军可以从北面和西面同时进攻。此后两百年，兰纳一直是双方争夺的地带。
+  - from: fall-of-ayutthaya-1569
+    to: fall-of-ayutthaya-1767
+    type: precedent
+    strength: background
+    mechanisms: [military]
+    note: 两次陷落都来自缅甸，但第二次以摧毁为目的，后果更严重
+    analysis: >-
+      1569 年缅甸保留了王国，把它变成属国。1767 年贡榜王朝则要彻底消除对手，把人口和财物带走，城市从此没有恢复为都城。
+  - from: sakdina-system
+    to: fall-of-ayutthaya-1767
+    type: context
+    strength: contributing
+    mechanisms: [political, social]
+    note: 平民设法逃避登记和劳役，国家可以动员的兵力越来越少
+    analysis: >-
+      对外贸易发展后，平民更愿意花钱免役，或投靠贵族以躲避国王的征召。平时这只是财政问题，战时就成为致命的弱点。
+  - from: fall-of-ayutthaya-1767
+    to: thonburi-kingdom
+    type: caused
+    strength: direct
+    mechanisms: [military, political]
+    note: 旧王朝灭亡、缅军撤走，郑信在割据势力中胜出并建立新都
+    analysis: >-
+      旧王室和大贵族或死或被俘，出身不高的将领才有机会称王。郑信选择靠海的吞武里，便于取得粮食，也便于撤退。
+  - from: chinese-in-siam
+    to: thonburi-kingdom
+    type: context
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 潮州商人向郑信提供船只、大米和人手
+    analysis: >-
+      战后田地荒废，饥荒严重，进口大米决定了谁能得到民心。郑信本人有潮州血统，更容易获得华商的信任。
+  - from: thonburi-kingdom
+    to: lan-na
+    type: led_to
+    strength: direct
+    mechanisms: [military, political]
+    note: 1775 年兰纳首领脱离缅甸，归附郑信
+    analysis: >-
+      兰纳贵族不满缅甸的征敛，主动与暹罗合作。清迈一带因战争荒废多年，后来才由南邦的王族重新经营。
+  - from: thonburi-kingdom
+    to: chakri-dynasty-bangkok
+    type: led_to
+    strength: direct
+    mechanisms: [political]
+    note: 1782 年政变推翻郑信，却克里即位并迁都曼谷
+    analysis: >-
+      郑信晚年与僧侣和贵族关系恶化。却克里长年领兵在外，威望很高，又得到旧贵族支持，得以把自己塑造成传统秩序的恢复者。
+  - from: thonburi-kingdom
+    to: anouvong-rebellion
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 吞武里出兵使老挝各国成为属国，为后来的反抗埋下原因
+    analysis: >-
+      1779 年暹罗军从万象带走玉佛和大批居民。昭阿努年轻时曾在曼谷当人质，对这段历史有切身感受。
+  - from: chakri-dynasty-bangkok
+    to: anouvong-rebellion
+    type: led_to
+    strength: contributing
+    mechanisms: [political]
+    note: 曼谷加紧控制呵叻高原的人口，昭阿努起兵脱离
+    analysis: >-
+      拉玛三世时，暹罗给东北部居民刺字登记，以便征税征役。昭阿努要求送回被迁走的老族人，遭到拒绝。
+  - from: anouvong-rebellion
+    to: franco-siamese-crisis-1893
+    type: context
+    strength: background
+    mechanisms: [political, geographic]
+    confidence: debated
+    note: 万象被毁、东岸人口外迁，削弱了暹罗对湄公河东岸的实际控制
+    analysis: >-
+      暹罗重视人口而不是边界，把居民迁到西岸后，东岸成为空虚地带。法国后来正是以越南曾拥有宗主权为由，主张取得这一带。
+  - from: chakri-dynasty-bangkok
+    to: chinese-in-siam
+    type: context
+    strength: contributing
+    mechanisms: [economic]
+    note: 王室依靠对华帆船贸易和华人承包税收取得收入
+    analysis: >-
+      曼谷初期国库空虚，国王和贵族都投资帆船贸易。1820 年代起税收逐步包给华人，使他们与宫廷的利益更加紧密。
+  # ── 开放与改革 ──
+  - from: first-opium-war
+    to: bowring-treaty
+    type: precedent
+    strength: contributing
+    mechanisms: [political, military]
+    note: 清朝战败，使暹罗判断对抗英国的代价过高
+    analysis: >-
+      南京条约开放了中国市场，英国也想在暹罗取得同样的条件。蒙固王阅读英文报纸，了解清朝的处境，因此选择谈判。
+  - from: chakri-dynasty-bangkok
+    to: bowring-treaty
+    type: context
+    strength: contributing
+    mechanisms: [political, economic]
+    note: 王室专营贸易是主要收入，也正是英国要求废除的对象
+    analysis: >-
+      1826 年的伯尼条约只作了有限让步。到 1850 年代，支持开放的本纳家族掌握大权，并协助蒙固王即位，条约才得以签订。
+  - from: bowring-treaty
+    to: chinese-in-siam
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, social]
+    note: 稻米出口带动碾米、运输和港口建设，吸引大量华人劳工
+    analysis: >-
+      泰国农民受劳役制约束，又有土地可以耕种，不愿进城做工。曼谷的工资高于华南，定期轮船也降低了移民的费用。
+  - from: bowring-treaty
+    to: chulalongkorn-reforms
+    type: led_to
+    strength: contributing
+    mechanisms: [economic, legal]
+    note: 条约限制了税收和司法主权，促使王室改革财政与法律
+    analysis: >-
+      进口税被固定后，政府只能整顿国内税收。要收回领事裁判权，就必须拿出西方认可的法典和法院。
+  - from: meiji-restoration
+    to: chulalongkorn-reforms
+    type: context
+    strength: background
+    mechanisms: [ideological, legal]
+    confidence: debated
+    note: 两国几乎同时开始自上而下的改革，常被放在一起比较
+    analysis: >-
+      暹罗曾聘请日本法学家参与编纂法律，1887 年两国建立外交关系。不过暹罗的改革更多参考英国在印度和荷兰在爪哇的做法，与日本的直接关联有限。
+  - from: french-conquest-of-cochinchina
+    to: franco-siamese-crisis-1893
+    type: led_to
+    strength: contributing
+    mechanisms: [military, geographic]
+    note: 法国从南圻沿湄公河向上游扩张，与暹罗的势力范围相撞
+    analysis: >-
+      法国最初希望湄公河成为通往中国的水路。1863 年柬埔寨成为法国的保护国，此后争夺的焦点移到上游的老挝。
+  - from: french-indochina
+    to: franco-siamese-crisis-1893
+    type: caused
+    strength: direct
+    mechanisms: [political, military]
+    note: 法国以越南的宗主权为由要求湄公河东岸，并派炮舰封锁曼谷
+    analysis: >-
+      联邦成立后，法国需要划定西部边界。驻曼谷领事帕维积极推动，国内的殖民派也主张强硬，几次边境冲突便成为出兵的理由。
+  - from: franco-siamese-crisis-1893
+    to: chulalongkorn-reforms
+    type: led_to
+    strength: contributing
+    mechanisms: [political, military]
+    note: 割地的教训使国王加快推行省制，把模糊的属国变成明确的省份
+    analysis: >-
+      没有官员和地图，就无法证明主权。危机以后，中央派员接管兰纳和东北部，丈量土地、征收税款，也引发了几次地方反抗。
+  - from: lan-na
+    to: chulalongkorn-reforms
+    type: involved
+    mechanisms: [political, legal]
+    note: 兰纳由属国改为省份，王族逐渐失去税收和司法的权力
+  - from: chulalongkorn-reforms
+    to: sakdina-system
+    type: caused
+    strength: direct
+    mechanisms: [legal, social]
+    note: 废除奴隶和劳役、改行征兵，使旧的人力制度失去作用
+    analysis: >-
+      国王需要直接向每个人收税和征兵，不愿再让贵族居中控制。解放分阶段进行，避免了主人的激烈反对。
+  - from: chulalongkorn-reforms
+    to: anglo-siamese-treaty-1909
+    type: context
+    strength: contributing
+    mechanisms: [political, legal]
+    note: 统治者以难以控制的马来属邦，换取司法主权和铁路贷款
+    analysis: >-
+      四个马来邦税收有限，治理费用却高。改革带来的新法典，也使英国愿意在领事裁判权上让步。
+  - from: franco-siamese-crisis-1893
+    to: anglo-siamese-treaty-1909
+    type: precedent
+    strength: contributing
+    mechanisms: [political]
+    note: 1893 年的武力割地之后，暹罗转而以谈判交换利益
+    analysis: >-
+      1896 年的英法协议使暹罗成为两大势力之间的缓冲地带，保障只限于湄南河流域。暹罗借此从 1904 年起先后与法国、英国重新划定边界。
+  # ── 立宪、民族主义与战争 ──
+  - from: chulalongkorn-reforms
+    to: siamese-revolution-1932
+    type: led_to
+    strength: contributing
+    mechanisms: [social, political]
+    note: 改革培养出新的官员和军官，却把最高权力留给王族
+    analysis: >-
+      留学生在欧洲看到议会和政党，回国后却受身份限制。改革造就了现代国家的机构，也造就了要求分享权力的人。
+  - from: siamese-revolution-1932
+    to: phibun-thai-nationalism
+    type: led_to
+    strength: contributing
+    mechanisms: [political, ideological]
+    note: 民党的军人一派压倒文官，銮披汶在 1938 年掌权
+    analysis: >-
+      新政权缺少王室那样的传统权威，便以"民族"作为效忠的对象。1933 年平定保王派起兵，也使銮披汶在军中声望上升。
+  - from: chinese-in-siam
+    to: phibun-thai-nationalism
+    type: context
+    strength: contributing
+    mechanisms: [economic, ideological]
+    note: 华人在商业中的优势成为民族主义动员的目标
+    analysis: >-
+      大萧条后，"经济被外国人控制"的说法很有号召力。政府把一些职业保留给泰人，管制华文学校，同时鼓励华人改用泰名。
+  - from: franco-siamese-crisis-1893
+    to: phibun-thai-nationalism
+    type: context
+    strength: contributing
+    mechanisms: [ideological]
+    note: 关于"失地"的地图和故事，成为民族主义宣传的核心
+    analysis: >-
+      1893 年时，暹罗并未把这些地方当作有明确边界的领土。后来的地图却把它们画成被夺走的国土，使外交失败成为全民的屈辱。
+  - from: phibun-thai-nationalism
+    to: franco-thai-war
+    type: led_to
+    strength: contributing
+    mechanisms: [ideological, political]
+    note: 政府以收复失地为号召，在法国战败后要求归还领土
+    analysis: >-
+      法国在 1940 年 6 月投降，印度支那孤立无援。对銮披汶来说，这既是取回土地的机会，也能提高政权的威信。
+  - from: japanese-occupation-of-indochina
+    to: franco-thai-war
+    type: context
+    strength: contributing
+    mechanisms: [military, political]
+    note: 日军进驻北部，显示法国已无力保护殖民地，泰国随即行动
+    analysis: >-
+      日本既要利用法国的殖民当局，也想拉拢泰国，因此不愿战事扩大。由它出面调停，双方都得接受它的安排。
+  - from: franco-thai-war
+    to: japanese-invasion-of-thailand
+    type: context
+    strength: contributing
+    mechanisms: [political, military]
+    note: 调停使泰国偏向日本，但它仍想在各大国之间保持中立
+    analysis: >-
+      泰国接受了日本促成的领土，日本认为它理应配合。銮披汶也曾向英美求援，得到的却只有有限的承诺。
+  - from: japanese-occupation-of-indochina
+    to: japanese-invasion-of-thailand
+    type: led_to
+    strength: direct
+    mechanisms: [military, geographic]
+    note: 日军以南部印度支那为基地，越过边界进入泰国
+    analysis: >-
+      从印度支那进攻马来亚和缅甸，最短的路线都要经过泰国。1941 年 7 月日军进驻南部，这条路线便成为现实。
+  - from: japanese-invasion-of-thailand
+    to: burma-railway
+    type: led_to
+    strength: direct
+    mechanisms: [military]
+    note: 日本占领缅甸后海运受威胁，便利用泰国领土修建陆上补给线
+    analysis: >-
+      盟军潜艇使绕行马来半岛的航线越来越危险。同盟关系让日军得以在泰国境内施工，劳工则大多从马来亚和缅甸强行征来。
+  - from: free-thai-movement
+    to: japanese-invasion-of-thailand
+    type: reaction_to
+    strength: direct
+    mechanisms: [political]
+    note: 结盟和宣战引起部分外交官与政治家反对，形成抗日网络
+    analysis: >-
+      比里原是銮披汶在民党中的同伴，反对与日本结盟，被调任没有实权的摄政，却因此获得秘密活动的空间。
+  - from: siamese-revolution-1932
+    to: free-thai-movement
+    type: context
+    strength: background
+    mechanisms: [political]
+    note: 民党内部文官与军人的分歧，在战时变成对日政策的对立
+    analysis: >-
+      比里与銮披汶从 1930 年代起就在经济政策和军人权力上不和。抗日运动也让流亡的王族与民党文官暂时合作。

@@ -1,0 +1,21 @@
+kind: organization
+title: { zh: 素可泰王国, en: Sukhothai Kingdom }
+start: "1238"
+end: "1438"
+location: { name: 素可泰, lat: 17.02, lng: 99.70 }
+summary: >-
+  传统上认为，1238 年泰人首领赶走高棉的地方长官，建立素可泰。第三代国王兰甘亨在位时影响最广，他死后各地很快脱离。14 世纪后半叶素可泰成为阿瑜陀耶的属国，1438 年被并入。
+significance: 泰国的国史通常以素可泰为起点，把它描绘成仁君治下的黄金时代。不过在同一时期，北方的兰纳和南方的城邦也各有自己的历史。
+background: |-
+  说泰语系语言的人群，祖先一般认为来自今天的中国南方和越南北部一带，在几百年间沿河谷逐渐南下。他们与当地的孟人、高棉人混居，学会了灌溉、文字和上座部佛教。
+
+  13 世纪高棉帝国力量减弱，泰人首领得以在各地建立自己的城邦，素可泰是其中之一。
+keyFacts:
+  - 传统的建国年份是 1238 年，创立者为室利·膺沙罗铁
+  - 兰甘亨在位约在 1279 至 1298 年
+  - 1438 年并入阿瑜陀耶
+tags: [泰国, 素可泰, 泰人, 佛教]
+wikidata: Q863279
+sources:
+  - { title: "Wikipedia: Sukhothai Kingdom", url: "https://en.wikipedia.org/wiki/Sukhothai_Kingdom" }
+  - { title: "Wikipedia: Tai peoples", url: "https://en.wikipedia.org/wiki/Tai_peoples" }

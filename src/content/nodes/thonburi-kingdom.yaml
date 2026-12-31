@@ -1,0 +1,21 @@
+kind: organization
+title: { zh: 吞武里王朝与郑信, en: Thonburi Kingdom and Taksin }
+start: "1767"
+end: "1782"
+location: { name: 吞武里, lat: 13.72, lng: 100.485 }
+summary: >-
+  父亲是潮州移民的将领郑信，在阿瑜陀耶陷落前突围，1767 年收复失地，定都吞武里。他几年内平定各地割据势力，并使兰纳、老挝各国和柬埔寨归附。1782 年他在政变中被处死。
+significance: 暹罗在灭亡后十五年内不仅恢复，版图还超过从前。郑信也象征着华人在暹罗政治和商业中的重要地位。
+background: |-
+  战后粮食短缺，郑信依靠华商运来大米，并积极恢复对华贸易。清朝起初不承认他，认为他不是前朝的合法继承人。
+
+  晚年他被指精神失常、要求僧侣礼拜自己。这些记载多出自推翻他的王朝，因此真实情况仍有争论。
+keyFacts:
+  - 郑信生于 1734 年，父亲是潮州人
+  - 1775 年兰纳归附，1778 至 1779 年出兵老挝
+  - 1782 年 4 月被处死
+tags: [泰国, 华人, 吞武里, 郑信]
+wikidata: Q1115291
+sources:
+  - { title: "Wikipedia: Thonburi Kingdom", url: "https://en.wikipedia.org/wiki/Thonburi_Kingdom" }
+  - { title: "Wikipedia: Taksin", url: "https://en.wikipedia.org/wiki/Taksin" }

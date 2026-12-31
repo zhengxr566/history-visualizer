@@ -1,4 +1,4 @@
-// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas、ryukyu、vietnam、philippines）
+// 生成专题"时间地图"的疆域图层：public/territories/<name>.geojson（目前有 china、japan、korea、americas、ryukyu、vietnam、philippines、thailand）
 //
 // 数据来源：historical-basemaps（https://github.com/aourednik/historical-basemaps，GPL-3.0），
 // 固定在下面的提交版本。
@@ -15,6 +15,7 @@
 //   南北朝与郑阮的分界、中部高地和西北山地的范围都是手绘的。
 // - 菲律宾：借用 1900 年快照中吕宋、棉兰老等八个岛的轮廓；宿务、莱特、保和、马斯巴特和苏禄群岛原数据没有，为手绘。
 //   各时期的控制范围（山地、苏丹国、西班牙的沿海据点等）都是手绘的。
+// - 泰国：借用 1815、1900 年快照中暹罗、柬埔寨、马来各邦的轮廓；早期各政权、属国和割让地区的分界都是手绘的。
 // 结果只是示意，不是精确疆域。
 //
 // 用法：node scripts/build-territories.mjs        （下载的快照缓存在 .cache/historical-basemaps/）
@@ -778,6 +779,82 @@ async function philippinesRegimes() {
   ];
 }
 
+// ---------- 泰国 ----------
+const TH = {
+  dvaravati: '#a89a7a', khmer: '#7fa64a', srivijaya: '#c9a227', sukhothai: '#d4793a', lanna: '#8a6bb0', ayutthaya: '#c0504d', burma: '#8a7a3f',
+  lao: '#3e9bb3', patani: '#5b8f7b', siam: '#4f7fbf', vassal: '#9db8dc', france: '#6f7fa0', britain: '#b0708a', thai: '#4f7fbf',
+};
+async function thailandRegimes() {
+  const siam1815 = await shape(1815, 'Rattanakosin Kingdom');
+  const siam1900 = await shape(1900, 'Rattanakosin Kingdom');
+  const cambodia1815 = await shape(1815, 'Cambodia');
+  const malaya = and(await shape(1815, 'Malaya'), box(99.4, 4.0, 103.6, 7.2)); // 吉打、玻璃市、吉兰丹、登嘉楼
+  const laos = minus(siam1815, siam1900, cambodia1815, malaya, box(100, 10, 104.5, 13.9)); // 去掉柬埔寨西南角的碎块
+  const cambodiaAll = minus(cambodia1815, siam1900);
+  const battambang = and(cambodiaAll, poly([[101.8, 15], [101.8, 12.3], [103.2, 12.35], [103.9, 12.9], [104.4, 13.2], [104.6, 15]])); // 马德望、暹粒、诗梳风
+  const cambodia = minus(cambodiaAll, battambang);
+  const lanna = and(siam1900, poly([[96, 21.5], [96, 17.6], [99.2, 17.5], [100.2, 17.7], [101.2, 17.9], [101.4, 21.5]]));
+  const isan = and(minus(siam1900, lanna), poly([[101.25, 18.6], [101.2, 16.4], [101.4, 14.7], [102.0, 14.15], [103.2, 14.1], [106, 14.0], [106, 18.6]]));
+  const sukho = and(minus(siam1900, lanna, isan), box(96, 16.0, 101.3, 18.6));
+  const patani = and(siam1900, box(100.4, 5, 103, 7.0));
+  const penin = and(minus(siam1900, patani), box(97, 5, 101.2, 11.2));
+  const central = minus(siam1900, lanna, isan, sukho, patani, penin);
+  const R = (id, zh, hant, ja, en, from, to, color, ...g) => [id, zh, hant, ja, en, from, to, color, union(...g)];
+  const khmer = (id, from, to, ...g) => R(id, '高棉（柬埔寨）', '高棉（柬埔寨）', 'クメール（カンボジア）', 'Khmer (Cambodia)', from, to, TH.khmer, ...g);
+  const lanNa = (id, from, to) => R(id, '兰纳', '蘭納', 'ラーンナー', 'Lan Na', from, to, TH.lanna, lanna);
+  const ayu = (id, from, to, ...g) => R(id, '阿瑜陀耶', '阿瑜陀耶', 'アユタヤ', 'Ayutthaya', from, to, TH.ayutthaya, ...g);
+  const siam = (id, from, to, ...g) => R(id, '暹罗（曼谷王朝）', '暹羅（曼谷王朝）', 'シャム（チャクリー朝）', 'Siam (Chakri dynasty)', from, to, TH.siam, ...g);
+  const vassal = (id, from, to, ...g) => R(id, '暹罗的属国', '暹羅的屬國', 'シャムの属国', 'Tributaries of Siam', from, to, TH.vassal, ...g);
+  const french = (id, from, to, ...g) => R(id, '法属印度支那', '法屬印度支那', '仏領インドシナ', 'French Indochina', from, to, TH.france, ...g);
+  const british = (id, from, to) => R(id, '英属马来亚', '英屬馬來亞', 'イギリス領マラヤ', 'British Malaya', from, to, TH.britain, malaya);
+  const thai = (id, from, to, ...g) => R(id, '泰国', '泰國', 'タイ', 'Thailand', from, to, TH.thai, ...g);
+  return [
+    R('dvaravati', '堕罗钵底', '墮羅缽底', 'ドヴァーラヴァティー', 'Dvaravati', 600, 1000, TH.dvaravati, central, sukho, isan),
+    R('haripunjaya', '哈利班超', '哈利班超', 'ハリプンチャイ', 'Haripunjaya', 750, 1292, TH.dvaravati, lanna),
+    khmer('khmer-1', 802, 1000, cambodiaAll),
+    khmer('khmer-2', 1000, 1238, cambodiaAll, isan, central, sukho),
+    khmer('khmer-3', 1238, 1351, cambodiaAll, isan, central),
+    khmer('khmer-4', 1351, 1431, cambodiaAll, isan),
+    khmer('khmer-5', 1431, 1794, cambodiaAll),
+    R('peninsula', '半岛诸邦（室利佛逝势力圈）', '半島諸邦（室利佛逝勢力圈）', '半島の諸国（シュリーヴィジャヤの勢力圏）', 'Peninsular states (Srivijayan sphere)', 700, 1292, TH.srivijaya, penin, patani, malaya),
+    R('sukhothai', '素可泰', '素可泰', 'スコータイ', 'Sukhothai', 1238, 1438, TH.sukhothai, sukho),
+    lanNa('lanna-1', 1292, 1558),
+    R('lanna-burma', '兰纳（缅甸属地）', '蘭納（緬甸屬地）', 'ラーンナー（ビルマの支配下）', 'Lan Na (under Burma)', 1558, 1775, TH.burma, lanna),
+    R('nakhon', '那空是贪玛叻', '那空是貪瑪叻', 'ナコーンシータンマラート', 'Nakhon Si Thammarat', 1292, 1351, TH.srivijaya, penin),
+    R('malay', '北大年与马来各邦', '北大年與馬來各邦', 'パタニとマレー諸国', 'Patani and the Malay states', 1292, 1785, TH.patani, patani, malaya),
+    R('lao', '澜沧', '瀾滄', 'ラーンサーン', 'Lan Xang', 1353, 1707, TH.lao, laos),
+    R('lao-states', '老挝三国', '寮國三王國', 'ラオス三王国', 'Three Lao kingdoms', 1707, 1779, TH.lao, laos),
+    ayu('ayutthaya-1', 1351, 1431, central, penin),
+    ayu('ayutthaya-2', 1431, 1438, central, penin, isan),
+    ayu('ayutthaya-3', 1438, 1569, central, penin, isan, sukho),
+    R('ayutthaya-vassal', '阿瑜陀耶（缅甸属国）', '阿瑜陀耶（緬甸屬國）', 'アユタヤ（ビルマの属国）', 'Ayutthaya (Burmese vassal)', 1569, 1584, TH.burma, central, penin, isan, sukho),
+    ayu('ayutthaya-4', 1584, 1767, central, penin, isan, sukho),
+    R('thonburi', '吞武里王朝', '吞武里王朝', 'トンブリー朝', 'Thonburi', 1767, 1782, TH.sukhothai, central, penin, isan, sukho),
+    R('thonburi-vassal', '吞武里的属国', '吞武里的屬國', 'トンブリー朝の属国', 'Tributaries of Thonburi', 1775, 1782, '#e6b48a', lanna),
+    R('thonburi-lao', '吞武里的属国', '吞武里的屬國', 'トンブリー朝の属国', 'Tributaries of Thonburi', 1779, 1782, '#e6b48a', laos),
+    siam('siam-1', 1782, 1794, central, penin, isan, sukho),
+    siam('siam-2', 1794, 1893, central, penin, isan, sukho, battambang),
+    siam('siam-3', 1893, 1907, central, penin, isan, sukho, battambang, lanna, patani),
+    siam('siam-4', 1907, 1939, central, penin, isan, sukho, lanna, patani),
+    vassal('vassal-1', 1782, 1785, lanna, laos),
+    vassal('vassal-2', 1785, 1893, lanna, laos, patani, malaya),
+    vassal('vassal-3', 1893, 1909, malaya),
+    khmer('khmer-6', 1794, 1863, cambodia),
+    french('french-1', 1863, 1893, cambodia),
+    french('french-2', 1893, 1907, cambodia, laos),
+    french('french-3', 1907, 1941, cambodia, laos, battambang),
+    french('french-4', 1941, 1946, cambodia, laos),
+    french('french-5', 1946, 1947, cambodia, laos, battambang),
+    british('british-1', 1909, 1943),
+    british('british-2', 1945, 1947),
+    thai('thailand-1', 1939, 1941, siam1900),
+    thai('thailand-2', 1941, 1943, siam1900, battambang),
+    thai('thailand-3', 1943, 1945, siam1900, battambang, malaya),
+    thai('thailand-4', 1945, 1946, siam1900, battambang),
+    thai('thailand-5', 1946, 1947, siam1900),
+  ];
+}
+
 // ---------- 简化与标注点 ----------
 function ringArea(r) {
   let a = 0;
@@ -909,6 +986,15 @@ const LAYERS = [
     tol: 0.02,
     minArea: 0.01,
     note: 'outlines of Luzon, Mindanao and six other islands taken from the source; Cebu, Leyte, Bohol, Masbate and the Sulu islands, and all areas of control, drawn by hand',
+  },
+  {
+    name: 'thailand',
+    regimes: thailandRegimes,
+    view: [[97, 5], [108, 21]],
+    labelSize: 12,
+    tol: 0.02,
+    minArea: 0.02,
+    note: 'outlines of Siam, Cambodia and Malaya taken from the source; early polities, tributary areas and ceded territories divided by hand',
   },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });

@@ -1,0 +1,20 @@
+kind: concept
+title: { zh: 朱拉隆功改革, en: Reforms of Chulalongkorn }
+start: "1868"
+end: "1910"
+location: { name: 曼谷大王宫, lat: 13.751, lng: 100.493 }
+summary: >-
+  拉玛五世朱拉隆功在位期间，暹罗逐步废除奴隶制和劳役，建立现代的部、法院、学校、铁路和常备军，并用中央派出的官员取代各地世袭的统治者。
+significance: 改革让暹罗成为有明确边界、由中央统治的国家，也把权力高度集中于国王。过去的属国和北部、南部各邦，因此失去了自主。
+background: |-
+  1874 年的改革触动了大贵族，引发宫廷危机，此后国王放慢了步伐。1890 年代，王弟丹隆亲王推行"省制"，由内务部派官员管理地方，1897 年写入法律。
+
+  改革者聘用了许多外国顾问，来自英国、比利时、丹麦、日本等国，有意避免依赖任何一方。
+keyFacts:
+  - 1874 年开始逐步解放奴隶，1905 年全面废除
+  - 1897 年国王访问欧洲
+  - 1905 年颁布征兵法，取代旧的劳役制
+tags: [泰国, 改革, 拉玛五世, 中央集权, 现代化]
+sources:
+  - { title: "Wikipedia: Chulalongkorn", url: "https://en.wikipedia.org/wiki/Chulalongkorn" }
+  - { title: "Wikipedia: Monthon", url: "https://en.wikipedia.org/wiki/Monthon" }

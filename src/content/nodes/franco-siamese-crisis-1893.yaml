@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 1893 年法暹危机, en: Franco-Siamese crisis of 1893 }
+start: "1893-07-13"
+end: "1893-10-03"
+location: { name: 北榄, lat: 13.60, lng: 100.59 }
+summary: >-
+  法国要求取得湄公河东岸。1893 年 7 月 13 日，两艘法国炮舰在北榄与暹罗炮台交火后闯入湄南河，封锁曼谷。暹罗被迫割让湄公河东岸，即今天老挝的大部分，并赔款三百万法郎。
+significance: 暹罗期待英国援助，却没有得到。这次屈辱使统治者加快改革，也留下"失地"的记忆，后来被民族主义者反复提起。
+keyFacts:
+  - 1893 年 7 月 13 日北榄交火
+  - 10 月 3 日签订条约，割让湄公河东岸
+  - 1896 年英法约定不侵犯湄南河流域
+tags: [泰国, 法国, 老挝, 殖民, 炮舰外交]
+wikidata: Q1359846
+sources:
+  - { title: "Wikipedia: Franco-Siamese crisis of 1893", url: "https://en.wikipedia.org/wiki/Franco-Siamese_crisis_of_1893" }

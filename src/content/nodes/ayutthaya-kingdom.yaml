@@ -1,0 +1,20 @@
+kind: organization
+title: { zh: 阿瑜陀耶王国, en: Ayutthaya Kingdom }
+start: "1351"
+end: "1767"
+location: { name: 阿瑜陀耶, lat: 14.35, lng: 100.56 }
+summary: >-
+  1351 年建于湄南河中的岛城，又称大城王国，外国人称它为暹罗。它靠稻米和海上贸易强盛，先后并入素可泰，进攻吴哥，在 17 世纪成为亚洲最热闹的国际港口之一。1767 年被缅甸军攻毁。
+significance: 四百多年间，它把湄南河流域的城邦整合成一个王国，奠定了后来暹罗的政治制度、宫廷文化和对外贸易的方式。
+background: |-
+  阿瑜陀耶兴起于几个早已存在的港口城邦，而不是凭空出现。它向明朝派遣使节，用苏木、胡椒等货物换取中国商品，也与琉球、日本、马六甲往来。
+
+  城外沿河分布着华人、日本人、葡萄牙人、荷兰人等各自的居住区，由本族的头人管理。国王亲自经营对外贸易，外国人也可以当官和当兵。
+keyFacts:
+  - 1351 年由乌通王建都
+  - 1438 年并入素可泰
+  - 1569 至 1584 年为缅甸属国，1767 年灭亡
+tags: [泰国, 暹罗, 阿瑜陀耶, 海上贸易]
+wikidata: Q841364
+sources:
+  - { title: "Wikipedia: Ayutthaya Kingdom", url: "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom" }

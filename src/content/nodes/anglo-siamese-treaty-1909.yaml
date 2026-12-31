@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 英暹条约, en: Anglo-Siamese Treaty of 1909 }
+start: "1909-03-10"
+location: { name: 吉打, lat: 6.12, lng: 100.37 }
+summary: >-
+  1909 年 3 月 10 日，暹罗把吉打、吉兰丹、登嘉楼和玻璃市的权利让给英国，换取英国放宽领事裁判权并提供修建南部铁路的贷款。北大年一带留在暹罗。
+significance: 今天泰国与马来西亚的边界由此形成。讲马来语的穆斯林社会被分在两国，成为泰国南部问题的历史根源之一。
+keyFacts:
+  - 1909 年 3 月 10 日在曼谷签订
+  - 割让四个马来邦
+  - 北大年等地归入暹罗
+tags: [泰国, 英国, 马来西亚, 北大年, 边界]
+wikidata: Q2658466
+sources:
+  - { title: "Wikipedia: Anglo-Siamese Treaty of 1909", url: "https://en.wikipedia.org/wiki/Anglo-Siamese_Treaty_of_1909" }

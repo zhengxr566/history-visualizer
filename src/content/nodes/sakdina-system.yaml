@@ -1,0 +1,17 @@
+kind: concept
+title: { zh: 萨克迪纳制, en: Sakdina }
+start: "1454"
+end: "1905"
+location: { name: 阿瑜陀耶王宫, lat: 14.36, lng: 100.558 }
+summary: >-
+  以"田"的数目表示每个人身份高低的等级制度，由戴莱洛迦纳王在 1454 年以法律固定下来。副王为十万，普通平民为二十，奴隶为五。平民要登记在主管官员名下，每年服劳役约半年。
+significance: 人力比土地更稀缺，国家的强弱取决于能控制多少人。这套制度一直延续到拉玛五世改革，影响了泰国社会的等级观念。
+keyFacts:
+  - 1454 年写入法律
+  - 数字代表身份，不等于实际拥有的土地
+  - 平民称为"派"，须定期服劳役
+tags: [泰国, 制度, 等级, 劳役]
+wikidata: Q2213561
+sources:
+  - { title: "Wikipedia: Sakdina", url: "https://en.wikipedia.org/wiki/Sakdina" }
+  - { title: "Wikipedia: Borommatrailokkanat", url: "https://en.wikipedia.org/wiki/Borommatrailokkanat" }

@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 缅甸首次攻陷阿瑜陀耶, en: First fall of Ayutthaya }
+start: "1569-08"
+location: { name: 阿瑜陀耶, lat: 14.345, lng: 100.565 }
+summary: >-
+  缅甸东吁王朝的莽应龙率军围攻阿瑜陀耶，1569 年 8 月破城，国王和大批居民被带往缅甸。阿瑜陀耶成为缅甸的属国，直到 1584 年。
+significance: 这是缅甸与暹罗两百多年战争中的第一次重大转折，也为纳黎萱恢复独立的故事拉开序幕。
+keyFacts:
+  - 1569 年 8 月城破
+  - 素可泰王族出身的摩诃·坦马罗阇被立为属国国王
+  - 他的儿子纳黎萱曾在缅甸当人质
+tags: [泰国, 缅甸, 战争, 东吁王朝]
+wikidata: Q20991943
+sources:
+  - { title: "Wikipedia: Burmese–Siamese War (1568–1569)", url: "https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1568%E2%80%931569)" }

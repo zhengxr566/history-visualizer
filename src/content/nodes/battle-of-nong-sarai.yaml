@@ -1,0 +1,18 @@
+kind: event
+title: { zh: 农沙莱战役, en: Battle of Nong Sarai }
+start: "1593-01"
+location: { name: 素攀武里府, lat: 14.63, lng: 100.02 }
+summary: >-
+  纳黎萱王率军击败入侵的缅甸军，缅甸王储明吉苏瓦阵亡。泰国传统说法称，纳黎萱骑象与王储单独决斗并将他斩杀。
+significance: 缅甸此后很久没有再大举进攻，阿瑜陀耶重新成为区域强国。"象战"成为泰国民族史中最著名的场面，这一天后来定为军队的纪念日。
+background: |-
+  各国史料对王储的死因说法不同，有的说他中枪身亡，许多记载没有提到决斗。战役的日期也有 1 月 18 日和 25 日两种推算，地点则有素攀武里和北碧两说。
+keyFacts:
+  - 1593 年 1 月发生
+  - 缅甸王储明吉苏瓦战死
+  - 骑象决斗是否真有其事仍有争议
+tags: [泰国, 缅甸, 纳黎萱, 战争, 史料争议]
+wikidata: Q111758784
+sources:
+  - { title: "Wikipedia: Battle of Nong Sarai", url: "https://en.wikipedia.org/wiki/Battle_of_Nong_Sarai" }
+  - { title: "Wikipedia: Naresuan", url: "https://en.wikipedia.org/wiki/Naresuan" }

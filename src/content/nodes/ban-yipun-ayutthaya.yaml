@@ -1,0 +1,16 @@
+kind: concept
+title: { zh: 阿瑜陀耶日本人町, en: Ban Yipun (Japanese quarter of Ayutthaya) }
+start: "1600"
+end: "1700"
+location: { name: 阿瑜陀耶日本人町遗址, lat: 14.333, lng: 100.578 }
+summary: >-
+  17 世纪初，乘朱印船来到暹罗的日本商人、失去主君的武士和躲避禁教的基督徒，在阿瑜陀耶城南的河边聚居，人口约一千到一千五百人。他们出口鹿皮和苏木，一部分人担任国王的卫队。
+significance: 这是日本锁国以前东南亚最大的日本人聚居地之一，说明当时的日本人深度参与了亚洲海上贸易。
+keyFacts:
+  - 人口约 1000 至 1500 人
+  - 主要出口鹿皮和苏木到日本
+  - 1630 年遭焚毁，后来部分重建，居民逐渐融入当地
+tags: [泰国, 日本, 日本人町, 朱印船, 海上贸易]
+wikidata: Q5369815
+sources:
+  - { title: "Wikipedia: Ban Yipun", url: "https://en.wikipedia.org/wiki/Ban_Yipun" }

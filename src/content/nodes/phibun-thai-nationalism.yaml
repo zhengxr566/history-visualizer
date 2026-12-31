@@ -1,0 +1,16 @@
+kind: concept
+title: { zh: 銮披汶与改国名, en: Phibun's nationalism and the renaming of Siam }
+start: "1938-12-16"
+end: "1944"
+location: { name: 曼谷民主纪念碑, lat: 13.757, lng: 100.502 }
+summary: >-
+  1938 年底，军人銮披汶出任总理。1939 年 6 月 24 日，政府发布第一号《国家信条》，把国名由暹罗改为泰国。到 1942 年共发布十二号，规定语言、服装和礼仪，并推行限制华人的经济政策。
+significance: 新国名强调"泰族的国家"，加强了统一的认同，也压抑了老族、马来人、华人等群体的文化。收复"失地"的主张把泰国推向与日本合作。
+keyFacts:
+  - 1939 年 6 月 24 日改国名为泰国
+  - 1939 至 1942 年共发布十二号《国家信条》
+  - 主张把说泰语系语言的人群联合起来
+tags: [泰国, 民族主义, 銮披汶, 国名]
+sources:
+  - { title: "Wikipedia: Plaek Phibunsongkhram", url: "https://en.wikipedia.org/wiki/Plaek_Phibunsongkhram" }
+  - { title: "Wikipedia: Thai cultural mandates", url: "https://en.wikipedia.org/wiki/Thai_cultural_mandates" }

@@ -1,0 +1,16 @@
+kind: organization
+title: { zh: 兰纳王国, en: Lan Na }
+start: "1292"
+end: "1775"
+location: { name: 清迈, lat: 18.79, lng: 98.99 }
+summary: >-
+  芒莱王吞并孟人的哈利班超后，在北方建立的泰人王国，1296 年建清迈为都城。它长期与阿瑜陀耶抗衡，1558 年成为缅甸的属国，1775 年转而归附暹罗，19 世纪末被纳入中央的行政体系。
+significance: 兰纳有自己的文字、王室和佛教传统。它的历史说明，今天的泰国是由几个不同的王国合成的。
+keyFacts:
+  - 1296 年芒莱王建立清迈
+  - 1558 年起臣服于缅甸东吁王朝
+  - 1775 年归附暹罗，1899 年后改由中央直接管理
+tags: [泰国, 兰纳, 清迈, 缅甸]
+wikidata: Q1059707
+sources:
+  - { title: "Wikipedia: Lan Na", url: "https://en.wikipedia.org/wiki/Lan_Na" }

@@ -1,0 +1,16 @@
+kind: concept
+title: { zh: 暹罗的华人, en: Chinese in Siam }
+start: "1684"
+end: "1939"
+location: { name: 曼谷三聘, lat: 13.741, lng: 100.508 }
+summary: >-
+  清朝 1684 年放宽海禁后，来暹罗的华人持续增加，从事帆船贸易、种植、碾米和承包税收。他们不受平民劳役制约束，流动自由。华人人口从 1825 年的约 23 万，增加到 1910 年的约 79 万。
+significance: 华人成为暹罗商业的支柱，并与当地人广泛通婚，王室也有华人血统。20 世纪的民族主义政府则把他们视为需要限制和同化的对象。
+keyFacts:
+  - 1730 年代在暹罗的华人约两万人
+  - 1932 年约占总人口的 12.2%
+  - 1938 年后的政府对华人商业和学校加以限制
+tags: [泰国, 华人, 移民, 贸易]
+wikidata: Q2408653
+sources:
+  - { title: "Wikipedia: Thai Chinese", url: "https://en.wikipedia.org/wiki/Thai_Chinese" }

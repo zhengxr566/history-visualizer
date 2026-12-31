@@ -1,0 +1,18 @@
+kind: person
+title: { zh: 山田长政, en: Yamada Nagamasa }
+start: "1590"
+end: "1630"
+location: { name: 那空是贪玛叻, lat: 8.42, lng: 99.97 }
+summary: >-
+  约 1612 年来到暹罗的日本人，后来成为阿瑜陀耶日本人町的首领，率日本人部队为颂昙王效力，获封高级爵位。颂昙王死后他卷入王位之争，被派往南部的洛坤担任长官，1630 年在当地死去，据说是被毒杀。
+significance: 他是锁国前日本人在海外活动的代表人物。近代日本曾把他宣传为南进的先驱，使他的形象超出了史料所能证实的范围。
+background: |-
+  山田的事迹散见于荷兰商馆的记录和日本方面的书信，许多细节来自后世的故事书。昭和前期，日本推行南进政策，他被写进教科书和电影，成为"海外雄飞"的象征。
+keyFacts:
+  - 泰国爵名为奥雅·色纳披穆
+  - 一般认为在 1620 年前后成为日本人町首领，也有 1617 年之说
+  - 1630 年死于洛坤，日本人町同年遭焚毁
+tags: [泰国, 日本, 日本人町, 人物]
+wikidata: Q1188845
+sources:
+  - { title: "Wikipedia: Yamada Nagamasa", url: "https://en.wikipedia.org/wiki/Yamada_Nagamasa" }

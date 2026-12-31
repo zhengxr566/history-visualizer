@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 泰缅铁路, en: Burma Railway }
+start: "1942"
+end: "1943-10"
+location: { name: 北碧, lat: 14.04, lng: 99.50 }
+summary: >-
+  日军为向缅甸前线运送物资，强迫盟军战俘和东南亚劳工修建的铁路，全长 415 公里，连接泰国班蓬与缅甸丹彪扎亚，1943 年 10 月接通。饥饿、疾病和虐待造成大量死亡，因此又称"死亡铁路"。
+significance: 估计超过九万名亚洲劳工和约一万二千名战俘丧生。电影使战俘的遭遇广为人知，而人数多得多的亚洲劳工却长期少有人提起。
+keyFacts:
+  - 全长 415 公里，1943 年 10 月 17 日接通
+  - 约 12000 名盟军战俘死亡
+  - 亚洲劳工死亡估计超过 90000 人
+tags: [泰国, 缅甸, 日本, 战俘, 强迫劳动, 第二次世界大战]
+wikidata: Q11718
+sources:
+  - { title: "Wikipedia: Burma Railway", url: "https://en.wikipedia.org/wiki/Burma_Railway" }

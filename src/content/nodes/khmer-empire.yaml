@@ -1,0 +1,16 @@
+kind: organization
+title: { zh: 高棉帝国, en: Khmer Empire }
+start: "0802"
+end: "1431"
+location: { name: 吴哥, lat: 13.41, lng: 103.87 }
+summary: >-
+  802 年阇耶跋摩二世自立为"转轮王"，一般视为帝国的开端。都城吴哥是当时世界上最大的城市之一。帝国强盛时控制了今天泰国的中部和东北部，在华富里等地留下许多石造寺庙。
+significance: 早期泰人国家在高棉势力的边缘成长，既反抗它，也学习它的王权观念、宫廷语言和行政方式。
+keyFacts:
+  - 802 年由阇耶跋摩二世建立
+  - 华富里是它在湄南河流域的统治中心
+  - 13 世纪起，素可泰等地相继脱离控制
+tags: [柬埔寨, 泰国, 吴哥, 帝国]
+wikidata: Q201705
+sources:
+  - { title: "Wikipedia: Khmer Empire", url: "https://en.wikipedia.org/wiki/Khmer_Empire" }

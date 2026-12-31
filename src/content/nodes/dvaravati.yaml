@@ -1,0 +1,16 @@
+kind: organization
+title: { zh: 堕罗钵底, en: Dvaravati }
+start: "0600"
+end: "1100"
+location: { name: 佛统, lat: 13.82, lng: 100.06 }
+summary: >-
+  约 7 世纪到 11 世纪，孟人在今天的泰国中部建立的一群城邦，信奉佛教。它更像一种共同的文化，而不是统一的国家。7 世纪中叶的中国求法僧人曾记下它的名字。
+significance: 在泰人成为主要居民之前，湄南河流域已有发达的佛教城市。后来的泰人国家继承了孟人和高棉人的文字、宗教与制度。
+keyFacts:
+  - 主要遗址包括佛统、乌通和西贴
+  - 居民以孟人为主，信奉佛教
+  - 北部的哈利班超延续到 13 世纪末，后被兰纳吞并
+tags: [泰国, 孟人, 佛教, 古代]
+wikidata: Q1268307
+sources:
+  - { title: "Wikipedia: Dvaravati", url: "https://en.wikipedia.org/wiki/Dvaravati" }

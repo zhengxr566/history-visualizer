@@ -1,0 +1,15 @@
+kind: event
+title: { zh: 却克里王朝定都曼谷, en: Founding of the Chakri dynasty and Bangkok }
+start: "1782-04"
+location: { name: 曼谷, lat: 13.75, lng: 100.49 }
+summary: >-
+  1782 年 4 月，将领昭披耶却克里即位，后世称为拉玛一世，把都城迁到河对岸的曼谷。新都仿照阿瑜陀耶建造，原来住在当地的华人迁往三聘。
+significance: 却克里王朝延续至今。它重编法律、佛经和文学，把自己定位为阿瑜陀耶的继承者，并在 1785 年击退缅甸的大举进攻。
+keyFacts:
+  - 1782 年 4 月 21 日立曼谷城柱，视为建城之日
+  - 1785 年"九路大军之战"击退缅甸
+  - 1804 至 1805 年编成《三印法典》
+tags: [泰国, 曼谷, 却克里王朝]
+wikidata: Q1155700
+sources:
+  - { title: "Wikipedia: Rattanakosin Kingdom (1782–1932)", url: "https://en.wikipedia.org/wiki/Rattanakosin_Kingdom_(1782%E2%80%931932)" }

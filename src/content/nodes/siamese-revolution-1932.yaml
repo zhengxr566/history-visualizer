@@ -1,0 +1,19 @@
+kind: event
+title: { zh: 1932 年暹罗立宪革命, en: Siamese revolution of 1932 }
+start: "1932-06-24"
+location: { name: 曼谷阿南达沙玛空宫, lat: 13.772, lng: 100.513 }
+summary: >-
+  1932 年 6 月 24 日清晨，由军官和文官组成的民党在曼谷发动政变，没有流血就结束了君主专制。国王接受立宪，同年 12 月颁布宪法。
+significance: 却克里王朝得以保留，但权力转到军人和官僚手中。民党内部的分歧，也开启了此后军人与文官反复争夺政权的局面。
+background: |-
+  改革培养出一批受过西式教育的官员和军官，他们却难以进入由王族把持的高层。世界经济大萧条迫使政府裁员减薪，不满更加强烈。
+
+  民党的核心成员 1920 年代在巴黎结识，其中有法律学生比里·帕侬荣和炮兵军官銮披汶。
+keyFacts:
+  - 1932 年 6 月 24 日发动
+  - 1932 年 12 月 10 日颁布正式宪法
+  - 1933 年 10 月保王派起兵失败
+tags: [泰国, 革命, 立宪, 民党]
+wikidata: Q2120252
+sources:
+  - { title: "Wikipedia: Siamese revolution of 1932", url: "https://en.wikipedia.org/wiki/Siamese_revolution_of_1932" }

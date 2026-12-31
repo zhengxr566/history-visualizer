@@ -1,0 +1,18 @@
+kind: event
+title: { zh: 自由泰运动, en: Free Thai Movement }
+start: "1942"
+end: "1945-08-16"
+location: { name: 曼谷法政大学, lat: 13.757, lng: 100.490 }
+summary: >-
+  泰国驻美公使社尼·巴莫拒绝向美国递交宣战书，在海外组织抗日力量。国内则由摄政比里·帕侬荣秘密领导，与英美情报机关合作。1945 年 8 月 16 日，比里宣布 1942 年的宣战无效。
+significance: 它使泰国战后没有被美国当作敌国，避免了占领。为换取加入联合国，泰国在 1946 年归还了战时取得的土地。
+background: |-
+  1944 年銮披汶失去支持而下台，新政府一面维持与日本的同盟，一面暗中支持自由泰。英国起初要求严厉的条件，后来在美国影响下放宽，泰国以提供大米等方式作了补偿。
+keyFacts:
+  - 战争结束时受训和武装的人员超过五万
+  - 1945 年 8 月 16 日宣布宣战无效
+  - 1946 年 12 月泰国加入联合国
+tags: [泰国, 美国, 抗日, 比里, 第二次世界大战]
+wikidata: Q708957
+sources:
+  - { title: "Wikipedia: Free Thai Movement", url: "https://en.wikipedia.org/wiki/Free_Thai_Movement" }

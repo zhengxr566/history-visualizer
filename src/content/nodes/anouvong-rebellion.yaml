@@ -1,0 +1,16 @@
+kind: event
+title: { zh: 昭阿努之战, en: Lao Rebellion (1826–1828) }
+start: "1826"
+end: "1828"
+location: { name: 万象, lat: 17.96, lng: 102.61 }
+summary: >-
+  万象国王昭阿努起兵，想摆脱暹罗的宗主权。1827 年初，老挝军穿过呵叻高原，推进到距曼谷约三天路程的沙拉武里。暹罗反攻，占领并摧毁万象，废除了万象王国。
+significance: 暹罗把湄公河东岸的大批居民迁到西岸，今天泰国东北部有大量老族后裔，与此有关。泰国与老挝对这段历史的评价至今截然不同。
+keyFacts:
+  - 1827 年 1 月老挝军南下
+  - 万象城被毁，王国被废
+  - 昭阿努在老挝是民族英雄，在泰国的旧叙述里是叛乱者
+tags: [泰国, 老挝, 战争, 朝贡]
+wikidata: Q6407091
+sources:
+  - { title: "Wikipedia: Lao rebellion (1826–1828)", url: "https://en.wikipedia.org/wiki/Lao_rebellion_(1826%E2%80%931828)" }
