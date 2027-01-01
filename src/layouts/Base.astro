@@ -5,7 +5,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-sc';
 import '@fontsource-variable/noto-sans-jp';
 import '@fontsource-variable/noto-sans-tc';
-import { CONTACT_EMAIL, GA_MEASUREMENT_ID } from '../lib/constants';
+import { ADSENSE_PUB_ID, CONTACT_EMAIL, GA_MEASUREMENT_ID } from '../lib/constants';
 import { HTML_LANG, LANGS, LANG_NAMES, UI, localePath, splitLocale, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -62,6 +62,7 @@ const others = LANGS.filter((l) => l !== lang);
       ))
     }
     {alt.zh && <link rel="alternate" hreflang="x-default" href={new URL(alt.zh, Astro.site)} />}
+    {ADSENSE_PUB_ID && <meta name="google-adsense-account" content={`ca-${ADSENSE_PUB_ID}`} />}
     {
       // Google Analytics：只在正式构建、且设置了衡量 ID 时加载（开发环境不统计）
       import.meta.env.PROD && GA_MEASUREMENT_ID && (
